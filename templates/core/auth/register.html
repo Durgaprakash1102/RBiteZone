@@ -1,39 +1,807 @@
 
 {% extends "core/base.html" %}
+
 {% block title %}Register | RBiteZone{% endblock %}
 
+{% block extra_css %}
+<style>
+/* =========================================
+   RBITEZONE REGISTRATION PAGE
+========================================= */
+
+.rb-register,
+.rb-register * {
+    box-sizing: border-box;
+}
+
+.rb-register {
+    --reg-navy: #123B78;
+    --reg-dark: #092B55;
+    --reg-blue: #0876C9;
+    --reg-orange: #FF8500;
+    --reg-light: #F5F8FC;
+    --reg-muted: #778399;
+    --reg-border: #E5EBF3;
+
+    width: 100%;
+    min-height: 650px;
+    padding: 30px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* MAIN WRAPPER */
+
+.rb-register-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 570px;
+
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+
+    background: #fff;
+    border: 1px solid var(--reg-border);
+    border-radius: 17px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 45px rgba(18,59,120,.09);
+}
+
+/* =========================================
+   LEFT BRAND PANEL
+========================================= */
+
+.rb-register-intro {
+    position: relative;
+    overflow: hidden;
+
+    padding: 42px 34px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(8,118,201,.45),
+            transparent 34%
+        ),
+        linear-gradient(
+            145deg,
+            #092B55,
+            #123B78 65%,
+            #14549A
+        );
+
+    color: #fff;
+}
+
+.rb-register-intro::before {
+    content: "";
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    right: -120px;
+    bottom: -100px;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,.035),
+        0 0 0 70px rgba(255,255,255,.025);
+}
+
+.rb-intro-content,
+.rb-intro-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.rb-intro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.08);
+
+    color: #FFE0B5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.rb-intro-badge span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--reg-orange);
+}
+
+.rb-register-intro h1 {
+    margin: 27px 0 15px;
+
+    color: #fff;
+    font-size: clamp(29px, 3vw, 39px);
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.rb-register-intro h1 em {
+    color: #FFAD45;
+    font-style: normal;
+}
+
+.rb-register-intro .intro-description {
+    max-width: 350px;
+
+    color: #D2E0F0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* BENEFITS */
+
+.rb-register-benefits {
+    display: grid;
+    gap: 17px;
+    margin-top: 35px;
+}
+
+.rb-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.rb-benefit-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255,149,0,.15);
+    border: 1px solid rgba(255,149,0,.25);
+    border-radius: 9px;
+
+    color: #FFB547;
+}
+
+.rb-benefit-icon svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rb-benefit h3 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rb-benefit p {
+    margin: 0;
+    color: #BFCFE3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.rb-intro-footer {
+    padding-top: 24px;
+    margin-top: 35px;
+    border-top: 1px solid rgba(255,255,255,.15);
+
+    color: #C3D2E6;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.rb-intro-footer strong {
+    color: #FFB547;
+}
+
+
+/* =========================================
+   RIGHT FORM PANEL
+========================================= */
+
+.rb-register-form-panel {
+    padding: 38px 42px;
+    min-width: 0;
+    background: #fff;
+}
+
+.rb-form-header {
+    margin-bottom: 27px;
+}
+
+.rb-form-label {
+    display: inline-block;
+    color: var(--reg-orange);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    margin-bottom: 9px;
+}
+
+.rb-form-header h2 {
+    color: var(--reg-navy);
+    font-size: 25px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.rb-form-header p {
+    color: var(--reg-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* OTP NOTICE */
+
+.rb-otp-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 13px 14px;
+    margin-bottom: 22px;
+
+    background: #F0F7FF;
+    border: 1px solid #D8E9FC;
+    border-radius: 9px;
+}
+
+.rb-otp-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #DDEEFF;
+    border-radius: 8px;
+    color: var(--reg-blue);
+}
+
+.rb-otp-icon svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rb-otp-notice strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--reg-navy);
+    font-size: 11px;
+}
+
+.rb-otp-notice p {
+    color: #60758F;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* FORM FIELDS */
+
+.rb-register-form {
+    width: 100%;
+}
+
+.rb-register-form .field {
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+.rb-register-form .field label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: #34445C;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.rb-register-form .field input,
+.rb-register-form .field select,
+.rb-register-form .field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    min-height: 44px;
+    padding: 11px 13px;
+
+    border: 1px solid var(--reg-border);
+    border-radius: 8px;
+
+    background: #FBFCFE;
+    color: #25344A;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.rb-register-form .field textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.rb-register-form .field input:focus,
+.rb-register-form .field select:focus,
+.rb-register-form .field textarea:focus {
+    background: #fff;
+    border-color: var(--reg-blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.10);
+}
+
+.rb-register-form .field input::placeholder,
+.rb-register-form .field textarea::placeholder {
+    color: #A4ADBA;
+}
+
+.rb-register-form .field select {
+    cursor: pointer;
+}
+
+/* CHECKBOX FIELDS */
+
+.rb-register-form .field input[type="checkbox"] {
+    width: 16px;
+    min-height: 16px;
+    height: 16px;
+    padding: 0;
+    accent-color: var(--reg-blue);
+}
+
+/* RADIO FIELDS */
+
+.rb-register-form .field input[type="radio"] {
+    width: 16px;
+    min-height: 16px;
+    height: 16px;
+    accent-color: var(--reg-blue);
+}
+
+/* ERRORS */
+
+.rb-register-form .error {
+    display: block;
+    margin-top: 6px;
+    color: #DC3545;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* SUBMIT BUTTON */
+
+.rb-register-btn {
+    width: 100%;
+    min-height: 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 7px;
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        100deg,
+        #FF8500,
+        #F39A24
+    );
+
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 850;
+
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(255,133,0,.18);
+
+    transition: transform .2s, box-shadow .2s;
+}
+
+.rb-register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255,133,0,.25);
+}
+
+.rb-register-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* LOGIN LINK */
+
+.rb-login-link {
+    text-align: center;
+    margin-top: 22px;
+
+    color: var(--reg-muted);
+    font-size: 11px;
+}
+
+.rb-login-link a {
+    color: var(--reg-blue);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.rb-login-link a:hover {
+    color: var(--reg-orange);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .rb-register-wrapper {
+        max-width: 650px;
+        grid-template-columns: 1fr;
+    }
+
+    .rb-register-intro {
+        padding: 30px;
+    }
+
+    .rb-register-intro h1 {
+        margin-top: 18px;
+        font-size: 30px;
+    }
+
+    .rb-register-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .rb-intro-footer {
+        margin-top: 25px;
+    }
+
+    .rb-register-form-panel {
+        padding: 32px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .rb-register {
+        padding: 18px 10px;
+        min-height: auto;
+    }
+
+    .rb-register-wrapper {
+        border-radius: 12px;
+    }
+
+    .rb-register-intro {
+        padding: 25px 20px;
+    }
+
+    .rb-register-intro h1 {
+        font-size: 28px;
+    }
+
+    .rb-register-benefits {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .rb-intro-footer {
+        margin-top: 22px;
+        padding-top: 17px;
+    }
+
+    .rb-register-form-panel {
+        padding: 25px 20px;
+    }
+
+    .rb-form-header h2 {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .rb-register {
+        padding: 12px 7px;
+    }
+
+    .rb-register-intro,
+    .rb-register-form-panel {
+        padding: 20px 15px;
+    }
+
+    .rb-register-intro h1 {
+        font-size: 25px;
+    }
+
+    .rb-otp-notice {
+        padding: 10px;
+    }
+
+}
+</style>
+{% endblock %}
+
+
 {% block content %}
-<div class="auth">
-    <section>
-        <small>JOIN RBITEZONE</small>
-        <h1>Create your <em>{{ role_label|lower }}</em> account</h1>
-        <p>Build your professional presence and connect with opportunities.</p>
-    </section>
 
-    <section class="panel">
-        <h2>Register</h2>
-        <p class="muted">Complete the form to receive an email OTP.</p>
+<div class="rb-register">
 
-        <form method="post">
-            {% csrf_token %}
+    <div class="rb-register-wrapper">
 
-            {% for field in form %}
-                <div class="field">
-                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                    {{ field }}
+        <!-- =====================================
+             LEFT BRAND PANEL
+        ====================================== -->
 
-                    {% for error in field.errors %}
-                        <small class="error">{{ error }}</small>
-                    {% endfor %}
+        <section class="rb-register-intro">
+
+            <div class="rb-intro-content">
+
+                <div class="rb-intro-badge">
+                    <span></span>
+                    JOIN RBITEZONE
                 </div>
-            {% endfor %}
 
-            <button class="btn wide" type="submit">Create account</button>
-        </form>
+                <h1>
+                    Create Your
+                    <em>{{ role_label|lower }}</em>
+                    Account
+                </h1>
 
-        <p class="muted">
-            Already registered? <a href="{% url 'core:login' %}">Log in</a>
-        </p>
-    </section>
+                <p class="intro-description">
+                    Build your professional presence, connect
+                    with the right people, discover opportunities,
+                    and take the next step in your career journey.
+                </p>
+
+
+                <div class="rb-register-benefits">
+
+                    <div class="rb-benefit">
+
+                        <div class="rb-benefit-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 21a8 8 0 0 1 16 0"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Build Your Presence</h3>
+                            <p>Create and showcase your professional identity.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rb-benefit">
+
+                        <div class="rb-benefit-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="4"/>
+                                <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                                <path d="M16 4a4 4 0 0 1 0 8"/>
+                                <path d="M19 15a5 5 0 0 1 3 5"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Connect with People</h3>
+                            <p>Discover professionals and grow your network.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rb-benefit">
+
+                        <div class="rb-benefit-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                <path d="M8 7V4h8v3"/>
+                                <path d="M3 12h18"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Discover Opportunities</h3>
+                            <p>Explore jobs and professional opportunities.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rb-benefit">
+
+                        <div class="rb-benefit-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Learn and Grow</h3>
+                            <p>Explore courses and strengthen your skills.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="rb-intro-footer">
+                <strong>RBiteZone</strong> —
+                Find Jobs · Build Careers · Grow Together
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RIGHT REGISTRATION FORM
+        ====================================== -->
+
+        <section class="rb-register-form-panel">
+
+            <div class="rb-form-header">
+
+                <span class="rb-form-label">
+                    ACCOUNT REGISTRATION
+                </span>
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Enter your details below to get started
+                    with RBiteZone.
+                </p>
+
+            </div>
+
+
+            <!-- EMAIL OTP INFORMATION -->
+
+            <div class="rb-otp-notice">
+
+                <div class="rb-otp-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 7 9 6 9-6"/>
+                    </svg>
+                </div>
+
+                <div>
+
+                    <strong>Email verification required</strong>
+
+                    <p>
+                        After submitting your registration,
+                        you will receive an OTP on your registered
+                        email address for verification.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DJANGO REGISTRATION FORM -->
+
+            <form method="post" class="rb-register-form">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="field-help">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+
+                            <small class="error">
+                                {{ error }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <button class="rb-register-btn" type="submit">
+
+                    <span>Create Account</span>
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN -->
+
+            <p class="rb-login-link">
+                Already registered?
+                <a href="{% url 'core:login' %}">
+                    Log in to your account
+                </a>
+            </p>
+
+        </section>
+
+    </div>
+
 </div>
+
 {% endblock %}
