@@ -1,0 +1,475 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Superuser Registration | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+.su-page,
+.su-page * {
+    box-sizing: border-box;
+}
+
+.su-page {
+    min-height: calc(100vh - 80px);
+    padding: 30px 16px;
+    background: #f3f6fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.su-container {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #e7edf6;
+    box-shadow: 0 15px 45px rgba(15,45,85,.10);
+}
+
+.su-intro {
+    padding: 38px 30px;
+    background: linear-gradient(145deg,#092b55,#123b78,#0876c9);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.su-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    background: #ff8500;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.su-intro h1 {
+    font-size: clamp(25px,3vw,34px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    color: #fff;
+}
+
+.su-intro p {
+    color: #dbeaff;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 25px;
+}
+
+.su-benefits {
+    display: grid;
+    gap: 14px;
+}
+
+.su-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.su-check {
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffbd59;
+    color: #092b55;
+    font-weight: 800;
+}
+
+.su-form-panel {
+    padding: 36px 34px;
+    min-width: 0;
+}
+
+.su-heading {
+    margin-bottom: 24px;
+}
+
+.su-heading h2 {
+    margin: 0 0 7px;
+    color: #123b78;
+    font-size: 25px;
+}
+
+.su-heading p {
+    margin: 0;
+    color: #7b8799;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.su-message {
+    padding: 11px 13px;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    background: #fff3e8;
+    color: #a64c00;
+    border: 1px solid #ffdfc1;
+}
+
+.su-message.success {
+    background: #eaf8ef;
+    color: #176b39;
+    border-color: #c9ebd4;
+}
+
+.su-errors {
+    padding: 12px;
+    margin-bottom: 16px;
+    background: #fff0f0;
+    border: 1px solid #ffd2d2;
+    color: #b42318;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.su-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.su-field {
+    min-width: 0;
+}
+
+.su-field label {
+    display: block;
+    color: #34445c;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 7px;
+}
+
+.su-field input,
+.su-field select,
+.su-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #dce4ef;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: #24344b;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.su-field input:focus,
+.su-field select:focus,
+.su-field textarea:focus {
+    border-color: #0876c9;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.10);
+}
+
+.su-field-error {
+    margin-top: 6px;
+    color: #d12d2d;
+    font-size: 12px;
+}
+
+.su-help {
+    margin-top: 5px;
+    color: #8793a5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.su-key-field {
+    margin-bottom: 18px;
+}
+
+.su-key-field input {
+    border-color: #f2c58d;
+    background: #fffaf4;
+}
+
+.su-key-field input:focus {
+    border-color: #ff8500;
+    box-shadow: 0 0 0 3px rgba(255,133,0,.10);
+}
+
+.su-key-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+}
+
+.su-key-label span {
+    color: #e87500;
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.su-submit {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 23px;
+    color: #fff;
+    background: linear-gradient(100deg,#ff8500,#ed6500);
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.su-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(255,133,0,.22);
+}
+
+.su-security {
+    margin-top: 16px;
+    padding: 12px;
+    background: #f2f7fd;
+    border: 1px solid #e3edf8;
+    border-radius: 9px;
+    color: #63738a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.su-login {
+    text-align: center;
+    margin-top: 20px;
+    color: #78869b;
+    font-size: 13px;
+}
+
+.su-login a {
+    color: #0876c9;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.su-login a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width:760px) {
+    .su-container {
+        max-width: 540px;
+        grid-template-columns: 1fr;
+    }
+
+    .su-intro {
+        padding: 25px;
+    }
+
+    .su-logo {
+        margin-bottom: 15px;
+    }
+
+    .su-form-panel {
+        padding: 28px 23px;
+    }
+}
+
+@media(max-width:480px) {
+    .su-page {
+        padding: 16px 10px;
+    }
+
+    .su-container {
+        border-radius: 14px;
+    }
+
+    .su-intro,
+    .su-form-panel {
+        padding: 22px 17px;
+    }
+
+    .su-fields {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .su-heading h2 {
+        font-size: 22px;
+    }
+}
+</style>
+
+<div class="su-page">
+
+    <div class="su-container">
+
+        <!-- LEFT PANEL -->
+
+        <div class="su-intro">
+
+            <div class="su-logo">RB</div>
+
+            <h1>Platform Administrator Registration</h1>
+
+            <p>
+                Create your RBiteZone superuser account to
+                access platform administration and management.
+            </p>
+
+            <div class="su-benefits">
+
+                <div class="su-benefit">
+                    <span class="su-check">✓</span>
+                    <span>Manage platform users and accounts.</span>
+                </div>
+
+                <div class="su-benefit">
+                    <span class="su-check">✓</span>
+                    <span>Manage jobs, companies and courses.</span>
+                </div>
+
+                <div class="su-benefit">
+                    <span class="su-check">✓</span>
+                    <span>Monitor payments and subscriptions.</span>
+                </div>
+
+                <div class="su-benefit">
+                    <span class="su-check">✓</span>
+                    <span>Access platform administration tools.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT FORM PANEL -->
+
+        <div class="su-form-panel">
+
+            <div class="su-heading">
+                <h2>Create Superuser Account</h2>
+
+                <p>
+                    Enter your registration key and account details.
+                    Email verification is required.
+                </p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="su-message {% if message.tags == 'success' %}success{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" novalidate>
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="su-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <!-- SECRET REGISTRATION KEY -->
+
+                <div class="su-field su-key-field">
+
+                    <label class="su-key-label" for="registration_key">
+                        <span>Superuser Registration Key *</span>
+                        <span>Required</span>
+                    </label>
+
+                    <input
+                        type="password"
+                        name="registration_key"
+                        id="registration_key"
+                        placeholder="Enter your authorized key"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div class="su-help">
+                        Enter the secret key provided by the platform owner.
+                    </div>
+
+                </div>
+
+                <!-- REGISTRATION FIELDS -->
+
+                <div class="su-fields">
+
+                    {% for field in form %}
+
+                        <div class="su-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}*{% endif %}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="su-help">
+                                    {{ field.help_text }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="su-field-error">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <button type="submit" class="su-submit">
+                    Create Superuser Account
+                </button>
+
+            </form>
+
+            <div class="su-security">
+                <strong>Security verification:</strong>
+                Your account remains inactive until the email OTP
+                is successfully verified.
+            </div>
+
+            <div class="su-login">
+                Already have an account?
+                <a href="{% url 'core:login' %}">Sign in</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -379,25 +379,187 @@ def admin_create_trainer(request):
         {"form": form},
     )
     
+
+# =========================================================
+# SUPERUSER REGISTRATION
+# Supports multiple superuser accounts
+# Requires secret registration key + email OTP
+# =========================================================
+
+def superuser_register(request):
+
+    form = RegistrationForm(
+        request.POST or None,
+        role=User.Role.SUPERUSER,
+    )
+
+    if request.method == "POST":
+
+        entered_key = request.POST.get(
+            "registration_key",
+            ""
+        ).strip()
+
+        actual_key = getattr(
+            settings,
+            "SUPERUSER_REGISTRATION_KEY",
+            "",
+        )
+
+        # -------------------------------------------------
+        # 1. Check whether registration key is configured
+        # -------------------------------------------------
+
+        if not actual_key:
+
+            form.add_error(
+                None,
+                "Superuser registration is currently unavailable. "
+                "Please contact the platform owner."
+            )
+
+        # -------------------------------------------------
+        # 2. Validate registration key
+        # -------------------------------------------------
+
+        elif not secrets.compare_digest(
+            entered_key,
+            actual_key,
+        ):
+
+            form.add_error(
+                None,
+                "Invalid superuser registration key."
+            )
+
+        # -------------------------------------------------
+        # 3. Validate registration form
+        # -------------------------------------------------
+
+        elif form.is_valid():
+
+            user = None
+
+            try:
+
+                with transaction.atomic():
+
+                    # Create user without activating privileges.
+                    user = form.save(commit=False)
+
+                    user.role = User.Role.SUPERUSER
+
+                    user.is_active = False
+                    user.is_approved = False
+                    user.email_verified = False
+
+                    user.is_staff = False
+                    user.is_superuser = False
+
+                    user.save()
+
+                    # Use existing registration OTP system.
+                    sent = _send_otp(
+                        user,
+                        REG,
+                        request
+                    )
+
+                    if not sent:
+
+                        raise RuntimeError(
+                            "Unable to send registration OTP."
+                        )
+
+                # Save pending registration in session.
+                request.session[
+                    "pending_registration_user_id"
+                ] = user.pk
+
+                messages.success(
+                    request,
+                    "Superuser account created successfully. "
+                    "Please verify your email using the OTP."
+                )
+
+                return redirect(
+                    "core:verify_registration"
+                )
+
+            except Exception:
+
+                # Remove incomplete account if OTP delivery fails.
+                if user and user.pk:
+                    user.delete()
+
+                messages.error(
+                    request,
+                    "Registration failed or OTP could not be sent. "
+                    "Please check your email settings and try again."
+                )
+
+    return render(
+        request,
+        "core/auth/superuser_register.html",
+        {
+            "form": form,
+            "role_label": "Superuser",
+        },
+    )
+
+# =========================================================
+# REGISTRATION EMAIL OTP VERIFICATION
+# =========================================================
+
 def verify_registration(request):
-    uid = request.session.get("pending_registration_user_id")
+
+    uid = request.session.get(
+        "pending_registration_user_id"
+    )
 
     if not uid:
         return redirect("core:home")
 
-    user = get_object_or_404(User, pk=uid)
+    user = get_object_or_404(
+        User,
+        pk=uid
+    )
+
     form = OTPForm(request.POST or None)
 
     if request.method == "POST" and form.is_valid():
-        if _verify_otp(user, REG, form.cleaned_data["code"]):
+
+        code = form.cleaned_data["code"]
+
+        if _verify_otp(user, REG, code):
+
+            # ---------------------------------------------
+            # Activate verified account
+            # ---------------------------------------------
+
             user.email_verified = True
             user.is_active = True
 
-            if user.role in (
+            # ---------------------------------------------
+            # SUPERUSER ACTIVATION
+            # ---------------------------------------------
+
+            if user.role == User.Role.SUPERUSER:
+
+                user.is_approved = True
+                user.is_staff = True
+                user.is_superuser = True
+
+            # ---------------------------------------------
+            # NORMAL ROLE ACTIVATION
+            # ---------------------------------------------
+
+            elif user.role in (
                 User.Role.PROFESSIONAL,
                 User.Role.RECRUITER,
                 User.Role.TRAINER,
             ):
+
                 user.is_approved = True
 
             user.save(
@@ -405,16 +567,34 @@ def verify_registration(request):
                     "email_verified",
                     "is_active",
                     "is_approved",
+                    "is_staff",
+                    "is_superuser",
                 ]
             )
 
-            _get_shared_profile(user)
+            # ---------------------------------------------
+            # CREATE PROFILES FOR NORMAL USERS
+            # ---------------------------------------------
 
-            if user.role == User.Role.RECRUITER:
-                RecruiterProfile.objects.get_or_create(user=user)
+            if user.role != User.Role.SUPERUSER:
 
-            elif user.role == User.Role.TRAINER:
-                TrainerProfile.objects.get_or_create(user=user)
+                _get_shared_profile(user)
+
+                if user.role == User.Role.RECRUITER:
+
+                    RecruiterProfile.objects.get_or_create(
+                        user=user
+                    )
+
+                elif user.role == User.Role.TRAINER:
+
+                    TrainerProfile.objects.get_or_create(
+                        user=user
+                    )
+
+            # ---------------------------------------------
+            # CLEAR PENDING REGISTRATION SESSION
+            # ---------------------------------------------
 
             request.session.pop(
                 "pending_registration_user_id",
@@ -423,14 +603,18 @@ def verify_registration(request):
 
             messages.success(
                 request,
-                "Email verified successfully. Your account is approved. You can now log in.",
+                "Email verified successfully. "
+                "Your account is approved. You can now log in."
             )
+
             return redirect("core:login")
 
-        form.add_error(
-            "code",
-            "Invalid or expired verification code.",
-        )
+        else:
+
+            form.add_error(
+                "code",
+                "Invalid or expired verification code."
+            )
 
     return render(
         request,

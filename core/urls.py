@@ -630,7 +630,11 @@ path("cookie-policy/", views.cookie_policy, name="cookie_policy"),
 path("disclaimer/", views.disclaimer, name="disclaimer"),
 path("refund-policy/", views.refund_policy, name="refund_policy"),
 path("community-guidelines/", views.community_guidelines, name="community_guidelines"),
-
+ path(
+        "superuser/register/",
+        views.superuser_register,
+        name="superuser_register",
+    ),
 path(
     "platform-admin/",
     views.platform_admin_dashboard,
