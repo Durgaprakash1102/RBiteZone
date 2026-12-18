@@ -1,0 +1,686 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Post | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    .post-detail-page {
+        width: 100%;
+        min-height: calc(100vh - 80px);
+        padding: 24px 20px 50px;
+        background: #F5F7FB;
+        box-sizing: border-box;
+    }
+
+    .post-detail-layout {
+        max-width: 1440px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 230px minmax(0, 760px) 230px;
+        gap: 22px;
+        align-items: start;
+        justify-content: center;
+    }
+
+    .post-detail-sidebar {
+        position: sticky;
+        top: 90px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    .post-detail-main {
+        min-width: 0;
+    }
+
+    .post-detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        color: #0876C9;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .post-detail-back:hover {
+        color: #0B2C5B;
+        text-decoration: underline;
+    }
+
+    .post-detail-heading {
+        margin: 0 0 15px;
+        color: #123B78;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .post-detail-card {
+        min-width: 0;
+    }
+
+    /* Advertisement cards */
+
+    .feed-ad-card {
+        overflow: hidden;
+        padding: 13px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(15, 35, 70, 0.04);
+    }
+
+    .feed-ad-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        color: #718096;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+
+    .feed-ad-label span:last-child {
+        padding: 3px 7px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 5px;
+    }
+
+    .feed-ad-image-link {
+        display: block;
+        overflow: hidden;
+        border-radius: 9px;
+    }
+
+    .feed-ad-image {
+        display: block;
+        width: 100%;
+        max-height: 155px;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        transition: transform .25s ease;
+    }
+
+    .feed-ad-image-link:hover .feed-ad-image {
+        transform: scale(1.04);
+    }
+
+    .feed-ad-card h3 {
+        margin: 11px 0 5px;
+        color: #123B78;
+        font-size: 14px;
+        line-height: 1.45;
+        font-weight: 800;
+    }
+
+    .feed-ad-card p {
+        margin: 0;
+        color: #718096;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .feed-ad-link {
+        display: inline-block;
+        margin-top: 10px;
+        color: #0876C9;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .feed-ad-link:hover {
+        text-decoration: underline;
+    }
+
+    /* RBiteZone fallback promotions */
+
+    .feed-promo-card {
+        padding: 15px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 14px;
+        box-shadow: 0 3px 12px rgba(15, 35, 70, 0.04);
+    }
+
+    .feed-promo-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 37px;
+        height: 37px;
+        margin-bottom: 11px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 900;
+    }
+
+    .feed-promo-card h3 {
+        margin: 0 0 6px;
+        color: #123B78;
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.45;
+    }
+
+    .feed-promo-card p {
+        margin: 0;
+        color: #718096;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .feed-promo-card a {
+        display: inline-block;
+        margin-top: 10px;
+        color: #0876C9;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .feed-promo-card a:hover {
+        text-decoration: underline;
+    }
+
+    .feed-ad-contact {
+        padding: 15px;
+        border: 1px solid #D9E6F5;
+        border-radius: 13px;
+        background: linear-gradient(135deg, #FFFFFF, #EAF2FC);
+    }
+
+    .feed-ad-contact span {
+        display: block;
+        color: #64748B;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .feed-ad-contact a {
+        display: inline-block;
+        margin-top: 8px;
+        color: #0876C9;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .feed-ad-contact a:hover {
+        text-decoration: underline;
+    }
+
+    .post-detail-empty {
+        padding: 35px 20px;
+        text-align: center;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 14px;
+    }
+
+    .post-detail-empty h3 {
+        margin: 0 0 8px;
+        color: #123B78;
+    }
+
+    .post-detail-empty p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    /* Repost confirmation modal */
+
+    .social-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(11, 31, 59, .58);
+    }
+
+    .social-modal.is-open {
+        display: flex;
+    }
+
+    .social-modal-content {
+        width: 100%;
+        max-width: 460px;
+        padding: 22px;
+        background: #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+    }
+
+    .social-modal-content h3 {
+        margin: 0 0 8px;
+        color: #123B78;
+        font-size: 18px;
+    }
+
+    .social-modal-content p {
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .social-modal-content textarea {
+        width: 100%;
+        min-height: 90px;
+        padding: 12px;
+        resize: vertical;
+        border: 1px solid #DCE4EF;
+        border-radius: 9px;
+        outline: none;
+        font: inherit;
+        box-sizing: border-box;
+    }
+
+    .social-modal-content textarea:focus {
+        border-color: #0876C9;
+    }
+
+    .social-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .social-modal-actions button {
+        padding: 9px 16px;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .social-modal-cancel {
+        color: #475569;
+        background: #EDF1F6;
+    }
+
+    .social-modal-confirm {
+        color: #FFFFFF;
+        background: #0876C9;
+    }
+
+    /* Image lightbox */
+
+    .social-lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        background: rgba(0, 0, 0, .9);
+    }
+
+    .social-lightbox.is-open {
+        display: flex;
+    }
+
+    .social-lightbox img {
+        display: block;
+        max-width: 95%;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
+    .social-lightbox-close {
+        position: absolute;
+        top: 18px;
+        right: 25px;
+        color: #FFFFFF;
+        background: transparent;
+        border: 0;
+        font-size: 32px;
+        cursor: pointer;
+    }
+
+    @media (max-width: 1100px) {
+        .post-detail-layout {
+            grid-template-columns: 200px minmax(0, 1fr);
+        }
+
+        .post-detail-right-sidebar {
+            display: none;
+        }
+    }
+
+    @media (max-width: 760px) {
+        .post-detail-page {
+            padding: 15px 10px 35px;
+        }
+
+        .post-detail-layout {
+            display: block;
+        }
+
+        .post-detail-left-sidebar,
+        .post-detail-right-sidebar {
+            display: none;
+        }
+
+        .post-detail-heading {
+            font-size: 19px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="post-detail-page">
+
+    <div class="post-detail-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="post-detail-sidebar post-detail-left-sidebar">
+
+            {% for ad in left_ads %}
+                {% include "core/ads/_ad_card.html" with ad=ad %}
+            {% empty %}
+
+                <div class="feed-promo-card">
+                    <div class="feed-promo-icon">RB</div>
+                    <h3>Build your professional identity</h3>
+                    <p>Create a professional profile, showcase your skills and connect with opportunities.</p>
+                    <a href="{% url 'core:people_directory' %}">
+                        Explore professionals →
+                    </a>
+                </div>
+
+                <div class="feed-promo-card">
+                    <div class="feed-promo-icon">✦</div>
+                    <h3>Upgrade your skills</h3>
+                    <p>Discover learning opportunities and take the next step in your career.</p>
+                    <a href="{% url 'core:course_catalog' %}">
+                        Explore courses →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+            <div class="feed-ad-contact">
+                <span>Want to promote your business on RBiteZone?</span>
+                <a href="{% url 'core:home' %}">
+                    Contact RBiteZone →
+                </a>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN POST CONTENT -->
+        <main class="post-detail-main">
+
+            <a href="{% url 'core:feed_home' %}" class="post-detail-back">
+                <span aria-hidden="true">←</span>
+                Back to feed
+            </a>
+
+            <h1 class="post-detail-heading">Post</h1>
+
+            <div class="post-detail-card">
+
+                {% include "core/feed/_post_card.html" with post=post %}
+
+            </div>
+
+        </main>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="post-detail-sidebar post-detail-right-sidebar">
+
+            {% for ad in right_ads %}
+                {% include "core/ads/_ad_card.html" with ad=ad %}
+            {% empty %}
+
+                <div class="feed-promo-card">
+                    <div class="feed-promo-icon">✓</div>
+                    <h3>Find your next great hire</h3>
+                    <p>Connect with skilled professionals and discover talent for your organization.</p>
+                    <a href="{% url 'core:people_directory' %}">
+                        Find talent →
+                    </a>
+                </div>
+
+                <div class="feed-promo-card">
+                    <div class="feed-promo-icon">↗</div>
+                    <h3>Connect. Share. Grow.</h3>
+                    <p>Share your professional journey, exchange ideas and grow your network.</p>
+                    <a href="{% url 'core:feed_home' %}">
+                        Explore the feed →
+                    </a>
+                </div>
+
+            {% endfor %}
+
+            <div class="feed-ad-contact">
+                <span>Reach professionals, recruiters and trainers.</span>
+                <a href="{% url 'core:home' %}">
+                    Advertise with us →
+                </a>
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+
+<!-- REPOST CONFIRMATION MODAL -->
+<div class="social-modal" id="repostModal" aria-hidden="true">
+    <div class="social-modal-content">
+
+        <h3>Share this post?</h3>
+        <p>
+            Add your thoughts before sharing this post with your network.
+        </p>
+
+        <form id="repostForm" method="post">
+            {% csrf_token %}
+
+            <textarea
+                name="caption"
+                id="repostCaption"
+                placeholder="Write something about this post..."
+            ></textarea>
+
+            <div class="social-modal-actions">
+                <button
+                    type="button"
+                    class="social-modal-cancel"
+                    id="closeRepostModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="social-modal-confirm"
+                >
+                    Share post
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+<!-- IMAGE LIGHTBOX -->
+<div class="social-lightbox" id="socialLightbox" aria-hidden="true">
+    <button
+        type="button"
+        class="social-lightbox-close"
+        id="closeSocialLightbox"
+        aria-label="Close image"
+    >
+        &times;
+    </button>
+
+    <img src="" alt="Post image preview" id="socialLightboxImage">
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'core/js/social-feed.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /*
+     * Repost modal.
+     * The repost button in _post_card.html should expose:
+     * data-repost-button
+     * data-repost-url
+     */
+
+    const repostModal = document.getElementById("repostModal");
+    const repostForm = document.getElementById("repostForm");
+    const repostCaption = document.getElementById("repostCaption");
+    const closeRepostModal = document.getElementById("closeRepostModal");
+
+    document.querySelectorAll("[data-repost-button]").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            const repostUrl = button.dataset.repostUrl;
+
+            if (!repostUrl || !repostModal || !repostForm) {
+                return;
+            }
+
+            repostForm.action = repostUrl;
+            repostCaption.value = "";
+            repostModal.classList.add("is-open");
+            repostModal.setAttribute("aria-hidden", "false");
+        });
+    });
+
+    function closeRepost() {
+        if (!repostModal) return;
+
+        repostModal.classList.remove("is-open");
+        repostModal.setAttribute("aria-hidden", "true");
+    }
+
+    if (closeRepostModal) {
+        closeRepostModal.addEventListener("click", closeRepost);
+    }
+
+    if (repostModal) {
+        repostModal.addEventListener("click", function (event) {
+            if (event.target === repostModal) {
+                closeRepost();
+            }
+        });
+    }
+
+
+    /*
+     * Copy post link.
+     * The copy button in _post_card.html should have:
+     * data-copy-post-link
+     */
+
+    document.querySelectorAll("[data-copy-post-link]").forEach(function (button) {
+        button.addEventListener("click", async function (event) {
+            event.preventDefault();
+
+            const postUrl = button.dataset.copyPostLink || window.location.href;
+
+            try {
+                await navigator.clipboard.writeText(
+                    new URL(postUrl, window.location.origin).href
+                );
+
+                const originalText = button.textContent;
+                button.textContent = "Copied!";
+
+                setTimeout(function () {
+                    button.textContent = originalText;
+                }, 1800);
+
+            } catch (error) {
+                window.prompt("Copy this post link:", postUrl);
+            }
+        });
+    });
+
+
+    /*
+     * Post image lightbox.
+     */
+
+    const lightbox = document.getElementById("socialLightbox");
+    const lightboxImage = document.getElementById("socialLightboxImage");
+    const closeLightboxButton = document.getElementById("closeSocialLightbox");
+
+    document.querySelectorAll(".social-post-image").forEach(function (image) {
+        image.addEventListener("click", function () {
+            if (!lightbox || !lightboxImage) return;
+
+            lightboxImage.src = image.currentSrc || image.src;
+            lightbox.classList.add("is-open");
+            lightbox.setAttribute("aria-hidden", "false");
+        });
+    });
+
+    function closeLightbox() {
+        if (!lightbox || !lightboxImage) return;
+
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImage.src = "";
+    }
+
+    if (closeLightboxButton) {
+        closeLightboxButton.addEventListener("click", closeLightbox);
+    }
+
+    if (lightbox) {
+        lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    }
+
+
+    /*
+     * Close modals with Escape.
+     */
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeRepost();
+            closeLightbox();
+        }
+    });
+
+});
+</script>
+{% endblock %}

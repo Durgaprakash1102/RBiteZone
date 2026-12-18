@@ -1,0 +1,894 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Log in | RBiteZone{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* =========================================
+   RBITEZONE LOGIN PAGE
+========================================= */
+
+.auth-page {
+    background: #F4F7FC;
+}
+
+.auth-page .content-wrapper {
+    padding: 0 !important;
+    min-height: 0;
+}
+
+.auth-page .main-content {
+    min-width: 0;
+}
+
+.auth-container {
+    min-height: calc(100vh - 130px);
+    width: 100%;
+    padding: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-layout {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 580px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 50px rgba(18, 59, 120, .09);
+    border: 1px solid #E7ECF4;
+}
+
+/* =========================================
+   LEFT BRANDING PANEL
+========================================= */
+
+.auth-brand-panel {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 38px;
+
+    background: linear-gradient(
+        145deg,
+        #092B55 0%,
+        #123F78 55%,
+        #0876C9 100%
+    );
+
+    color: #FFFFFF;
+}
+
+.auth-brand-panel::before {
+    content: "";
+    position: absolute;
+
+    width: 340px;
+    height: 340px;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+
+    right: -140px;
+    top: -100px;
+}
+
+.auth-brand-panel::after {
+    content: "";
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+
+    right: -90px;
+    bottom: -110px;
+}
+
+.auth-brand-content,
+.auth-brand-footer,
+.auth-logo {
+    position: relative;
+    z-index: 2;
+}
+
+.auth-logo {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 9px 13px;
+    background: #FFFFFF;
+    border-radius: 9px;
+}
+
+.auth-logo img {
+    display: block;
+    width: 185px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.auth-brand-content {
+    margin: 40px 0;
+}
+
+.auth-eyebrow {
+    display: inline-block;
+
+    padding: 7px 13px;
+    margin-bottom: 18px;
+
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 30px;
+
+    color: #FFC16F;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.auth-brand-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(32px, 3.5vw, 43px);
+    font-weight: 850;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.auth-brand-content h1 span {
+    color: #FF9B25;
+}
+
+.auth-brand-content > p {
+    max-width: 420px;
+    color: #D9E8F9;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+/* BENEFITS */
+
+.auth-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.auth-benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.auth-benefit-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 9px;
+    background: rgba(255,255,255,.12);
+
+    color: #FFB34D;
+    font-size: 18px;
+}
+
+.auth-benefit-text strong {
+    display: block;
+    color: #FFFFFF;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.auth-benefit-text small {
+    color: #C8DAEF;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.auth-brand-footer {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+
+    color: #D3E1F0;
+    font-size: 11px;
+}
+
+.auth-brand-footer span {
+    color: #FF9B25;
+    font-weight: 800;
+}
+
+/* =========================================
+   RIGHT LOGIN PANEL
+========================================= */
+
+.auth-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 45px 48px;
+    background: #FFFFFF;
+}
+
+.auth-mobile-logo {
+    display: none;
+}
+
+.auth-form-heading {
+    margin-bottom: 25px;
+}
+
+.auth-form-heading small {
+    display: block;
+    color: #F5820B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.auth-form-heading h2 {
+    color: #092B55;
+    font-size: 29px;
+    font-weight: 850;
+    margin-bottom: 9px;
+}
+
+.auth-form-heading p {
+    color: #8490A2;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   DJANGO FORM
+========================================= */
+
+.auth-form {
+    width: 100%;
+}
+
+.auth-form .field {
+    margin-bottom: 17px;
+}
+
+.auth-form .field label {
+    display: block;
+    color: #293B54;
+    font-size: 12px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.auth-form .field input,
+.auth-form .field select,
+.auth-form .field textarea {
+    width: 100%;
+    min-height: 45px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #DCE4EF;
+    border-radius: 7px;
+
+    background: #FAFBFD;
+    color: #25344A;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    transition: .25s ease;
+}
+
+.auth-form .field input:focus,
+.auth-form .field select:focus,
+.auth-form .field textarea:focus {
+    border-color: #167BC0;
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(22,123,192,.10);
+}
+
+.auth-form .field input::placeholder {
+    color: #A6AFBD;
+}
+
+.auth-form .field input[type="checkbox"] {
+    width: auto;
+    min-height: auto;
+    accent-color: #123F78;
+}
+
+.auth-form .field input[type="checkbox"],
+.auth-form .field input[type="radio"] {
+    cursor: pointer;
+}
+
+.auth-form .field .helptext {
+    display: block;
+    margin-top: 6px;
+    color: #8995A5;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.auth-form .field ul {
+    padding-left: 18px;
+    margin-top: 6px;
+    color: #8995A5;
+    font-size: 10px;
+}
+
+.auth-form .field img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* FIELD ERRORS */
+
+.auth-error {
+    display: block;
+    margin-top: 6px;
+    color: #DC3545;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.auth-form-error {
+    padding: 11px 13px;
+    margin-bottom: 16px;
+
+    background: #FFF1F1;
+    border: 1px solid #FFD4D4;
+    border-radius: 7px;
+
+    color: #C62828;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PASSWORD AND FORGOT PASSWORD
+========================================= */
+
+.auth-form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0 20px;
+}
+
+.auth-remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: #68768B;
+    font-size: 11px;
+}
+
+.auth-remember input {
+    accent-color: #123F78;
+}
+
+.auth-forgot {
+    color: #167BC0;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.auth-forgot:hover {
+    color: #F5820B;
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.auth-submit {
+    width: 100%;
+    min-height: 47px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #F5820B;
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.auth-submit:hover {
+    background: #123F78;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(18,63,120,.15);
+}
+
+.auth-submit span {
+    font-size: 17px;
+}
+
+/* =========================================
+   SIGNUP LINKS
+========================================= */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 23px 0;
+
+    color: #A1AAB7;
+    font-size: 10px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #E8EDF4;
+}
+
+.auth-register {
+    text-align: center;
+}
+
+.auth-register > p {
+    color: #8995A5;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.auth-register-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.auth-register-links a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 11px 8px;
+
+    border: 1px solid #DCE4EF;
+    border-radius: 7px;
+
+    color: #123F78;
+    font-size: 11px;
+    font-weight: 750;
+
+    transition: .2s ease;
+}
+
+.auth-register-links a:hover {
+    background: #FFF2E2;
+    border-color: #F5820B;
+    color: #D66C00;
+}
+
+/* =========================================
+   SECURITY NOTE
+========================================= */
+
+.auth-security {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 24px;
+
+    color: #8995A5;
+    font-size: 10px;
+    text-align: center;
+}
+
+.auth-security span {
+    color: #16A36A;
+    font-size: 15px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(max-width: 900px) {
+
+    .auth-container {
+        padding: 20px;
+    }
+
+    .auth-layout {
+        max-width: 700px;
+        grid-template-columns: .85fr 1.15fr;
+    }
+
+    .auth-brand-panel {
+        padding: 28px;
+    }
+
+    .auth-logo img {
+        width: 145px;
+    }
+
+    .auth-brand-content h1 {
+        font-size: 30px;
+    }
+
+    .auth-form-panel {
+        padding: 35px 27px;
+    }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width: 650px) {
+
+    .auth-container {
+        padding: 15px;
+        min-height: auto;
+    }
+
+    .auth-layout {
+        max-width: 460px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+        border-radius: 12px;
+    }
+
+    .auth-brand-panel {
+        display: none;
+    }
+
+    .auth-form-panel {
+        padding: 27px 23px;
+    }
+
+    .auth-mobile-logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+
+    .auth-mobile-logo img {
+        width: 175px;
+        max-height: 65px;
+        object-fit: contain;
+    }
+
+    .auth-form-heading h2 {
+        font-size: 26px;
+    }
+
+    .auth-security {
+        margin-top: 20px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width: 360px) {
+
+    .auth-container {
+        padding: 10px;
+    }
+
+    .auth-form-panel {
+        padding: 23px 16px;
+    }
+
+    .auth-form-heading h2 {
+        font-size: 24px;
+    }
+
+    .auth-register-links {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-layout">
+
+        <!-- =================================
+             LEFT BRANDING PANEL
+        ================================== -->
+
+        <section class="auth-brand-panel">
+
+            <a href="/" class="auth-logo">
+                <img
+                    src="{% static 'core/images/rbitezone-logo.png' %}"
+                    alt="RBiteZone"
+                >
+            </a>
+
+
+            <div class="auth-brand-content">
+
+                <span class="auth-eyebrow">
+                    WELCOME BACK
+                </span>
+
+                <h1>
+                    Your next chapter
+                    starts <span>here.</span>
+                </h1>
+
+                <p>
+                    Sign in to discover opportunities, connect
+                    with professionals, showcase your expertise,
+                    and continue building the career you've always wanted.
+                </p>
+
+
+                <div class="auth-benefits">
+
+                    <div class="auth-benefit">
+
+                        <div class="auth-benefit-icon">⌕</div>
+
+                        <div class="auth-benefit-text">
+                            <strong>Discover Opportunities</strong>
+                            <small>
+                                Find career opportunities that match your goals.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-benefit">
+
+                        <div class="auth-benefit-icon">◎</div>
+
+                        <div class="auth-benefit-text">
+                            <strong>Build Your Network</strong>
+                            <small>
+                                Connect and collaborate with professionals.
+                            </small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-benefit">
+
+                        <div class="auth-benefit-icon">✦</div>
+
+                        <div class="auth-benefit-text">
+                            <strong>Grow Your Expertise</strong>
+                            <small>
+                                Learn new skills and move your career forward.
+                            </small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-brand-footer">
+                Your Career. Your Network.
+                <span>Your Next Opportunity.</span>
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RIGHT LOGIN FORM
+        ================================== -->
+
+        <section class="auth-form-panel">
+
+
+            <!-- Mobile Logo -->
+
+            <a href="/" class="auth-mobile-logo">
+                <img
+                    src="{% static 'core/images/logo.png' %}"
+                    alt="RBiteZone"
+                >
+            </a>
+
+
+            <div class="auth-form-heading">
+
+                <small>YOUR PROFESSIONAL JOURNEY</small>
+
+                <h2>Welcome Back!</h2>
+
+                <p>
+                    Log in to your RBiteZone account
+                    and pick up where you left off.
+                </p>
+
+            </div>
+
+
+            <form method="post"
+                  class="auth-form"
+                  novalidate>
+
+                {% csrf_token %}
+
+
+                <!-- Non-field Errors -->
+
+                {% if form.non_field_errors %}
+
+                    <div class="auth-form-error">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}<br>
+                        {% endfor %}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Dynamic Django Form Fields -->
+
+                {% for field in form %}
+
+                    <div class="field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+
+                        {% if field.help_text %}
+                            <small class="helptext">
+                                {{ field.help_text|safe }}
+                            </small>
+                        {% endif %}
+
+
+                        {% for error in field.errors %}
+                            <small class="auth-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <!-- Forgot Password -->
+
+                <div class="auth-form-options">
+
+                    <span class="auth-remember">
+                        <span>🔒</span>
+                        Secure login
+                    </span>
+
+                    <a href="{% url 'core:forgot_password' %}"
+                       class="auth-forgot">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button type="submit" class="auth-submit">
+
+                    Continue Securely
+
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- Registration -->
+
+            <div class="auth-divider">
+                NEW TO RBITEZONE?
+            </div>
+
+
+            <div class="auth-register">
+
+                <p>
+                    Create your account and start exploring opportunities.
+                </p>
+
+                <div class="auth-register-links">
+
+                    <a href="{% url 'core:register_professional' %}">
+                        Professional Signup →
+                    </a>
+
+                    <a href="{% url 'core:register_recruiter' %}">
+                        Recruiter Signup →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Security Information -->
+
+            <div class="auth-security">
+
+                <span>✓</span>
+
+                Your account is protected with secure authentication.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

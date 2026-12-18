@@ -1,0 +1,148 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Secure Checkout | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+.checkout-page {
+    max-width: 620px;
+    margin: 35px auto;
+    padding: 18px;
+    color: #172033;
+}
+.checkout-card {
+    padding: 28px;
+    border: 1px solid #e3e7ef;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(20,35,70,.06);
+}
+.checkout-card h1 { margin-top: 0; }
+.checkout-muted { color: #667085; }
+.checkout-price { margin: 24px 0; font-size: 32px; font-weight: 800; }
+.checkout-button {
+    width: 100%;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #5656ca;
+    color: white;
+    font-weight: 750;
+    cursor: pointer;
+}
+.checkout-button:disabled { opacity: .6; cursor: wait; }
+.checkout-message { margin-top: 14px; font-size: 13px; }
+.checkout-back { display: inline-block; margin-top: 18px; color: #5656ca; }
+</style>
+
+<div class="checkout-page">
+    <section class="checkout-card">
+        <h1>Secure checkout</h1>
+
+        <p class="checkout-muted">
+            Company: <strong>{{ company.name }}</strong>
+        </p>
+        <p class="checkout-muted">
+            Selected plan: <strong>{{ plan.name }}</strong>
+        </p>
+
+        <div class="checkout-price">
+            {{ currency }} {{ plan.price|floatformat:2 }}
+        </div>
+
+        <p class="checkout-muted">
+            {{ plan.active_job_slots }} active job slots for
+            {{ plan.billing_period_days }} days.
+        </p>
+
+        <button id="pay-button" class="checkout-button" type="button">
+            Pay securely with Razorpay
+        </button>
+
+        <p id="checkout-message" class="checkout-message" role="status"></p>
+
+        <form id="verify-form" method="post"
+              action="{% url 'core:subscription_verify_payment' company.slug %}">
+            {% csrf_token %}
+            <input type="hidden" name="razorpay_order_id" id="payment-order-id">
+            <input type="hidden" name="razorpay_payment_id" id="payment-id">
+            <input type="hidden" name="razorpay_signature" id="payment-signature">
+        </form>
+
+        <a class="checkout-back"
+           href="{% url 'core:subscription_plans' company.slug %}">
+            Back to plans
+        </a>
+    </section>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(() => {
+    const button = document.getElementById("pay-button");
+    const message = document.getElementById("checkout-message");
+    const verifyForm = document.getElementById("verify-form");
+
+    button.addEventListener("click", () => {
+        message.textContent = "";
+
+        if (typeof window.Razorpay === "undefined") {
+            message.textContent =
+                "Razorpay checkout did not load. Check your internet connection.";
+            return;
+        }
+
+        button.disabled = true;
+
+        const options = {
+            key: "{{ razorpay_key_id|escapejs }}",
+            amount: "{{ amount_paise }}",
+            currency: "{{ currency|escapejs }}",
+            name: "RBiteZone",
+            description: "{{ plan.name|escapejs }} subscription",
+            order_id: "{{ razorpay_order_id|escapejs }}",
+            prefill: {
+                name: "{{ user.get_full_name|escapejs }}",
+                email: "{{ user.email|escapejs }}"
+            },
+            handler: function (response) {
+                document.getElementById("payment-order-id").value =
+                    response.razorpay_order_id;
+                document.getElementById("payment-id").value =
+                    response.razorpay_payment_id;
+                document.getElementById("payment-signature").value =
+                    response.razorpay_signature;
+
+                message.textContent = "Verifying your payment...";
+                verifyForm.submit();
+            },
+            modal: {
+                ondismiss: function () {
+                    button.disabled = false;
+                    message.textContent =
+                        "Checkout was closed. Your current plan has not changed.";
+                }
+            }
+        };
+
+        try {
+            const checkout = new Razorpay(options);
+
+            checkout.on("payment.failed", function () {
+                button.disabled = false;
+                message.textContent =
+                    "Payment failed. Please try again.";
+            });
+
+            checkout.open();
+        } catch (error) {
+            button.disabled = false;
+            message.textContent =
+                "Unable to open checkout. Please try again.";
+            console.error("Razorpay checkout error:", error);
+        }
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,1960 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}
+    {{ profile.user.get_full_name|default:profile.user.username }} | RBiteZone
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =========================================================
+   RBITEZONE PROFILE PAGE
+========================================================= */
+
+:root {
+    --rb-primary: #123B78;
+    --rb-blue: #0876C9;
+    --rb-orange: #FF8500;
+    --rb-orange-hover: #E87500;
+    --rb-bg: #F5F7FB;
+    --rb-white: #FFFFFF;
+    --rb-text: #182230;
+    --rb-muted: #687588;
+    --rb-border: #E4E9F1;
+    --rb-shadow: 0 4px 18px rgba(18, 59, 120, .06);
+    --rb-radius: 16px;
+}
+
+.profile-page {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 22px 20px 50px;
+    color: var(--rb-text);
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    align-items: start;
+}
+
+.profile-main {
+    min-width: 0;
+}
+
+.profile-side {
+    position: sticky;
+    top: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* =========================================================
+   COMMON CARDS
+========================================================= */
+
+.rb-card {
+    background: var(--rb-white);
+    border: 1px solid var(--rb-border);
+    border-radius: var(--rb-radius);
+    box-shadow: var(--rb-shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.rb-card-body {
+    padding: 24px;
+}
+
+.rb-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rb-section-heading h2 {
+    font-size: 19px;
+    font-weight: 750;
+    color: var(--rb-primary);
+    margin: 0;
+}
+
+.rb-section-heading p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.rb-muted {
+    color: var(--rb-muted);
+    font-size: 13px;
+}
+
+.rb-preserve {
+    white-space: pre-line;
+    line-height: 1.8;
+    color: #455468;
+    margin: 10px 0 0;
+}
+
+.rb-empty {
+    padding: 20px;
+    border: 1px dashed #D7DFEA;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--rb-muted);
+    font-size: 13px;
+    background: #FAFBFD;
+}
+
+/* =========================================================
+   PROFILE HERO / COVER
+========================================================= */
+
+.rb-profile-hero {
+    background: var(--rb-white);
+    border: 1px solid var(--rb-border);
+    border-radius: var(--rb-radius);
+    overflow: hidden;
+    box-shadow: var(--rb-shadow);
+    margin-bottom: 20px;
+}
+
+/*
+   IMPORTANT:
+   Cover takes the complete available width.
+   Image fills the entire cover area without gaps.
+*/
+
+.rb-cover {
+    width: 100%;
+    height: 270px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.18), transparent 25%),
+        linear-gradient(120deg, #123B78 0%, #0876C9 55%, #FF8500 130%);
+}
+
+.rb-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Decorative cover overlay */
+
+.rb-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 28, 59, .02),
+        rgba(9, 28, 59, .12)
+    );
+}
+
+.rb-profile-content {
+    padding: 0 28px 26px;
+    position: relative;
+}
+
+/* Profile photo */
+
+.rb-avatar-wrap {
+    width: 156px;
+    height: 156px;
+    border-radius: 50%;
+    padding: 6px;
+    background: #FFFFFF;
+    margin-top: -82px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 3px 14px rgba(0,0,0,.12);
+}
+
+.rb-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    color: #FFFFFF;
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.rb-avatar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+.rb-profile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.rb-profile-identity {
+    min-width: 0;
+    flex: 1;
+}
+
+.rb-profile-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 13px;
+}
+
+.rb-profile-name {
+    font-size: 27px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--rb-primary);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.rb-profile-headline {
+    font-size: 15px;
+    color: #35445A;
+    margin: 10px 0;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.rb-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    color: var(--rb-muted);
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.rb-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rb-meta-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--rb-orange);
+    display: inline-block;
+}
+
+.rb-open-work {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 15px;
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: #EAF8F0;
+    color: #167345;
+    font-size: 12px;
+    font-weight: 750;
+    border: 1px solid #C8EAD6;
+}
+
+.rb-open-work-dot {
+    width: 7px;
+    height: 7px;
+    background: #20A464;
+    border-radius: 50%;
+}
+
+.rb-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 18px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.rb-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.rb-btn-primary {
+    background: var(--rb-primary);
+    color: #FFFFFF;
+}
+
+.rb-btn-primary:hover {
+    background: #0C2E61;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.rb-btn-orange {
+    background: var(--rb-orange);
+    color: #FFFFFF;
+}
+
+.rb-btn-orange:hover {
+    background: var(--rb-orange-hover);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.rb-btn-outline {
+    background: #FFFFFF;
+    color: var(--rb-primary);
+    border-color: #C9D6E8;
+}
+
+.rb-btn-outline:hover {
+    border-color: var(--rb-blue);
+    background: #F2F7FD;
+    color: var(--rb-primary);
+}
+
+.rb-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================================
+   SOCIAL LINKS
+========================================================= */
+
+.rb-social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--rb-border);
+}
+
+.rb-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid var(--rb-border);
+    border-radius: 8px;
+    color: var(--rb-primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.rb-social-link:hover {
+    background: #EFF6FF;
+    border-color: #B9D5F2;
+    color: var(--rb-blue);
+}
+
+/* =========================================================
+   ROLE INFORMATION
+========================================================= */
+
+.rb-role-card {
+    background: linear-gradient(120deg, #F3F7FF, #FFFFFF);
+    border: 1px solid #DCE7F5;
+    border-radius: 13px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.rb-role-card h2 {
+    font-size: 17px;
+    font-weight: 750;
+    color: var(--rb-primary);
+    margin: 0 0 17px;
+}
+
+.rb-role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rb-role-field {
+    min-width: 0;
+}
+
+.rb-role-field label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--rb-muted);
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.rb-role-field strong {
+    font-size: 14px;
+    color: var(--rb-text);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.rb-about-text {
+    color: #455468;
+    line-height: 1.85;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+/* =========================================================
+   EXPERIENCE / EDUCATION TIMELINE
+========================================================= */
+
+.rb-timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+.rb-timeline-item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.rb-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.rb-timeline-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rb-primary);
+    background: #EAF2FC;
+    font-size: 18px;
+    font-weight: 800;
+    z-index: 1;
+}
+
+.rb-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    top: 45px;
+    bottom: 0;
+    width: 1px;
+    background: #DCE5F0;
+}
+
+.rb-entry-title {
+    font-size: 15px;
+    color: var(--rb-text);
+    font-weight: 750;
+    margin: 1px 0 5px;
+    line-height: 1.5;
+}
+
+.rb-entry-subtitle {
+    color: #35445A;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.rb-entry-date {
+    color: var(--rb-muted);
+    font-size: 12px;
+    margin: 0 0 9px;
+}
+
+.rb-entry-description {
+    color: #586579;
+    font-size: 13px;
+    line-height: 1.75;
+    white-space: pre-line;
+    margin: 8px 0 0;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.rb-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rb-skill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    background: #F1F6FC;
+    border: 1px solid #DCE8F5;
+    color: var(--rb-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rb-skill-level {
+    font-size: 10px;
+    color: var(--rb-muted);
+    font-weight: 600;
+}
+
+/* =========================================================
+   CERTIFICATIONS / PROJECTS / LANGUAGES
+========================================================= */
+
+.rb-item-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.rb-info-item {
+    border: 1px solid var(--rb-border);
+    border-radius: 12px;
+    padding: 17px;
+    background: #FFFFFF;
+    transition: .2s ease;
+    min-width: 0;
+}
+
+.rb-info-item:hover {
+    border-color: #BDD2ED;
+    box-shadow: 0 4px 14px rgba(18,59,120,.06);
+    transform: translateY(-2px);
+}
+
+.rb-info-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #EDF4FD;
+    color: var(--rb-blue);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.rb-info-item h3 {
+    font-size: 14px;
+    color: var(--rb-primary);
+    font-weight: 750;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.rb-info-item p {
+    color: var(--rb-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 5px 0;
+    white-space: pre-line;
+}
+
+.rb-info-item a {
+    color: var(--rb-blue);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 9px;
+}
+
+.rb-info-item a:hover {
+    color: var(--rb-orange-hover);
+}
+
+/* Languages */
+
+.rb-language-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rb-language-item {
+    border: 1px solid var(--rb-border);
+    background: #FAFBFD;
+    border-radius: 10px;
+    padding: 12px 15px;
+    min-width: 145px;
+}
+
+.rb-language-item strong {
+    display: block;
+    font-size: 13px;
+    color: var(--rb-primary);
+}
+
+.rb-language-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--rb-muted);
+    margin-top: 4px;
+}
+
+/* =========================================================
+   ANALYTICS
+========================================================= */
+
+.rb-analytics-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.rb-analytics-stat {
+    border: 1px solid var(--rb-border);
+    background: linear-gradient(135deg, #F4F8FF, #FFFFFF);
+    border-radius: 13px;
+    padding: 19px;
+}
+
+.rb-stat-label {
+    display: block;
+    color: var(--rb-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.rb-stat-number {
+    display: block;
+    color: var(--rb-primary);
+    font-size: 29px;
+    font-weight: 850;
+    margin-top: 7px;
+}
+
+.rb-stat-caption {
+    display: block;
+    color: var(--rb-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.rb-analytics-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rb-viewer-box {
+    border: 1px solid var(--rb-border);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 0;
+}
+
+.rb-viewer-box h3 {
+    color: var(--rb-primary);
+    font-size: 13px;
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.rb-viewer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.rb-viewer:last-child {
+    border-bottom: 0;
+}
+
+.rb-viewer-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #EAF2FC;
+    color: var(--rb-primary);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rb-viewer-details {
+    min-width: 0;
+}
+
+.rb-viewer-details strong {
+    display: block;
+    font-size: 12px;
+    color: var(--rb-text);
+    overflow-wrap: anywhere;
+}
+
+.rb-viewer-details small {
+    display: block;
+    color: var(--rb-muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.rb-premium-lock {
+    padding: 19px;
+    border-radius: 12px;
+    background: #FFF8EE;
+    border: 1px solid #F6DFC0;
+    margin-bottom: 18px;
+}
+
+.rb-premium-lock h3 {
+    color: #9B5700;
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.rb-premium-lock p {
+    color: #795C39;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 13px;
+}
+
+/* =========================================================
+   RIGHT SIDEBAR
+========================================================= */
+
+.rb-side-card {
+    background: #FFFFFF;
+    border: 1px solid var(--rb-border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--rb-shadow);
+}
+
+.rb-side-card h3 {
+    color: var(--rb-primary);
+    font-size: 15px;
+    font-weight: 750;
+    margin: 0 0 14px;
+}
+
+.rb-side-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EEF1F5;
+    font-size: 12px;
+}
+
+.rb-side-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.rb-side-row span {
+    color: var(--rb-muted);
+}
+
+.rb-side-row strong {
+    color: var(--rb-primary);
+    text-align: right;
+}
+
+.rb-side-premium {
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    color: #FFFFFF;
+    border: 0;
+}
+
+.rb-side-premium h3 {
+    color: #FFFFFF;
+    font-size: 17px;
+}
+
+.rb-side-premium p {
+    color: rgba(255,255,255,.83);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 15px;
+}
+
+.rb-side-premium .rb-btn {
+    background: var(--rb-orange);
+    color: #FFFFFF;
+    width: 100%;
+}
+
+.rb-side-premium .rb-btn:hover {
+    background: var(--rb-orange-hover);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+    .profile-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-side {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .profile-page {
+        padding: 12px 10px 35px;
+    }
+
+    .rb-cover {
+        height: 190px;
+    }
+
+    .rb-profile-content {
+        padding: 0 17px 20px;
+    }
+
+    .rb-avatar-wrap {
+        width: 116px;
+        height: 116px;
+        margin-top: -62px;
+    }
+
+    .rb-avatar {
+        font-size: 36px;
+    }
+
+    .rb-profile-top {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .rb-profile-name {
+        font-size: 22px;
+    }
+
+    .rb-profile-headline {
+        font-size: 13px;
+    }
+
+    .rb-profile-actions {
+        justify-content: flex-start;
+        padding-top: 13px;
+    }
+
+    .rb-card-body {
+        padding: 18px;
+    }
+
+    .rb-role-grid,
+    .rb-item-grid,
+    .rb-analytics-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-side {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+    .rb-cover {
+        height: 155px;
+    }
+
+    .rb-avatar-wrap {
+        width: 100px;
+        height: 100px;
+        margin-top: -52px;
+    }
+
+    .rb-profile-name {
+        font-size: 20px;
+    }
+
+    .rb-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .rb-analytics-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-profile-actions {
+        width: 100%;
+    }
+
+    .rb-profile-actions form,
+    .rb-profile-actions .rb-btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-layout">
+
+        <!-- ==========================================
+             MAIN PROFILE COLUMN
+        =========================================== -->
+
+        <main class="profile-main">
+
+            <!-- PROFILE HERO -->
+
+            <section class="rb-profile-hero">
+
+                <!-- FULL WIDTH COVER IMAGE -->
+
+                <div class="rb-cover">
+
+                    {% if profile.cover_photo %}
+                        <img
+                            src="{{ profile.cover_photo.url }}"
+                            alt="Profile cover image"
+                        >
+                    {% endif %}
+
+                </div>
+
+                <div class="rb-profile-content">
+
+                    <div class="rb-profile-top">
+
+                        <div class="rb-profile-identity">
+
+                            <!-- PROFILE PHOTO -->
+
+                            <div class="rb-avatar-wrap">
+
+                                <div class="rb-avatar">
+
+                                    {% if profile.profile_photo %}
+                                        <img
+                                            src="{{ profile.profile_photo.url }}"
+                                            alt="Profile photo"
+                                        >
+                                    {% else %}
+                                        {{ profile.user.get_full_name|default:profile.user.username|first|upper }}
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                            <!-- NAME -->
+
+                            <div class="rb-profile-name-row">
+
+                                <h1 class="rb-profile-name">
+                                    {{ profile.user.get_full_name|default:profile.user.username }}
+                                </h1>
+
+                                {% include "core/includes/premium_badge.html" with premium_active=premium_active %}
+
+                            </div>
+
+                            <!-- HEADLINE -->
+
+                            <p class="rb-profile-headline">
+                                {{ profile.headline|default:"Add a professional headline" }}
+                            </p>
+
+                            <!-- ROLE / LOCATION / INDUSTRY -->
+
+                            <div class="rb-profile-meta">
+
+                                {% if role_label %}
+                                    <span class="rb-meta-item">
+                                        {{ role_label }}
+                                    </span>
+                                {% endif %}
+
+                                {% if profile.location %}
+                                    <span class="rb-meta-item">
+                                        <span class="rb-meta-dot"></span>
+                                        {{ profile.location }}
+                                    </span>
+                                {% endif %}
+
+                                {% if profile.industry %}
+                                    <span class="rb-meta-item">
+                                        <span class="rb-meta-dot"></span>
+                                        {{ profile.industry }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <!-- OPEN TO WORK -->
+
+                            {% if profile.open_to_work %}
+                                <div>
+                                    <span class="rb-open-work">
+                                        <span class="rb-open-work-dot"></span>
+                                        Open to work
+                                    </span>
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+
+                        <div class="rb-profile-actions">
+
+                            {% if is_owner %}
+
+                                <a
+                                    href="{% url 'core:my_profile' %}"
+                                    class="rb-btn rb-btn-orange"
+                                >
+                                    Edit profile
+                                </a>
+
+                            {% else %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'core:view_contact' profile.user.username %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="rb-btn rb-btn-primary"
+                                    >
+                                        View contact
+                                    </button>
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <!-- SOCIAL LINKS -->
+
+                    {% if profile.website or profile.linkedin_url or profile.github_url or profile.portfolio_url %}
+
+                        <div class="rb-social-links">
+
+                            {% if profile.website %}
+                                <a
+                                    class="rb-social-link"
+                                    href="{{ profile.website }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Website ↗
+                                </a>
+                            {% endif %}
+
+                            {% if profile.linkedin_url %}
+                                <a
+                                    class="rb-social-link"
+                                    href="{{ profile.linkedin_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    LinkedIn ↗
+                                </a>
+                            {% endif %}
+
+                            {% if profile.github_url %}
+                                <a
+                                    class="rb-social-link"
+                                    href="{{ profile.github_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    GitHub ↗
+                                </a>
+                            {% endif %}
+
+                            {% if profile.portfolio_url %}
+                                <a
+                                    class="rb-social-link"
+                                    href="{{ profile.portfolio_url }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Portfolio ↗
+                                </a>
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 RECRUITER / TRAINER INFORMATION
+            ======================================= -->
+
+            {% if role_profile %}
+
+                {% if profile.user.role == "RECRUITER" %}
+
+                    <section class="rb-card">
+                        <div class="rb-card-body">
+
+                            <div class="rb-section-heading">
+                                <div>
+                                    <h2>Recruiter information</h2>
+                                    <p>Professional and company details</p>
+                                </div>
+                            </div>
+
+                            <div class="rb-role-grid">
+
+                                {% if role_profile.job_title %}
+                                    <div class="rb-role-field">
+                                        <label>Job title</label>
+                                        <strong>{{ role_profile.job_title }}</strong>
+                                    </div>
+                                {% endif %}
+
+                                {% if role_profile.company_name %}
+                                    <div class="rb-role-field">
+                                        <label>Company</label>
+                                        <strong>{{ role_profile.company_name }}</strong>
+                                    </div>
+                                {% endif %}
+
+                                {% if role_profile.work_email %}
+                                    <div class="rb-role-field">
+                                        <label>Work email</label>
+                                        <strong>{{ role_profile.work_email }}</strong>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                            {% if role_profile.about %}
+                                <p class="rb-about-text rb-preserve" style="margin-top:18px;">
+                                    {{ role_profile.about }}
+                                </p>
+                            {% endif %}
+
+                        </div>
+                    </section>
+
+                {% elif profile.user.role == "TRAINER" %}
+
+                    <section class="rb-card">
+                        <div class="rb-card-body">
+
+                            <div class="rb-section-heading">
+                                <div>
+                                    <h2>Trainer information</h2>
+                                    <p>Expertise and professional background</p>
+                                </div>
+                            </div>
+
+                            {% if role_profile.headline %}
+                                <p class="rb-entry-subtitle">
+                                    {{ role_profile.headline }}
+                                </p>
+                            {% endif %}
+
+                            <div class="rb-role-grid">
+
+                                {% if role_profile.years_experience %}
+                                    <div class="rb-role-field">
+                                        <label>Experience</label>
+                                        <strong>
+                                            {{ role_profile.years_experience }} years
+                                        </strong>
+                                    </div>
+                                {% endif %}
+
+                                {% if role_profile.website %}
+                                    <div class="rb-role-field">
+                                        <label>Website</label>
+                                        <strong>
+                                            <a href="{{ role_profile.website }}" target="_blank" rel="noopener noreferrer">
+                                                Visit website ↗
+                                            </a>
+                                        </strong>
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                            {% if role_profile.expertise %}
+                                <h3 class="rb-entry-title" style="margin-top:18px;">
+                                    Areas of expertise
+                                </h3>
+                                <p class="rb-about-text">
+                                    {{ role_profile.expertise }}
+                                </p>
+                            {% endif %}
+
+                            {% if role_profile.biography %}
+                                <h3 class="rb-entry-title" style="margin-top:18px;">
+                                    Biography
+                                </h3>
+                                <p class="rb-about-text">
+                                    {{ role_profile.biography }}
+                                </p>
+                            {% endif %}
+
+                        </div>
+                    </section>
+
+                {% endif %}
+
+            {% endif %}
+
+
+            <!-- ======================================
+                 ABOUT
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>About</h2>
+                            <p>Professional introduction</p>
+                        </div>
+                    </div>
+
+                    <div class="rb-about-text">
+                        {{ profile.about|default:"No About section yet." }}
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 EXPERIENCE
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>Experience</h2>
+                            <p>Professional journey and work history</p>
+                        </div>
+                    </div>
+
+                    {% for item in experiences %}
+
+                        <div class="rb-timeline">
+
+                            <article class="rb-timeline-item">
+
+                                <div class="rb-timeline-icon">
+                                    ✦
+                                </div>
+
+                                <div>
+
+                                    <h3 class="rb-entry-title">
+                                        {{ item.title }}
+                                    </h3>
+
+                                    <p class="rb-entry-subtitle">
+                                        {{ item.company }}
+                                    </p>
+
+                                    {% if item.employment_type %}
+                                        <p class="rb-entry-date">
+                                            {{ item.employment_type }}
+                                        </p>
+                                    {% endif %}
+
+                                    {% if item.location %}
+                                        <p class="rb-entry-date">
+                                            {{ item.location }}
+                                        </p>
+                                    {% endif %}
+
+                                    <p class="rb-entry-date">
+                                        {{ item.start_date|date:"M Y" }}
+                                        –
+                                        {% if item.is_current %}
+                                            Present
+                                        {% elif item.end_date %}
+                                            {{ item.end_date|date:"M Y" }}
+                                        {% else %}
+                                            Not specified
+                                        {% endif %}
+                                    </p>
+
+                                    {% if item.description %}
+                                        <p class="rb-entry-description">
+                                            {{ item.description }}
+                                        </p>
+                                    {% endif %}
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="rb-empty">
+                            No experience has been added yet.
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 EDUCATION
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>Education</h2>
+                            <p>Academic qualifications</p>
+                        </div>
+                    </div>
+
+                    {% for item in education %}
+
+                        <div class="rb-timeline">
+
+                            <article class="rb-timeline-item">
+
+                                <div class="rb-timeline-icon">
+                                    ✧
+                                </div>
+
+                                <div>
+
+                                    <h3 class="rb-entry-title">
+                                        {{ item.qualification }}
+                                    </h3>
+
+                                    <p class="rb-entry-subtitle">
+                                        {{ item.institution }}
+                                    </p>
+
+                                    {% if item.field_of_study %}
+                                        <p class="rb-entry-date">
+                                            {{ item.field_of_study }}
+                                        </p>
+                                    {% endif %}
+
+                                    {% if item.start_date or item.end_date %}
+                                        <p class="rb-entry-date">
+                                            {{ item.start_date|date:"Y" }}
+                                            –
+                                            {{ item.end_date|date:"Y" }}
+                                        </p>
+                                    {% endif %}
+
+                                    {% if item.grade %}
+                                        <p class="rb-entry-date">
+                                            Grade: {{ item.grade }}
+                                        </p>
+                                    {% endif %}
+
+                                    {% if item.description %}
+                                        <p class="rb-entry-description">
+                                            {{ item.description }}
+                                        </p>
+                                    {% endif %}
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="rb-empty">
+                            No education details have been added yet.
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 SKILLS
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>Skills</h2>
+                            <p>Technical and professional capabilities</p>
+                        </div>
+                    </div>
+
+                    <div class="rb-skills-list">
+
+                        {% for item in skills %}
+
+                            <span class="rb-skill">
+                                {{ item.skill.name }}
+
+                                <span class="rb-skill-level">
+                                    {{ item.get_proficiency_display }}
+                                </span>
+                            </span>
+
+                        {% empty %}
+
+                            <div class="rb-empty" style="width:100%;">
+                                No skills have been added yet.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 CERTIFICATIONS
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>Certifications</h2>
+                            <p>Professional certifications and credentials</p>
+                        </div>
+                    </div>
+
+                    <div class="rb-item-grid">
+
+                        {% for item in certifications %}
+
+                            <article class="rb-info-item">
+
+                                <div class="rb-info-icon">✓</div>
+
+                                <h3>{{ item.name }}</h3>
+
+                                <p>
+                                    {{ item.issuing_organization }}
+                                </p>
+
+                                {% if item.issue_date %}
+                                    <p>
+                                        Issued: {{ item.issue_date|date:"M Y" }}
+                                    </p>
+                                {% endif %}
+
+                                {% if item.expiry_date and not item.does_not_expire %}
+                                    <p>
+                                        Expires: {{ item.expiry_date|date:"M Y" }}
+                                    </p>
+                                {% elif item.does_not_expire %}
+                                    <p>Does not expire</p>
+                                {% endif %}
+
+                                {% if item.credential_url %}
+                                    <a
+                                        href="{{ item.credential_url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        View credential ↗
+                                    </a>
+                                {% endif %}
+
+                            </article>
+
+                        {% empty %}
+
+                            <div class="rb-empty" style="grid-column:1/-1;">
+                                No certifications have been added yet.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 PROJECTS
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>Projects</h2>
+                            <p>Work and projects worth showcasing</p>
+                        </div>
+                    </div>
+
+                    <div class="rb-item-grid">
+
+                        {% for item in projects %}
+
+                            <article class="rb-info-item">
+
+                                <div class="rb-info-icon">⌘</div>
+
+                                <h3>{{ item.name }}</h3>
+
+                                {% if item.associated_with %}
+                                    <p>{{ item.associated_with }}</p>
+                                {% endif %}
+
+                                {% if item.description %}
+                                    <p>{{ item.description }}</p>
+                                {% endif %}
+
+                                {% if item.project_url %}
+                                    <a
+                                        href="{{ item.project_url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        View project ↗
+                                    </a>
+                                {% endif %}
+
+                            </article>
+
+                        {% empty %}
+
+                            <div class="rb-empty" style="grid-column:1/-1;">
+                                No projects have been added yet.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 LANGUAGES
+            ======================================= -->
+
+            <section class="rb-card">
+                <div class="rb-card-body">
+
+                    <div class="rb-section-heading">
+                        <div>
+                            <h2>Languages</h2>
+                            <p>Languages and proficiency levels</p>
+                        </div>
+                    </div>
+
+                    <div class="rb-language-list">
+
+                        {% for item in languages %}
+
+                            <div class="rb-language-item">
+                                <strong>{{ item.name }}</strong>
+                                <span>{{ item.get_proficiency_display }}</span>
+                            </div>
+
+                        {% empty %}
+
+                            <div class="rb-empty" style="width:100%;">
+                                No languages have been added yet.
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ======================================
+                 PROFILE ANALYTICS - OWNER ONLY
+            ======================================= -->
+
+            {% if is_owner %}
+
+                <section class="rb-card">
+
+                    <div class="rb-card-body">
+
+                        <div class="rb-section-heading">
+                            <div>
+                                <h2>Profile analytics</h2>
+                                <p>Understand how people interact with your profile</p>
+                            </div>
+                        </div>
+
+                        <!-- ANALYTICS COUNTERS -->
+
+                        <div class="rb-analytics-stat-grid">
+
+                            <div class="rb-analytics-stat">
+
+                                <span class="rb-stat-label">
+                                    Total profile views
+                                </span>
+
+                                <strong class="rb-stat-number">
+                                    {{ profile_views_total|default:0 }}
+                                </strong>
+
+                                <span class="rb-stat-caption">
+                                    People who visited your profile
+                                </span>
+
+                            </div>
+
+                            <div class="rb-analytics-stat">
+
+                                <span class="rb-stat-label">
+                                    Total contact views
+                                </span>
+
+                                <strong class="rb-stat-number">
+                                    {{ contact_views_total|default:0 }}
+                                </strong>
+
+                                <span class="rb-stat-caption">
+                                    People who viewed your contact details
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PREMIUM LOCK -->
+
+                        {% if analytics_locked %}
+
+                            <div class="rb-premium-lock">
+
+                                <h3>
+                                    Unlock complete profile analytics
+                                </h3>
+
+                                <p>
+                                    You're currently seeing a limited preview
+                                    of recent viewers. Upgrade to Premium to
+                                    unlock full profile and contact-view analytics.
+                                </p>
+
+                                <a
+                                    href="{% url 'core:premium_plans' %}"
+                                    class="rb-btn rb-btn-orange"
+                                >
+                                    Unlock Premium analytics
+                                </a>
+
+                            </div>
+
+                        {% else %}
+
+                            <p class="rb-muted" style="margin-bottom:18px;">
+                                Full analytics are available with your active
+                                Premium membership.
+                            </p>
+
+                        {% endif %}
+
+
+                        <!-- VIEWER LISTS -->
+
+                        <div class="rb-analytics-columns">
+
+                            <!-- PROFILE VIEWERS -->
+
+                            <div class="rb-viewer-box">
+
+                                <h3>Recent profile viewers</h3>
+
+                                {% for record in profile_view_records %}
+
+                                    <div class="rb-viewer">
+
+                                        <div class="rb-viewer-avatar">
+                                            {% if record.viewer %}
+                                                {{ record.viewer.username|first|upper }}
+                                            {% else %}
+                                                A
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="rb-viewer-details">
+
+                                            <strong>
+                                                {% if record.viewer %}
+                                                    {{ record.viewer.get_full_name|default:record.viewer.username }}
+                                                {% else %}
+                                                    Anonymous visitor
+                                                {% endif %}
+                                            </strong>
+
+                                            <small>
+                                                {{ record.viewed_at|date:"M d, Y g:i A" }}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                {% empty %}
+
+                                    <p class="rb-muted">
+                                        No profile views yet.
+                                    </p>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- CONTACT VIEWERS -->
+
+                            <div class="rb-viewer-box">
+
+                                <h3>Recent contact viewers</h3>
+
+                                {% for record in contact_view_records %}
+
+                                    <div class="rb-viewer">
+
+                                        <div class="rb-viewer-avatar">
+                                            {% if record.viewer %}
+                                                {{ record.viewer.username|first|upper }}
+                                            {% else %}
+                                                A
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="rb-viewer-details">
+
+                                            <strong>
+                                                {% if record.viewer %}
+                                                    {{ record.viewer.get_full_name|default:record.viewer.username }}
+                                                {% else %}
+                                                    Anonymous visitor
+                                                {% endif %}
+                                            </strong>
+
+                                            <small>
+                                                {{ record.viewed_at|date:"M d, Y g:i A" }}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                {% empty %}
+
+                                    <p class="rb-muted">
+                                        No contact views yet.
+                                    </p>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            {% endif %}
+
+        </main>
+
+
+        <!-- ==========================================
+             RIGHT SIDEBAR
+        =========================================== -->
+
+        <aside class="profile-side">
+
+            <!-- PROFILE SUMMARY -->
+
+            <section class="rb-side-card">
+
+                <h3>Profile information</h3>
+
+                <div class="rb-side-row">
+                    <span>Account type</span>
+                    <strong>{{ role_label|default:"Member" }}</strong>
+                </div>
+
+                {% if profile.location %}
+                    <div class="rb-side-row">
+                        <span>Location</span>
+                        <strong>{{ profile.location }}</strong>
+                    </div>
+                {% endif %}
+
+                {% if profile.industry %}
+                    <div class="rb-side-row">
+                        <span>Industry</span>
+                        <strong>{{ profile.industry }}</strong>
+                    </div>
+                {% endif %}
+
+                <div class="rb-side-row">
+                    <span>Availability</span>
+                    <strong>
+                        {% if profile.open_to_work %}
+                            Open to work
+                        {% else %}
+                            Not specified
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </section>
+
+
+            <!-- PREMIUM CARD -->
+
+            {% if is_owner and analytics_locked %}
+
+                <section class="rb-side-card rb-side-premium">
+
+                    <h3>Grow with RBiteZone Premium</h3>
+
+                    <p>
+                        Get more insights into your profile visitors
+                        and unlock advanced profile analytics.
+                    </p>
+
+                    <a
+                        href="{% url 'core:premium_plans' %}"
+                        class="rb-btn"
+                    >
+                        Explore Premium
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+
+            <!-- EDIT PROFILE -->
+
+            {% if is_owner %}
+
+                <section class="rb-side-card">
+
+                    <h3>Improve your profile</h3>
+
+                    <p class="rb-muted" style="line-height:1.7;">
+                        Keep your professional information updated to
+                        help recruiters and other members understand
+                        your experience and skills.
+                    </p>
+
+                    <a
+                        href="{% url 'core:my_profile' %}"
+                        class="rb-btn rb-btn-primary"
+                        style="width:100%;"
+                    >
+                        Update profile
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,855 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Resume Preview | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --rb-blue: #123B78;
+        --rb-light-blue: #0876C9;
+        --rb-orange: #FF8500;
+        --rb-page-bg: #F0F3F8;
+        --rb-border: #E2E8F0;
+        --rb-muted: #64748B;
+    }
+
+    /* PAGE */
+
+    .rb-preview-page {
+        min-height: calc(100vh - 70px);
+        padding: 25px 20px 50px;
+        background: var(--rb-page-bg);
+    }
+
+    .rb-preview-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* TOOLBAR */
+
+    .rb-preview-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        max-width: 850px;
+        margin: 0 auto 20px;
+    }
+
+    .rb-preview-toolbar-left,
+    .rb-preview-toolbar-right {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .rb-preview-toolbar-label {
+        color: #64748B;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .rb-primary-btn,
+    .rb-secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 9px 15px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .rb-primary-btn {
+        color: #FFFFFF;
+        background: var(--rb-blue);
+        border-color: var(--rb-blue);
+    }
+
+    .rb-primary-btn:hover {
+        color: #FFFFFF;
+        background: var(--rb-light-blue);
+        border-color: var(--rb-light-blue);
+    }
+
+    .rb-secondary-btn {
+        color: #334155;
+        background: #FFFFFF;
+        border-color: #DCE4EF;
+    }
+
+    .rb-secondary-btn:hover {
+        color: var(--rb-light-blue);
+        background: #F1F7FD;
+        border-color: #BDD7F0;
+    }
+
+    /* DOCUMENT WRAPPER */
+
+    .rb-document-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        padding: 5px 0 20px;
+    }
+
+    /* RESUME DOCUMENT */
+
+    .rb-resume-document {
+        --resume-accent: #123B78;
+
+        position: relative;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 19mm 19mm 20mm;
+        color: #263445;
+        background: #FFFFFF;
+        box-shadow: 0 5px 30px rgba(15, 35, 70, .12);
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    /* HEADER */
+
+    .rb-document-header {
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--resume-accent);
+    }
+
+    .rb-document-header h1 {
+        margin: 0 0 6px;
+        color: var(--resume-accent);
+        font-size: 27pt;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -.6px;
+    }
+
+    .rb-document-header h2 {
+        margin: 0 0 12px;
+        color: #475569;
+        font-size: 12pt;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .rb-document-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 15px;
+        color: #526174;
+        font-size: 8.5pt;
+        line-height: 1.6;
+    }
+
+    .rb-document-contact span {
+        overflow-wrap: anywhere;
+    }
+
+    .rb-document-contact span:not(:last-child)::after {
+        content: "";
+    }
+
+    .rb-document-contact a,
+    .rb-document-item a {
+        color: var(--resume-accent);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    /* SECTIONS */
+
+    .rb-document-section {
+        margin-top: 19px;
+        page-break-inside: auto;
+    }
+
+    .rb-document-section h3 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 11px;
+        padding-bottom: 6px;
+        color: var(--resume-accent);
+        border-bottom: 1px solid #DCE4EF;
+        font-size: 11.5pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .7px;
+        line-height: 1.4;
+        page-break-after: avoid;
+    }
+
+    .rb-document-section h3::before {
+        content: "";
+        width: 4px;
+        min-width: 4px;
+        height: 16px;
+        background: var(--resume-accent);
+        border-radius: 3px;
+    }
+
+    .rb-document-section > p {
+        margin: 0;
+        color: #475569;
+        font-size: 9.5pt;
+        line-height: 1.7;
+        white-space: normal;
+    }
+
+    /* SKILLS */
+
+    .rb-document-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .rb-document-skills span {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        color: var(--resume-accent);
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        border-radius: 4px;
+        font-size: 8.5pt;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    /* EXPERIENCE / EDUCATION / PROJECT ITEMS */
+
+    .rb-document-item {
+        margin-bottom: 15px;
+        page-break-inside: avoid;
+    }
+
+    .rb-document-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .rb-document-item-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 3px;
+    }
+
+    .rb-document-item-heading strong,
+    .rb-document-item > strong {
+        color: #1E293B;
+        font-size: 10pt;
+        font-weight: 800;
+    }
+
+    .rb-document-item-heading span {
+        flex-shrink: 0;
+        color: #64748B;
+        font-size: 8pt;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .rb-document-item p {
+        margin: 4px 0 0;
+        color: #475569;
+        font-size: 9pt;
+        line-height: 1.65;
+    }
+
+    .rb-document-item .rb-document-muted {
+        color: #718096;
+        font-size: 8.5pt;
+    }
+
+    /* LISTS */
+
+    .rb-document-section ul {
+        margin: 0;
+        padding-left: 19px;
+    }
+
+    .rb-document-section li {
+        margin-bottom: 6px;
+        padding-left: 3px;
+        color: #475569;
+        font-size: 9pt;
+        line-height: 1.6;
+    }
+
+    .rb-document-section li::marker {
+        color: var(--resume-accent);
+    }
+
+    /* TEMPLATE VARIATIONS */
+
+    .template-modern .rb-document-header {
+        border-bottom-width: 4px;
+    }
+
+    .template-modern .rb-document-header h1 {
+        letter-spacing: -1px;
+    }
+
+    .template-classic .rb-document-header {
+        text-align: center;
+    }
+
+    .template-classic .rb-document-contact {
+        justify-content: center;
+    }
+
+    .template-classic .rb-document-section h3 {
+        border-bottom: 2px solid var(--resume-accent);
+    }
+
+    .template-minimal .rb-document-header {
+        border-bottom: 1px solid #CBD5E1;
+    }
+
+    .template-minimal .rb-document-section h3 {
+        border-bottom: none;
+        padding-bottom: 3px;
+    }
+
+    .template-minimal .rb-document-section h3::before {
+        display: none;
+    }
+
+    .template-executive .rb-document-header {
+        padding: 18px;
+        color: #FFFFFF;
+        background: var(--resume-accent);
+        border-bottom: none;
+    }
+
+    .template-executive .rb-document-header h1,
+    .template-executive .rb-document-header h2,
+    .template-executive .rb-document-contact {
+        color: #FFFFFF;
+    }
+
+    .template-executive .rb-document-section h3 {
+        border-bottom: 2px solid var(--resume-accent);
+    }
+
+    /* PRINT */
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    @media print {
+        html,
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #FFFFFF !important;
+        }
+
+        body * {
+            visibility: hidden;
+        }
+
+        .rb-resume-document,
+        .rb-resume-document * {
+            visibility: visible;
+        }
+
+        .rb-preview-page {
+            min-height: auto;
+            padding: 0;
+            margin: 0;
+            background: #FFFFFF;
+        }
+
+        .rb-preview-container {
+            max-width: none;
+            margin: 0;
+        }
+
+        .rb-preview-toolbar {
+            display: none !important;
+        }
+
+        .rb-document-wrapper {
+            overflow: visible;
+            padding: 0;
+        }
+
+        .rb-resume-document {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0;
+            padding: 19mm;
+            box-shadow: none;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .rb-document-section h3,
+        .rb-document-item {
+            break-after: avoid;
+        }
+
+        .rb-document-item {
+            break-inside: avoid;
+        }
+
+        a {
+            color: inherit !important;
+            text-decoration: none !important;
+        }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+        .rb-resume-document {
+            transform-origin: top left;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .rb-preview-page {
+            padding: 15px 10px 30px;
+        }
+
+        .rb-preview-toolbar {
+            align-items: stretch;
+        }
+
+        .rb-preview-toolbar-left,
+        .rb-preview-toolbar-right {
+            width: 100%;
+        }
+
+        .rb-preview-toolbar-left a,
+        .rb-preview-toolbar-right a {
+            flex: 1;
+        }
+
+        .rb-document-wrapper {
+            padding-bottom: 15px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="rb-preview-page">
+
+    <div class="rb-preview-container">
+
+        <!-- TOOLBAR -->
+
+        <div class="rb-preview-toolbar">
+
+            <div class="rb-preview-toolbar-left">
+
+                <span class="rb-preview-toolbar-label">
+                    Resume Preview
+                </span>
+
+            </div>
+
+            <div class="rb-preview-toolbar-right">
+
+                <a href="{% url 'core:resume_edit' resume.pk %}"
+                   class="rb-secondary-btn">
+                    ✎ Edit Resume
+                </a>
+
+                <a href="{% url 'core:resume_download' resume.pk %}"
+                   class="rb-primary-btn">
+                    ↓ Download PDF
+                </a>
+
+                <a href="{% url 'core:resume_list' %}"
+                   class="rb-secondary-btn">
+                    My Resumes
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESUME DOCUMENT -->
+
+        <div class="rb-document-wrapper">
+
+            <article class="rb-resume-document template-{{ resume.template }}"
+                     style="--resume-accent: {{ resume.accent_color|default:'#123B78' }}">
+
+                <!-- PERSONAL INFORMATION -->
+
+                <header class="rb-document-header">
+
+                    <h1>
+                        {{ resume.full_name|default:request.user.username }}
+                    </h1>
+
+                    {% if resume.headline %}
+
+                        <h2>
+                            {{ resume.headline }}
+                        </h2>
+
+                    {% endif %}
+
+
+                    <div class="rb-document-contact">
+
+                        {% if resume.email %}
+                            <span>{{ resume.email }}</span>
+                        {% endif %}
+
+                        {% if resume.phone %}
+                            <span>{{ resume.phone }}</span>
+                        {% endif %}
+
+                        {% if resume.location %}
+                            <span>{{ resume.location }}</span>
+                        {% endif %}
+
+                        {% if resume.linkedin_url %}
+                            <span>{{ resume.linkedin_url }}</span>
+                        {% endif %}
+
+                        {% if resume.github_url %}
+                            <span>{{ resume.github_url }}</span>
+                        {% endif %}
+
+                        {% if resume.portfolio_url %}
+                            <span>{{ resume.portfolio_url }}</span>
+                        {% endif %}
+
+                        {% if resume.website %}
+                            <span>{{ resume.website }}</span>
+                        {% endif %}
+
+                    </div>
+
+                </header>
+
+
+                <!-- PROFESSIONAL SUMMARY -->
+
+                {% if resume.professional_summary %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Professional Summary</h3>
+
+                        <p>
+                            {{ resume.professional_summary|linebreaksbr }}
+                        </p>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- SKILLS -->
+
+                {% if resume.content.skills %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Skills</h3>
+
+                        <div class="rb-document-skills">
+
+                            {% for skill in resume.content.skills %}
+
+                                <span>
+                                    {% if skill.name %}
+                                        {{ skill.name }}
+                                    {% else %}
+                                        {{ skill }}
+                                    {% endif %}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- WORK EXPERIENCE -->
+
+                {% if resume.content.experience %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Work Experience</h3>
+
+                        {% for item in resume.content.experience %}
+
+                            <div class="rb-document-item">
+
+                                <div class="rb-document-item-heading">
+
+                                    <strong>
+                                        {{ item.title }}
+                                    </strong>
+
+                                    <span>
+                                        {{ item.start_date }} –
+
+                                        {% if item.is_current %}
+                                            Present
+                                        {% else %}
+                                            {{ item.end_date|default:"" }}
+                                        {% endif %}
+                                    </span>
+
+                                </div>
+
+                                <p class="rb-document-muted">
+
+                                    {{ item.company }}
+
+                                    {% if item.location %}
+                                        | {{ item.location }}
+                                    {% endif %}
+
+                                </p>
+
+                                <p>
+                                    {{ item.description|linebreaksbr }}
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- EDUCATION -->
+
+                {% if resume.content.education %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Education</h3>
+
+                        {% for item in resume.content.education %}
+
+                            <div class="rb-document-item">
+
+                                <strong>
+                                    {{ item.qualification }}
+                                </strong>
+
+                                <p>
+                                    {{ item.institution }}
+                                </p>
+
+                                <p class="rb-document-muted">
+
+                                    {{ item.field_of_study }}
+
+                                    {% if item.start_date or item.end_date %}
+                                        | {{ item.start_date }} – {{ item.end_date }}
+                                    {% endif %}
+
+                                </p>
+
+                                {% if item.grade %}
+
+                                    <p>
+                                        Grade: {{ item.grade }}
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- PROJECTS -->
+
+                {% if resume.content.projects %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Projects</h3>
+
+                        {% for item in resume.content.projects %}
+
+                            <div class="rb-document-item">
+
+                                <strong>
+                                    {{ item.name }}
+                                </strong>
+
+                                {% if item.technologies %}
+
+                                    <p class="rb-document-muted">
+                                        {{ item.technologies }}
+                                    </p>
+
+                                {% endif %}
+
+                                <p>
+                                    {{ item.description|linebreaksbr }}
+                                </p>
+
+                                {% if item.url %}
+
+                                    <p>
+                                        {{ item.url }}
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- CERTIFICATIONS -->
+
+                {% if resume.content.certifications %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Certifications</h3>
+
+                        {% for item in resume.content.certifications %}
+
+                            <div class="rb-document-item">
+
+                                <strong>
+                                    {{ item.name }}
+                                </strong>
+
+                                <p>
+                                    {{ item.organization }}
+                                </p>
+
+                                {% if item.issue_date %}
+
+                                    <p>
+                                        {{ item.issue_date }}
+                                    </p>
+
+                                {% endif %}
+
+                                {% if item.credential_url %}
+
+                                    <p>
+                                        {{ item.credential_url }}
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- ACHIEVEMENTS -->
+
+                {% if resume.content.achievements %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Achievements</h3>
+
+                        <ul>
+
+                            {% for item in resume.content.achievements %}
+
+                                <li>
+
+                                    {% if item.description %}
+                                        {{ item.description }}
+                                    {% else %}
+                                        {{ item }}
+                                    {% endif %}
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- LANGUAGES -->
+
+                {% if resume.content.languages %}
+
+                    <section class="rb-document-section">
+
+                        <h3>Languages</h3>
+
+                        <div class="rb-document-skills">
+
+                            {% for item in resume.content.languages %}
+
+                                <span>
+                                    {{ item.name }} — {{ item.proficiency }}
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+            </article>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

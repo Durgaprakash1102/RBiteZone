@@ -1,0 +1,1208 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Resume Editor | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    .rb-resume-editor {
+        min-height: calc(100vh - 70px);
+        padding: 28px 20px 50px;
+        background: #F5F7FB;
+    }
+
+    .rb-editor-container {
+        max-width: 1350px;
+        margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .rb-editor-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+
+    .rb-editor-heading h1 {
+        margin: 0 0 7px;
+        color: #123B78;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .rb-editor-heading p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    /* BUTTONS */
+
+    .rb-primary-btn,
+    .rb-secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 10px 17px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .rb-primary-btn {
+        color: #FFFFFF;
+        background: #123B78;
+        border-color: #123B78;
+    }
+
+    .rb-primary-btn:hover {
+        color: #FFFFFF;
+        background: #0876C9;
+        border-color: #0876C9;
+    }
+
+    .rb-secondary-btn {
+        color: #334155;
+        background: #FFFFFF;
+        border-color: #DCE4EF;
+    }
+
+    .rb-secondary-btn:hover {
+        color: #0876C9;
+        background: #EAF4FF;
+        border-color: #C6DDF5;
+    }
+
+    /* MAIN GRID */
+
+    .rb-editor-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        align-items: start;
+        gap: 20px;
+    }
+
+    /* EDITOR PANEL */
+
+    .rb-editor-panel {
+        min-width: 0;
+        padding: 24px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 15px;
+        box-shadow: 0 3px 14px rgba(15, 35, 70, .045);
+    }
+
+    /* FORM SECTIONS */
+
+    .rb-form-section {
+        padding-bottom: 23px;
+        margin-bottom: 23px;
+        border-bottom: 1px solid #EEF1F5;
+    }
+
+    .rb-form-section:last-of-type {
+        padding-bottom: 0;
+        margin-bottom: 22px;
+        border-bottom: none;
+    }
+
+    .rb-form-section-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .rb-section-number {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 31px;
+        height: 31px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 900;
+    }
+
+    .rb-form-section h2 {
+        margin: 0 0 5px;
+        color: #123B78;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .rb-help {
+        margin: 0;
+        color: #94A3B8;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* DJANGO FORM FIELDS */
+
+    .rb-form-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .rb-field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .rb-field label {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .rb-field input,
+    .rb-field select,
+    .rb-field textarea {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        color: #1E293B;
+        background: #FFFFFF;
+        border: 1px solid #DCE4EF;
+        border-radius: 8px;
+        outline: none;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 12px;
+        transition: .2s ease;
+    }
+
+    .rb-field textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .rb-field input:focus,
+    .rb-field select:focus,
+    .rb-field textarea:focus {
+        border-color: #0876C9;
+        box-shadow: 0 0 0 3px rgba(8, 118, 201, .08);
+    }
+
+    .rb-field input::placeholder,
+    .rb-field textarea::placeholder {
+        color: #A0AEC0;
+    }
+
+    .rb-field-error {
+        color: #B42318;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .rb-field-error ul {
+        margin: 0;
+        padding-left: 17px;
+    }
+
+    .rb-field-help {
+        color: #94A3B8;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .rb-non-field-errors {
+        padding: 12px 14px;
+        margin-bottom: 20px;
+        color: #B42318;
+        background: #FFF5F4;
+        border: 1px solid #F4C7C3;
+        border-radius: 8px;
+        font-size: 12px;
+    }
+
+    /* CONTENT TEXTAREAS */
+
+    .rb-content-field {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .rb-content-field textarea {
+        width: 100%;
+        min-height: 105px;
+        padding: 13px;
+        color: #1E293B;
+        background: #FAFCFF;
+        border: 1px solid #DCE4EF;
+        border-radius: 9px;
+        outline: none;
+        resize: vertical;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 12px;
+        line-height: 1.7;
+        transition: .2s ease;
+    }
+
+    .rb-content-field textarea:focus {
+        background: #FFFFFF;
+        border-color: #0876C9;
+        box-shadow: 0 0 0 3px rgba(8, 118, 201, .08);
+    }
+
+    .rb-content-field textarea::placeholder {
+        color: #A0AEC0;
+    }
+
+    .rb-format-hint {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 12px;
+        color: #52647B;
+        background: #F1F7FD;
+        border: 1px solid #DCEAF8;
+        border-radius: 8px;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .rb-format-hint span {
+        color: #0876C9;
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .rb-content-count {
+        display: flex;
+        justify-content: flex-end;
+        color: #94A3B8;
+        font-size: 10px;
+    }
+
+    /* SAVE AREA */
+
+    .rb-editor-save-area {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid #EEF1F5;
+    }
+
+    .rb-editor-save-area p {
+        margin: 0;
+        color: #718096;
+        font-size: 11px;
+    }
+
+    .rb-save-btn {
+        min-width: 155px;
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    /* SIDEBAR */
+
+    .rb-editor-sidebar {
+        position: sticky;
+        top: 90px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .rb-sidebar-card {
+        padding: 20px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 13px;
+        box-shadow: 0 3px 14px rgba(15, 35, 70, .04);
+    }
+
+    .rb-sidebar-card h3 {
+        margin: 0 0 15px;
+        color: #123B78;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .rb-tips-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .rb-tips-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #64748B;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .rb-tip-check {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 19px;
+        height: 19px;
+        color: #16834A;
+        background: #E9F8EF;
+        border-radius: 50%;
+        font-size: 10px;
+        font-weight: 900;
+    }
+
+    .rb-tip-box {
+        padding: 13px;
+        margin-top: 18px;
+        color: #52647B;
+        background: #F1F7FD;
+        border: 1px solid #DCEAF8;
+        border-radius: 9px;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .rb-tip-box strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #123B78;
+        font-size: 11px;
+    }
+
+    /* SIDEBAR TEMPLATE INFO */
+
+    .rb-template-info {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 12px;
+        background: #F8FAFD;
+        border: 1px solid #E5EAF2;
+        border-radius: 9px;
+    }
+
+    .rb-template-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 37px;
+        height: 42px;
+        flex-shrink: 0;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 900;
+    }
+
+    .rb-template-info-text strong {
+        display: block;
+        color: #123B78;
+        font-size: 11px;
+    }
+
+    .rb-template-info-text span {
+        display: block;
+        margin-top: 4px;
+        color: #94A3B8;
+        font-size: 10px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+        .rb-editor-grid {
+            grid-template-columns: minmax(0, 1fr) 250px;
+            gap: 14px;
+        }
+
+        .rb-editor-panel {
+            padding: 19px;
+        }
+    }
+
+    @media(max-width: 800px) {
+        .rb-editor-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .rb-editor-sidebar {
+            position: static;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .rb-resume-editor {
+            padding: 20px 12px 35px;
+        }
+
+        .rb-editor-heading h1 {
+            font-size: 23px;
+        }
+
+        .rb-editor-heading > a {
+            width: 100%;
+        }
+
+        .rb-editor-panel {
+            padding: 16px;
+        }
+
+        .rb-form-fields {
+            grid-template-columns: 1fr;
+        }
+
+        .rb-editor-sidebar {
+            grid-template-columns: 1fr;
+        }
+
+        .rb-editor-save-area {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .rb-save-btn {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="rb-resume-editor">
+
+    <div class="rb-editor-container">
+
+        <!-- HEADER -->
+
+        <div class="rb-editor-heading">
+
+            <div>
+                <h1>
+                    {% if is_edit %}
+                        Edit Resume
+                    {% else %}
+                        Create Resume
+                    {% endif %}
+                </h1>
+
+                <p>
+                    Build a professional resume using your shared RBiteZone profile.
+                </p>
+            </div>
+
+            <a href="{% url 'core:resume_list' %}"
+               class="rb-secondary-btn">
+                ← My Resumes
+            </a>
+
+        </div>
+
+
+        <!-- EDITOR FORM -->
+
+        <form method="post" id="resume-form">
+
+            {% csrf_token %}
+
+            <div class="rb-editor-grid">
+
+
+                <!-- MAIN EDITOR -->
+
+                <main class="rb-editor-panel">
+
+                    {% if form.non_field_errors %}
+                        <div class="rb-non-field-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+
+                    <!-- 1. RESUME DETAILS -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">01</span>
+
+                            <div>
+                                <h2>Resume Details</h2>
+                                <p class="rb-help">
+                                    Add your personal details, headline,
+                                    resume template and design preferences.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="rb-form-fields">
+
+                            {% for field in form %}
+
+                                <div class="rb-field">
+
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+                                            <span style="color:#B42318">*</span>
+                                        {% endif %}
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% if field.help_text %}
+                                        <span class="rb-field-help">
+                                            {{ field.help_text }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if field.errors %}
+                                        <div class="rb-field-error">
+                                            {{ field.errors }}
+                                        </div>
+                                    {% endif %}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 2. SKILLS -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">02</span>
+
+                            <div>
+                                <h2>Skills</h2>
+                                <p class="rb-help">
+                                    Add the technical and professional skills
+                                    you want employers to see.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Enter one skill per line.
+                            </div>
+
+                            <textarea
+                                id="skills-input"
+                                rows="6"
+                                placeholder="Python&#10;Django&#10;JavaScript&#10;PostgreSQL&#10;REST API"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 3. EXPERIENCE -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">03</span>
+
+                            <div>
+                                <h2>Work Experience</h2>
+                                <p class="rb-help">
+                                    Highlight your professional experience
+                                    and responsibilities.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Format: Job title | Company | Location |
+                                Start date | End date | Description.
+                                Use one experience per line.
+                            </div>
+
+                            <textarea
+                                id="experience-input"
+                                rows="9"
+                                placeholder="Software Engineer | ABC Company | Hyderabad | 2023-01-01 | 2025-01-01 | Developed web applications and REST APIs"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 4. EDUCATION -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">04</span>
+
+                            <div>
+                                <h2>Education</h2>
+                                <p class="rb-help">
+                                    Include your academic qualifications.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Format: Qualification | Institution |
+                                Field of study | Start date | End date | Grade.
+                            </div>
+
+                            <textarea
+                                id="education-input"
+                                rows="6"
+                                placeholder="B.Tech | ABC University | Computer Science | 2020-01-01 | 2024-01-01 | 85%"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 5. PROJECTS -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">05</span>
+
+                            <div>
+                                <h2>Projects</h2>
+                                <p class="rb-help">
+                                    Showcase your personal, academic and
+                                    professional projects.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Format: Project name | Technologies |
+                                URL | Description.
+                            </div>
+
+                            <textarea
+                                id="projects-input"
+                                rows="7"
+                                placeholder="E-commerce Platform | Django, PostgreSQL | https://example.com | Developed an online shopping platform"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 6. CERTIFICATIONS -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">06</span>
+
+                            <div>
+                                <h2>Certifications</h2>
+                                <p class="rb-help">
+                                    Add relevant certifications and credentials.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Format: Certification | Organization |
+                                Issue date | Credential URL.
+                            </div>
+
+                            <textarea
+                                id="certifications-input"
+                                rows="5"
+                                placeholder="AWS Cloud Practitioner | Amazon | 2025-01-01 | https://example.com/certificate"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 7. LANGUAGES -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">07</span>
+
+                            <div>
+                                <h2>Languages</h2>
+                                <p class="rb-help">
+                                    Mention languages and your proficiency.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Format: Language | Proficiency.
+                            </div>
+
+                            <textarea
+                                id="languages-input"
+                                rows="4"
+                                placeholder="English | Professional&#10;Telugu | Native"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- 8. ACHIEVEMENTS -->
+
+                    <section class="rb-form-section">
+
+                        <div class="rb-form-section-header">
+
+                            <span class="rb-section-number">08</span>
+
+                            <div>
+                                <h2>Achievements</h2>
+                                <p class="rb-help">
+                                    Highlight awards, accomplishments and
+                                    professional milestones.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="rb-content-field">
+
+                            <div class="rb-format-hint">
+                                <span>ⓘ</span>
+                                Enter one achievement per line.
+                            </div>
+
+                            <textarea
+                                id="achievements-input"
+                                rows="5"
+                                placeholder="Received employee of the month award&#10;Completed an advanced cloud certification"
+                            ></textarea>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- HIDDEN JSON FIELD -->
+
+                    <input type="hidden"
+                           name="content_json"
+                           id="content-json">
+
+
+                    <!-- SAVE -->
+
+                    <div class="rb-editor-save-area">
+
+                        <p>
+                            Your original RBiteZone profile will remain unchanged.
+                        </p>
+
+                        <button type="submit"
+                                class="rb-primary-btn rb-save-btn">
+                            ✓ Save Resume
+                        </button>
+
+                    </div>
+
+                </main>
+
+
+
+                <!-- SIDEBAR -->
+
+                <aside class="rb-editor-sidebar">
+
+
+                    <!-- RESUME TIPS -->
+
+                    <section class="rb-sidebar-card">
+
+                        <h3>Resume Builder Tips</h3>
+
+                        <ul class="rb-tips-list">
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Use a clear professional headline.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Write a concise professional summary.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Use measurable achievements wherever possible.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Keep experience descriptions relevant.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Include relevant technical skills.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Check your PDF before applying.
+                            </li>
+
+                        </ul>
+
+                        <div class="rb-tip-box">
+
+                            <strong>Important</strong>
+
+                            Your original RBiteZone profile will not be
+                            changed when you create or edit this resume.
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- TEMPLATE INFORMATION -->
+
+                    <section class="rb-sidebar-card">
+
+                        <h3>Resume Design</h3>
+
+                        <div class="rb-template-info">
+
+                            <div class="rb-template-icon">
+                                CV
+                            </div>
+
+                            <div class="rb-template-info-text">
+
+                                <strong>
+                                    Your selected template
+                                </strong>
+
+                                <span>
+                                    Configure it in Resume Details.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="rb-tip-box">
+                            Choose a clean, readable resume design.
+                            Keep formatting consistent across all sections.
+                        </div>
+
+                    </section>
+
+
+                    <!-- CONTENT GUIDE -->
+
+                    <section class="rb-sidebar-card">
+
+                        <h3>What employers look for</h3>
+
+                        <ul class="rb-tips-list">
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Relevant skills and technologies.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Practical project experience.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Clear education details.
+                            </li>
+
+                            <li>
+                                <span class="rb-tip-check">✓</span>
+                                Quantifiable achievements.
+                            </li>
+
+                        </ul>
+
+                    </section>
+
+                </aside>
+
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- EXISTING RESUME CONTENT -->
+
+{{ content_json|json_script:"resume-content-data" }}
+
+
+<script>
+(function () {
+    "use strict";
+
+    const form = document.getElementById("resume-form");
+    const dataElement = document.getElementById("resume-content-data");
+    const contentInput = document.getElementById("content-json");
+
+    if (!form || !contentInput) {
+        return;
+    }
+
+    let content = {};
+
+    try {
+        content = dataElement
+            ? JSON.parse(dataElement.textContent || "{}")
+            : {};
+    } catch (error) {
+        console.error("Unable to read resume content:", error);
+        content = {};
+    }
+
+    /*
+     * HELPER: POPULATE TEXTAREAS
+     */
+
+    function setLines(id, values, formatter) {
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return;
+        }
+
+        element.value = (values || [])
+            .map(formatter)
+            .join("\n");
+    }
+
+
+    /*
+     * HELPER: PARSE TEXTAREA DATA
+     */
+
+    function parseLines(id, mapper) {
+        const element = document.getElementById(id);
+
+        if (!element) {
+            return [];
+        }
+
+        return element.value
+            .split("\n")
+            .map(line => line.trim())
+            .filter(Boolean)
+            .map(line => {
+                const parts = line.split("|").map(value => value.trim());
+                return mapper(parts);
+            });
+    }
+
+
+    /*
+     * POPULATE EXISTING CONTENT
+     */
+
+    setLines("skills-input", content.skills, item =>
+        typeof item === "string" ? item : item.name || ""
+    );
+
+
+    setLines("experience-input", content.experience, item => [
+        item.title || "",
+        item.company || "",
+        item.location || "",
+        item.start_date || "",
+        item.end_date || "",
+        item.description || ""
+    ].join(" | "));
+
+
+    setLines("education-input", content.education, item => [
+        item.qualification || "",
+        item.institution || "",
+        item.field_of_study || "",
+        item.start_date || "",
+        item.end_date || "",
+        item.grade || ""
+    ].join(" | "));
+
+
+    setLines("projects-input", content.projects, item => [
+        item.name || "",
+        item.technologies || "",
+        item.url || "",
+        item.description || ""
+    ].join(" | "));
+
+
+    setLines("certifications-input", content.certifications, item => [
+        item.name || "",
+        item.organization || "",
+        item.issue_date || "",
+        item.credential_url || ""
+    ].join(" | "));
+
+
+    setLines("languages-input", content.languages, item => [
+        item.name || "",
+        item.proficiency || ""
+    ].join(" | "));
+
+
+    setLines("achievements-input", content.achievements, item =>
+        typeof item === "string"
+            ? item
+            : item.description || ""
+    );
+
+
+    /*
+     * PREPARE JSON BEFORE SUBMIT
+     */
+
+    form.addEventListener("submit", function (event) {
+
+        const result = {
+
+            skills: parseLines("skills-input", parts => ({
+                name: parts[0] || ""
+            })),
+
+            experience: parseLines("experience-input", parts => ({
+                title: parts[0] || "",
+                company: parts[1] || "",
+                location: parts[2] || "",
+                start_date: parts[3] || "",
+                end_date: parts[4] || "",
+                description: parts.slice(5).join(" | ")
+            })),
+
+            education: parseLines("education-input", parts => ({
+                qualification: parts[0] || "",
+                institution: parts[1] || "",
+                field_of_study: parts[2] || "",
+                start_date: parts[3] || "",
+                end_date: parts[4] || "",
+                grade: parts[5] || ""
+            })),
+
+            projects: parseLines("projects-input", parts => ({
+                name: parts[0] || "",
+                technologies: parts[1] || "",
+                url: parts[2] || "",
+                description: parts.slice(3).join(" | ")
+            })),
+
+            certifications: parseLines("certifications-input", parts => ({
+                name: parts[0] || "",
+                organization: parts[1] || "",
+                issue_date: parts[2] || "",
+                credential_url: parts[3] || ""
+            })),
+
+            languages: parseLines("languages-input", parts => ({
+                name: parts[0] || "",
+                proficiency: parts[1] || ""
+            })),
+
+            achievements: parseLines("achievements-input", parts => ({
+                description: parts[0] || ""
+            }))
+
+        };
+
+        contentInput.value = JSON.stringify(result);
+
+    });
+
+})();
+</script>
+
+{% endblock %}

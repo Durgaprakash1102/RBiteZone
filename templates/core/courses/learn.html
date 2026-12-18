@@ -1,0 +1,1487 @@
+
+{% extends "core/base.html" %}
+{% block title %}Learning: {{ course.title }} | RBiteZone{% endblock %}
+
+{% block content %}
+
+<section class="learning-page" id="learningPage">
+
+    <!-- TOP NAVIGATION -->
+    <header class="learning-topbar">
+        <a href="{% url 'core:my_learning' %}" class="top-back">
+            <span class="back-icon">←</span>
+            <span>My Learning</span>
+        </a>
+
+        <div class="top-course-title" title="{{ course.title }}">
+            {{ course.title }}
+        </div>
+
+        {% if enrollment %}
+        <div class="top-progress">
+            <span class="progress-dot"></span>
+            {{ progress_percent }}% complete
+        </div>
+        {% endif %}
+    </header>
+
+    {% if enrollment %}
+    <div class="overall-progress">
+        <span style="width:{{ progress_percent }}%"></span>
+    </div>
+    {% endif %}
+
+    <div class="learning-layout">
+
+        <!-- MAIN LESSON AREA -->
+        <main class="lesson-content">
+
+            <div class="lesson-heading">
+
+                <div class="lesson-breadcrumb">
+                    <span>{{ course.category }}</span>
+                    <span>/</span>
+                    <span>{{ course.get_level_display }}</span>
+                    <span>/</span>
+                    <span>Learning workspace</span>
+                </div>
+
+                <div class="lesson-title-row">
+                    <div>
+                        <div class="lesson-label">CURRENT LESSON</div>
+                        <h1>{{ current_lesson.title }}</h1>
+                    </div>
+                    <div class="lesson-type-badge">
+                        {% if current_lesson.content_type == "VIDEO" %}
+                            <span>▶</span> Video
+                        {% elif current_lesson.content_type == "PDF" %}
+                            <span>▤</span> PDF
+                        {% else %}
+                            <span>≡</span> Reading
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if current_lesson.description %}
+                <p class="lesson-description">
+                    {{ current_lesson.description }}
+                </p>
+                {% endif %}
+
+                <div class="lesson-meta">
+                    <span class="meta-course">{{ course.title }}</span>
+                    {% if current_lesson.duration_minutes %}
+                    <span class="meta-divider"></span>
+                    <span>◷ {{ current_lesson.duration_minutes }} min</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <!-- LESSON VIEWER -->
+            <div class="lesson-viewer" id="lessonViewer">
+
+                {% if current_lesson.content_type == "VIDEO" %}
+
+                    <div class="viewer-toolbar">
+                        <div class="viewer-toolbar-title">
+                            <span class="viewer-live-dot"></span>
+                            VIDEO LESSON
+                        </div>
+                        <span class="viewer-toolbar-note">Learn at your own pace</span>
+                    </div>
+
+                    <div class="video-container">
+                        <video
+                            id="courseVideo"
+                            controls
+                            playsinline
+                            preload="metadata"
+                            controlsList="nodownload noplaybackrate"
+                            disablePictureInPicture
+                            oncontextmenu="return false"
+                        >
+                            <source
+                                src="{% url 'core:course_lesson_file' current_lesson.pk 'video' %}"
+                                type="video/mp4"
+                            >
+                            Your browser does not support HTML video.
+                        </video>
+                    </div>
+
+                {% elif current_lesson.content_type == "PDF" %}
+
+                    <div class="pdf-toolbar">
+                        <div class="pdf-title">
+                            <div class="pdf-icon">▤</div>
+                            <div>
+                                <strong>PDF learning material</strong>
+                                <small>Read and review the course document</small>
+                            </div>
+                        </div>
+
+                        {% if current_lesson.allow_pdf_download and enrollment %}
+                        <a
+                            href="{% url 'core:course_lesson_file' current_lesson.pk 'pdf' %}?download=1"
+                            class="download-pdf"
+                        >
+                            <span>↓</span> Download PDF
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    <iframe
+                        class="pdf-frame"
+                        title="{{ current_lesson.title }}"
+                        src="{% url 'core:course_lesson_file' current_lesson.pk 'pdf' %}#toolbar=0&navpanes=0"
+                        loading="lazy"
+                    ></iframe>
+
+                    <p class="viewer-note">
+                        PDF toolbar controls may vary by browser. Downloading is
+                        available only when enabled by the trainer.
+                    </p>
+
+                {% elif current_lesson.content_type == "TEXT" %}
+
+                    <div class="text-toolbar">
+                        <div class="text-icon">≡</div>
+                        <div>
+                            <strong>Reading material</strong>
+                            <small>Course notes and learning content</small>
+                        </div>
+                    </div>
+
+                    <article class="text-lesson">
+                        {{ current_lesson.text_content|linebreaks }}
+                    </article>
+
+                {% endif %}
+
+            </div>
+
+            <!-- LESSON COMPLETION -->
+            {% if enrollment %}
+
+            <div class="lesson-actions">
+
+                <div class="completion-info">
+                    <div class="completion-icon">✓</div>
+                    <div>
+                        <strong>Your learning progress</strong>
+                        <span>
+                            {{ completed_lessons }} of {{ total_lessons }}
+                            lessons completed
+                        </span>
+                    </div>
+                </div>
+
+                {% if current_lesson.pk in completed_ids %}
+
+                    <span class="completed-label">
+                        <span>✓</span> Lesson completed
+                    </span>
+
+                {% else %}
+
+                    <form
+                        method="post"
+                        action="{% url 'core:course_mark_lesson_complete' current_lesson.pk %}"
+                    >
+                        {% csrf_token %}
+                        <button class="complete-button" type="submit">
+                            Mark as complete <span>✓</span>
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+            <div class="preview-notice">
+                <div class="preview-notice-icon">ⓘ</div>
+                <div>
+                    <strong>You're viewing a course preview</strong>
+                    <p>
+                        Enroll or purchase this course to track your learning
+                        progress and unlock all lessons.
+                    </p>
+                    <a href="{% url 'core:course_detail' course.slug %}">
+                        View course options →
+                    </a>
+                </div>
+            </div>
+
+            {% endif %}
+
+            <!-- LESSON NAVIGATION -->
+            <div class="lesson-navigation">
+
+                {% for lesson in lessons %}
+                    {% if lesson.pk == current_lesson.pk %}
+                        {% if not forloop.first %}
+                        <a
+                            class="navigation-button previous-button"
+                            href="{% url 'core:course_learn' course.slug %}?lesson={{ lessons|slice:forloop.counter0|last }}"
+                        >
+                            <span class="navigation-arrow">←</span>
+                            <span>
+                                <small>PREVIOUS LESSON</small>
+                                Previous
+                            </span>
+                        </a>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+
+                {% if enrollment %}
+                    {% for lesson in lessons %}
+                        {% if lesson.pk == current_lesson.pk and not forloop.last %}
+                        <a
+                            class="navigation-button next-button"
+                            href="{% url 'core:course_learn' course.slug %}?lesson={{ lessons|slice:forloop.counter|first }}"
+                        >
+                            <span>
+                                <small>NEXT LESSON</small>
+                                Next lesson
+                            </span>
+                            <span class="navigation-arrow">→</span>
+                        </a>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+
+            </div>
+
+        </main>
+
+        <!-- COURSE CURRICULUM SIDEBAR -->
+        <aside class="lesson-sidebar">
+
+            <div class="sidebar-header">
+
+                <div class="sidebar-eyebrow">
+                    <span></span> YOUR LEARNING SPACE
+                </div>
+
+                <h2>Course content</h2>
+                <p>{{ course.title }}</p>
+
+                {% if enrollment %}
+                <div class="sidebar-progress">
+
+                    <div class="sidebar-progress-info">
+                        <span>Your progress</span>
+                        <strong>{{ progress_percent }}%</strong>
+                    </div>
+
+                    <div class="sidebar-progress-track">
+                        <span style="width:{{ progress_percent }}%"></span>
+                    </div>
+
+                    <small>
+                        {{ completed_lessons }} of {{ total_lessons }}
+                        lessons completed
+                    </small>
+
+                </div>
+                {% endif %}
+
+            </div>
+
+            <div class="lesson-list-header">
+                <span>COURSE CURRICULUM</span>
+                <span>{{ lessons|length }} lessons</span>
+            </div>
+
+            <div class="lesson-list">
+
+                {% for lesson in lessons %}
+
+                    {% if enrollment or lesson.is_preview %}
+
+                    <a
+                        class="lesson-list-item {% if lesson.pk == current_lesson.pk %}active{% endif %}"
+                        href="{% url 'core:course_learn' course.slug %}?lesson={{ lesson.pk }}"
+                    >
+
+                        <span class="lesson-status
+                            {% if lesson.pk in completed_ids %}status-completed
+                            {% elif lesson.pk == current_lesson.pk %}status-active
+                            {% else %}status-available{% endif %}"
+                        >
+                            {% if lesson.pk in completed_ids %}
+                                ✓
+                            {% elif lesson.content_type == "VIDEO" %}
+                                ▶
+                            {% elif lesson.content_type == "PDF" %}
+                                ▤
+                            {% else %}
+                                ≡
+                            {% endif %}
+                        </span>
+
+                        <span class="lesson-list-info">
+                            <strong>
+                                {{ forloop.counter }}. {{ lesson.title }}
+                            </strong>
+
+                            <small>
+                                {{ lesson.get_content_type_display }}
+                                {% if lesson.duration_minutes %}
+                                    · {{ lesson.duration_minutes }} min
+                                {% endif %}
+                            </small>
+                        </span>
+
+                        {% if lesson.pk == current_lesson.pk %}
+                        <span class="active-indicator"></span>
+                        {% endif %}
+
+                    </a>
+
+                    {% else %}
+
+                    <div class="lesson-list-item locked">
+
+                        <span class="lesson-status status-locked">🔒</span>
+
+                        <span class="lesson-list-info">
+                            <strong>
+                                {{ forloop.counter }}. {{ lesson.title }}
+                            </strong>
+                            <small>Enroll to unlock</small>
+                        </span>
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <a
+                href="{% url 'core:course_detail' course.slug %}"
+                class="course-info-link"
+            >
+                <span>ⓘ</span> Course overview
+                <span class="overview-arrow">→</span>
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<form id="positionCsrf" hidden>
+    {% csrf_token %}
+</form>
+
+<style>
+
+/* =========================================
+   RBITEZONE - PREMIUM LEARNING WORKSPACE
+========================================= */
+
+.learning-page {
+    --learn-navy: #123B78;
+    --learn-blue: #0876C9;
+    --learn-orange: #FF8500;
+    --learn-orange-dark: #E87500;
+    --learn-text: #263B57;
+    --learn-muted: #8290A5;
+    --learn-border: #E5EAF1;
+    --learn-bg: #F4F7FC;
+
+    width: 100%;
+    max-width: 1600px;
+    min-height: 85vh;
+    margin: 0 auto 40px;
+    background: var(--learn-bg);
+    color: var(--learn-text);
+    overflow: hidden;
+}
+
+/* TOP NAVIGATION */
+
+.learning-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 25px;
+    background: #fff;
+    border-bottom: 1px solid var(--learn-border);
+}
+
+.top-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--learn-blue);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: color .2s ease;
+}
+
+.top-back:hover {
+    color: var(--learn-orange);
+}
+
+.back-icon {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #EDF4FC;
+    font-size: 18px;
+}
+
+.top-course-title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    color: var(--learn-navy);
+    font-size: 13px;
+    font-weight: 850;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.top-progress {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid #D8F0E3;
+    border-radius: 30px;
+    background: #F0FAF4;
+    color: #168052;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.progress-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #168052;
+}
+
+/* OVERALL PROGRESS */
+
+.overall-progress {
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    background: #E6EDF6;
+}
+
+.overall-progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #0876C9, #FF8500);
+    transition: width .35s ease;
+}
+
+/* MAIN LAYOUT */
+
+.learning-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: stretch;
+    min-height: 75vh;
+}
+
+.lesson-content {
+    min-width: 0;
+    padding: 30px;
+}
+
+/* LESSON HEADING */
+
+.lesson-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    color: var(--learn-blue);
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.lesson-breadcrumb span:nth-child(even) {
+    color: #B2BDCC;
+}
+
+.lesson-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.lesson-label {
+    margin-bottom: 7px;
+    color: var(--learn-orange-dark);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+}
+
+.lesson-heading h1 {
+    margin: 0;
+    color: var(--learn-navy);
+    font-size: clamp(25px, 3vw, 35px);
+    line-height: 1.25;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.lesson-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid #DCE8F6;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--learn-blue);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.lesson-type-badge span {
+    color: var(--learn-orange);
+}
+
+.lesson-description {
+    max-width: 800px;
+    margin: 13px 0 0;
+    color: #687B94;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.lesson-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    color: var(--learn-muted);
+    font-size: 10px;
+}
+
+.meta-course {
+    color: var(--learn-blue);
+    font-weight: 850;
+}
+
+.meta-divider {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #BCC8D8;
+}
+
+/* LESSON VIEWER */
+
+.lesson-viewer {
+    margin-top: 25px;
+    overflow: hidden;
+    border: 1px solid #DFE7F1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(18, 59, 120, .07);
+}
+
+.viewer-toolbar {
+    min-height: 43px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #0C2D5A;
+    color: #fff;
+}
+
+.viewer-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.viewer-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--learn-orange);
+    box-shadow: 0 0 0 4px rgba(255,133,0,.15);
+}
+
+.viewer-toolbar-note {
+    color: #C4D6ED;
+    font-size: 9px;
+}
+
+.video-container {
+    background: #071426;
+}
+
+.lesson-viewer video {
+    display: block;
+    width: 100%;
+    max-height: 650px;
+    aspect-ratio: 16 / 9;
+    background: #071426;
+}
+
+/* PDF VIEWER */
+
+.pdf-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 17px;
+    border-bottom: 1px solid var(--learn-border);
+}
+
+.pdf-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.pdf-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #FFF1E5;
+    color: #E77918;
+    font-size: 20px;
+}
+
+.pdf-title strong,
+.pdf-title small {
+    display: block;
+}
+
+.pdf-title strong {
+    color: var(--learn-navy);
+    font-size: 12px;
+}
+
+.pdf-title small {
+    margin-top: 4px;
+    color: var(--learn-muted);
+    font-size: 10px;
+}
+
+.download-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 7px;
+    background: var(--learn-blue);
+    color: #fff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 850;
+    white-space: nowrap;
+    transition: background .2s ease;
+}
+
+.download-pdf:hover {
+    background: var(--learn-navy);
+    color: #fff;
+}
+
+.pdf-frame {
+    display: block;
+    width: 100%;
+    height: 700px;
+    border: 0;
+    background: #fff;
+}
+
+.viewer-note {
+    margin: 0;
+    padding: 11px 15px;
+    background: #F6F8FC;
+    color: var(--learn-muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* TEXT LESSON */
+
+.text-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--learn-border);
+}
+
+.text-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #EAF3FD;
+    color: var(--learn-blue);
+    font-size: 21px;
+}
+
+.text-toolbar strong,
+.text-toolbar small {
+    display: block;
+}
+
+.text-toolbar strong {
+    color: var(--learn-navy);
+    font-size: 12px;
+}
+
+.text-toolbar small {
+    margin-top: 4px;
+    color: var(--learn-muted);
+    font-size: 10px;
+}
+
+.text-lesson {
+    padding: clamp(20px, 4vw, 42px);
+    color: #344B66;
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.text-lesson p:last-child {
+    margin-bottom: 0;
+}
+
+.text-lesson h1,
+.text-lesson h2,
+.text-lesson h3 {
+    color: var(--learn-navy);
+}
+
+/* COMPLETION */
+
+.lesson-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 19px 0;
+    border-bottom: 1px solid #E1E8F0;
+}
+
+.completion-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.completion-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #E8F7EF;
+    color: #168052;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.completion-info strong,
+.completion-info span {
+    display: block;
+}
+
+.completion-info strong {
+    color: var(--learn-navy);
+    font-size: 12px;
+}
+
+.completion-info span {
+    margin-top: 4px;
+    color: var(--learn-muted);
+    font-size: 10px;
+}
+
+.complete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--learn-orange);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.complete-button:hover {
+    background: var(--learn-orange-dark);
+    transform: translateY(-1px);
+}
+
+.completed-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #168052;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+/* PREVIEW NOTICE */
+
+.preview-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 22px;
+    padding: 17px;
+    border: 1px solid #F4DDBF;
+    border-radius: 10px;
+    background: #FFF8EF;
+}
+
+.preview-notice-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #FFEBD6;
+    color: #D87918;
+    font-size: 17px;
+}
+
+.preview-notice strong {
+    display: block;
+    color: #80501F;
+    font-size: 12px;
+}
+
+.preview-notice p {
+    margin: 6px 0;
+    color: #875F35;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.preview-notice a {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--learn-blue);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+/* LESSON NAVIGATION */
+
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.navigation-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 140px;
+    padding: 12px 15px;
+    border: 1px solid #DCE5F0;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--learn-navy);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 850;
+    transition: all .2s ease;
+}
+
+.navigation-button:hover {
+    border-color: var(--learn-blue);
+    background: #EDF5FD;
+    color: var(--learn-blue);
+}
+
+.navigation-arrow {
+    font-size: 18px;
+}
+
+.navigation-button small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--learn-muted);
+    font-size: 8px;
+    letter-spacing: .8px;
+}
+
+.next-button {
+    justify-content: space-between;
+    margin-left: auto;
+    border-color: var(--learn-navy);
+    background: var(--learn-navy);
+    color: #fff;
+}
+
+.next-button:hover {
+    border-color: var(--learn-blue);
+    background: var(--learn-blue);
+    color: #fff;
+}
+
+.next-button small {
+    color: #C7D8EF;
+}
+
+/* SIDEBAR */
+
+.lesson-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #E1E8F0;
+    background: #fff;
+}
+
+.sidebar-header {
+    padding: 23px 20px 19px;
+    border-bottom: 1px solid #E8EDF4;
+    background: linear-gradient(145deg, #fff, #F7FAFE);
+}
+
+.sidebar-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--learn-blue);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.sidebar-eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--learn-orange);
+}
+
+.sidebar-header h2 {
+    margin: 10px 0 6px;
+    color: var(--learn-navy);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.sidebar-header > p {
+    margin: 0;
+    color: var(--learn-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* SIDEBAR PROGRESS */
+
+.sidebar-progress {
+    margin-top: 19px;
+    padding: 13px;
+    border: 1px solid #E4ECF6;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.sidebar-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+}
+
+.sidebar-progress-info span {
+    color: #75869D;
+    font-size: 10px;
+}
+
+.sidebar-progress-info strong {
+    color: var(--learn-blue);
+    font-size: 11px;
+}
+
+.sidebar-progress-track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #E7EDF5;
+}
+
+.sidebar-progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, var(--learn-blue), var(--learn-orange));
+}
+
+.sidebar-progress > small {
+    display: block;
+    margin-top: 8px;
+    color: var(--learn-muted);
+    font-size: 9px;
+}
+
+/* CURRICULUM HEADER */
+
+.lesson-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 17px 12px;
+    color: var(--learn-navy);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.lesson-list-header span:last-child {
+    color: var(--learn-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+/* LESSON LIST */
+
+.lesson-list {
+    max-height: 650px;
+    overflow-y: auto;
+}
+
+.lesson-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.lesson-list::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #C9D5E5;
+}
+
+.lesson-list-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #EDF1F6;
+    color: var(--learn-text);
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+a.lesson-list-item:hover {
+    background: #F2F7FD;
+}
+
+.lesson-list-item.active {
+    border-left: 3px solid var(--learn-blue);
+    padding-left: 13px;
+    background: #EAF3FD;
+}
+
+.lesson-list-item.locked {
+    opacity: .58;
+}
+
+.lesson-status {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+.status-completed {
+    background: #E7F6ED;
+    color: #168052;
+    font-weight: 900;
+}
+
+.status-active {
+    background: var(--learn-navy);
+    color: #fff;
+}
+
+.status-available {
+    background: #EEF3FA;
+    color: #526B8C;
+}
+
+.status-locked {
+    background: #F1F3F6;
+    color: #8290A5;
+}
+
+.lesson-list-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-list-info strong,
+.lesson-list-info small {
+    display: block;
+}
+
+.lesson-list-info strong {
+    color: var(--learn-navy);
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.lesson-list-info small {
+    margin-top: 5px;
+    color: var(--learn-muted);
+    font-size: 9px;
+}
+
+.active-indicator {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    margin-top: 11px;
+    border-radius: 50%;
+    background: var(--learn-orange);
+}
+
+/* COURSE OVERVIEW LINK */
+
+.course-info-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: auto 17px 17px;
+    padding: 12px;
+    border: 1px solid #D6E5F7;
+    border-radius: 8px;
+    color: var(--learn-blue);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 850;
+    transition: all .2s ease;
+}
+
+.course-info-link:hover {
+    border-color: var(--learn-blue);
+    background: #EAF2FC;
+}
+
+.overview-arrow {
+    margin-left: auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .learning-layout {
+        grid-template-columns: minmax(0, 1fr) 300px;
+    }
+
+    .lesson-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 780px) {
+    .learning-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-sidebar {
+        border-top: 1px solid #E1E8F0;
+        border-left: 0;
+    }
+
+    .lesson-list {
+        max-height: 430px;
+    }
+
+    .lesson-content {
+        padding: 25px 20px;
+    }
+
+    .course-info-link {
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 520px) {
+    .learning-topbar {
+        min-height: 55px;
+        padding: 10px 13px;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .top-back {
+        font-size: 10px;
+    }
+
+    .back-icon {
+        width: 26px;
+        height: 26px;
+    }
+
+    .top-course-title {
+        order: 3;
+        flex-basis: 100%;
+        text-align: left;
+        font-size: 11px;
+    }
+
+    .top-progress {
+        margin-left: auto;
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .lesson-content {
+        padding: 22px 14px;
+    }
+
+    .lesson-title-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .lesson-heading h1 {
+        font-size: 25px;
+    }
+
+    .lesson-description {
+        font-size: 12px;
+    }
+
+    .pdf-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .download-pdf {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .pdf-frame {
+        height: 65vh;
+    }
+
+    .lesson-actions {
+        align-items: flex-start;
+    }
+
+    .lesson-actions form {
+        width: 100%;
+    }
+
+    .complete-button {
+        width: 100%;
+    }
+
+    .navigation-button {
+        min-width: 0;
+        padding: 10px;
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .navigation-button small {
+        font-size: 7px;
+    }
+
+    .sidebar-header {
+        padding: 20px 16px;
+    }
+
+    .viewer-toolbar-note {
+        display: none;
+    }
+}
+
+@media print {
+    #learningPage {
+        display: none !important;
+    }
+}
+
+</style>
+
+<script>
+(function () {
+    "use strict";
+
+    const page = document.getElementById("learningPage");
+    const video = document.getElementById("courseVideo");
+    const csrfInput = document.querySelector(
+        "#positionCsrf [name=csrfmiddlewaretoken]"
+    );
+
+    if (!page) return;
+
+    // Deterrents only; these are not security boundaries.
+    page.addEventListener("contextmenu", function (event) {
+        event.preventDefault();
+    });
+
+    document.addEventListener("keydown", function (event) {
+        const key = event.key.toLowerCase();
+
+        const blocked =
+            (event.ctrlKey && ["p", "s", "u"].includes(key)) ||
+            (event.ctrlKey && event.shiftKey &&
+                ["i", "j", "c"].includes(key)) ||
+            key === "printscreen";
+
+        if (blocked) {
+            event.preventDefault();
+        }
+    });
+
+    if (!video) return;
+
+    const positionUrl =
+        "{% url 'core:course_lesson_position' current_lesson.pk %}";
+
+    const initialPosition =
+        Number("{{ lesson_progress.last_position_seconds|default:0 }}");
+
+    let restored = false;
+    let lastSavedSecond = -1;
+    let saveInProgress = false;
+
+    // Restore the saved playback position.
+    video.addEventListener("loadedmetadata", function () {
+
+        if (restored) return;
+
+        restored = true;
+
+        if (
+            Number.isFinite(initialPosition) &&
+            initialPosition > 0 &&
+            initialPosition < video.duration - 2
+        ) {
+            video.currentTime = initialPosition;
+        }
+
+    });
+
+    // Save playback position.
+    function savePosition() {
+
+        if (
+            !csrfInput ||
+            !Number.isFinite(video.currentTime) ||
+            saveInProgress
+        ) {
+            return;
+        }
+
+        const seconds = Math.floor(video.currentTime);
+
+        if (seconds === lastSavedSecond) return;
+
+        lastSavedSecond = seconds;
+        saveInProgress = true;
+
+        const data = new URLSearchParams();
+
+        data.append("csrfmiddlewaretoken", csrfInput.value);
+        data.append("seconds", String(seconds));
+
+        fetch(positionUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                    "application/x-www-form-urlencoded;charset=UTF-8",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: data.toString(),
+            credentials: "same-origin",
+            keepalive: true
+        })
+        .catch(function () {
+            lastSavedSecond = -1;
+        })
+        .finally(function () {
+            saveInProgress = false;
+        });
+
+    }
+
+    // Save at most once every 10 seconds.
+    video.addEventListener("timeupdate", function () {
+
+        const seconds = Math.floor(video.currentTime);
+
+        if (seconds > 0 && seconds % 10 === 0) {
+            savePosition();
+        }
+
+    });
+
+    video.addEventListener("pause", savePosition);
+    video.addEventListener("ended", savePosition);
+    window.addEventListener("pagehide", savePosition);
+
+})();
+</script>
+
+{% endblock %}

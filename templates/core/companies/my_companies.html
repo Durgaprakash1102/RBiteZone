@@ -1,0 +1,521 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}My Companies | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   RBITEZONE - MY COMPANIES
+   Responsive Design
+========================================== */
+
+.my-companies-page,
+.my-companies-page * {
+    box-sizing: border-box;
+}
+
+.my-companies-page {
+    --mc-navy: #123B78;
+    --mc-blue: #0876C9;
+    --mc-orange: #FF8500;
+    --mc-text: #25344A;
+    --mc-muted: #78869B;
+    --mc-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1150px;
+    margin: 25px auto 55px;
+    padding: 0 20px;
+    color: var(--mc-text);
+}
+
+/* Header */
+
+.mc-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #123B78, #0876C9);
+    color: white;
+}
+
+.mc-header::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -65px;
+    top: -95px;
+    border: 26px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.mc-header-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.mc-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #FFD18E;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.mc-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(23px, 4vw, 32px);
+    font-weight: 850;
+    letter-spacing: -.6px;
+}
+
+.mc-header p {
+    max-width: 540px;
+    margin: 8px 0 0;
+    color: rgba(255,255,255,.8);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.mc-header-icon {
+    position: relative;
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 15px;
+    background: rgba(255,255,255,.12);
+    font-size: 27px;
+}
+
+/* Actions */
+
+.mc-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mc-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 41px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.mc-action.primary {
+    background: linear-gradient(135deg, #FF8500, #F16F00);
+    color: #fff;
+}
+
+.mc-action.secondary {
+    border: 1px solid var(--mc-border);
+    background: #fff;
+    color: var(--mc-navy);
+}
+
+.mc-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(18,59,120,.1);
+}
+
+/* Section heading */
+
+.mc-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mc-section-heading h2 {
+    margin: 0;
+    color: var(--mc-navy);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.mc-section-heading span {
+    color: var(--mc-muted);
+    font-size: 11px;
+}
+
+/* Company grid */
+
+.mc-company-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mc-company-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--mc-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(18,59,120,.035);
+    transition: .22s ease;
+}
+
+.mc-company-card:hover {
+    transform: translateY(-3px);
+    border-color: #C8DCF2;
+    box-shadow: 0 9px 23px rgba(18,59,120,.08);
+}
+
+.mc-company-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.mc-company-avatar {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #EDF5FF, #E3F0FF);
+    color: var(--mc-blue);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.mc-company-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mc-company-info h2 {
+    margin: 1px 0 6px;
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.mc-company-info h2 a {
+    color: var(--mc-navy);
+    text-decoration: none;
+}
+
+.mc-company-info h2 a:hover {
+    color: var(--mc-blue);
+}
+
+.mc-role-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #FFF3E5;
+    color: #C96A00;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.mc-company-divider {
+    height: 1px;
+    margin: 17px 0 13px;
+    background: #EDF1F6;
+}
+
+.mc-company-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.mc-company-footer span {
+    color: var(--mc-muted);
+    font-size: 10px;
+}
+
+.mc-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mc-blue);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mc-view-link:hover {
+    color: var(--mc-orange);
+}
+
+/* Empty state */
+
+.mc-empty-state {
+    padding: 45px 20px;
+    border: 1px dashed #CCD9E9;
+    border-radius: 15px;
+    background: #FAFCFF;
+    text-align: center;
+}
+
+.mc-empty-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 17px;
+    background: #EDF5FF;
+    color: var(--mc-blue);
+    font-size: 27px;
+}
+
+.mc-empty-state h3 {
+    margin: 0 0 8px;
+    color: var(--mc-navy);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.mc-empty-state p {
+    max-width: 380px;
+    margin: 0 auto;
+    color: var(--mc-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .my-companies-page {
+        padding: 0 13px;
+        margin-top: 17px;
+    }
+
+    .mc-header {
+        padding: 21px;
+    }
+
+    .mc-header-icon {
+        width: 49px;
+        height: 49px;
+        font-size: 22px;
+    }
+
+    .mc-company-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .mc-header {
+        align-items: flex-start;
+        padding: 19px;
+        border-radius: 13px;
+    }
+
+    .mc-header h1 {
+        font-size: 23px;
+    }
+
+    .mc-header p {
+        font-size: 11px;
+    }
+
+    .mc-header-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        font-size: 19px;
+    }
+
+    .mc-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .mc-action {
+        width: 100%;
+    }
+
+    .mc-company-card {
+        padding: 15px;
+    }
+
+    .mc-empty-state {
+        padding: 32px 15px;
+    }
+}
+
+@media (max-width: 340px) {
+    .my-companies-page {
+        padding: 0 9px;
+    }
+
+    .mc-header {
+        padding: 16px;
+    }
+
+    .mc-header-icon {
+        display: none;
+    }
+
+    .mc-company-top {
+        gap: 9px;
+    }
+
+    .mc-company-avatar {
+        width: 41px;
+        height: 41px;
+    }
+}
+</style>
+
+<section class="my-companies-page">
+
+    <!-- Page header -->
+    <header class="mc-header">
+
+        <div class="mc-header-content">
+            <span class="mc-eyebrow">RECRUITER WORKSPACE</span>
+
+            <h1>My Companies</h1>
+
+            <p>
+                Manage your company memberships, access company profiles,
+                and build your professional hiring presence on RBiteZone.
+            </p>
+        </div>
+
+        <div class="mc-header-icon">🏢</div>
+
+    </header>
+
+    <!-- Recruiter actions -->
+    {% if user.role == "RECRUITER" %}
+        <div class="mc-actions">
+
+            <a href="{% url 'core:company_create' %}" class="mc-action primary">
+                + Create Company
+            </a>
+
+            <a href="{% url 'core:company_directory' %}" class="mc-action secondary">
+                ◉ Explore Companies
+            </a>
+
+        </div>
+    {% endif %}
+
+    <!-- Company list -->
+    <div class="mc-section-heading">
+        <h2>Your Memberships</h2>
+    </div>
+
+    <div class="mc-company-grid">
+
+        {% for membership in memberships %}
+
+            <article class="mc-company-card">
+
+                <div class="mc-company-top">
+
+                    <div class="mc-company-avatar">
+                        {{ membership.company.name|first|upper }}
+                    </div>
+
+                    <div class="mc-company-info">
+
+                        <h2>
+                            <a href="{% url 'core:company_detail' membership.company.slug %}">
+                                {{ membership.company.name }}
+                            </a>
+                        </h2>
+
+                        <span class="mc-role-label">
+                            {{ membership.get_role_display }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="mc-company-divider"></div>
+
+                <div class="mc-company-footer">
+
+                    <span>RBiteZone Company Membership</span>
+
+                    <a
+                        href="{% url 'core:company_detail' membership.company.slug %}"
+                        class="mc-view-link"
+                    >
+                        View Company →
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="mc-empty-state" style="grid-column: 1 / -1;">
+
+                <div class="mc-empty-icon">🏢</div>
+
+                <h3>No companies yet</h3>
+
+                <p>
+                    You haven't joined a company yet. Discover companies
+                    on RBiteZone or create your own company profile to
+                    start building your hiring presence.
+                </p>
+
+                {% if user.role == "RECRUITER" %}
+                    <div class="mc-actions" style="justify-content:center;margin-top:18px;margin-bottom:0;">
+                        <a href="{% url 'core:company_create' %}" class="mc-action primary">
+                            + Create Your Company
+                        </a>
+
+                        <a href="{% url 'core:company_directory' %}" class="mc-action secondary">
+                            Find a Company
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

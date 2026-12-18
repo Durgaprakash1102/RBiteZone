@@ -1,0 +1,898 @@
+
+{% extends "core/base.html" %}
+{% block title %}Secure Checkout | RBiteZone{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="checkout-container">
+
+        <!-- CHECKOUT HEADER -->
+        <div class="checkout-heading">
+
+            <a href="{% url 'core:course_detail' course.slug %}" class="back-link">
+                <span>←</span> Back to course
+            </a>
+
+            <div class="secure-heading">
+                <span class="secure-icon">🔒</span>
+                <span>SECURE CHECKOUT</span>
+            </div>
+
+            <h1>Complete your purchase</h1>
+
+            <p>
+                You're one step closer to learning something new.
+                Complete your payment to unlock your course.
+            </p>
+
+        </div>
+
+        <div class="checkout-layout">
+
+            <!-- ORDER SUMMARY -->
+            <main class="checkout-main">
+
+                <div class="checkout-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-eyebrow">ORDER SUMMARY</span>
+                            <h2>Your course</h2>
+                        </div>
+
+                        <span class="order-badge">1 ITEM</span>
+                    </div>
+
+                    <div class="order-course">
+
+                        <div class="order-image">
+
+                            {% if course.thumbnail %}
+
+                                <img
+                                    src="{{ course.thumbnail.url }}"
+                                    alt="{{ course.title }}"
+                                >
+
+                            {% else %}
+
+                                <div class="order-placeholder">
+                                    RB
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="order-course-details">
+
+                            <span class="course-category">
+                                {{ course.category }}
+                            </span>
+
+                            <h3>{{ course.title }}</h3>
+
+                            <span class="course-level">
+                                {{ course.get_level_display }} Course
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="order-divider"></div>
+
+                    <div class="price-breakdown">
+
+                        <div class="price-row">
+                            <span>Course price</span>
+                            <strong>₹{{ payment.amount }}</strong>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Additional platform fee</span>
+                            <strong>₹0.00</strong>
+                        </div>
+
+                        <div class="price-row total-row">
+                            <span>Total payable</span>
+                            <strong>₹{{ payment.amount }}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="payment-information">
+
+                        <span class="information-icon">ⓘ</span>
+
+                        <p>
+                            Your course access will be activated after
+                            successful payment verification.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT SECTION -->
+                <div class="checkout-card payment-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="section-eyebrow">PAYMENT METHOD</span>
+                            <h2>Pay securely</h2>
+                        </div>
+
+                        <span class="razorpay-brand">Razorpay</span>
+                    </div>
+
+                    <div class="payment-method">
+
+                        <div class="payment-method-icon">
+                            <span>₹</span>
+                        </div>
+
+                        <div class="payment-method-details">
+                            <strong>Online payment</strong>
+                            <span>UPI, Cards, Net Banking and more</span>
+                        </div>
+
+                        <span class="payment-selected">✓</span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="payNow"
+                        class="pay-button"
+                    >
+                        <span id="payButtonText">
+                            Pay ₹{{ payment.amount }} securely
+                        </span>
+                        <span class="pay-arrow">→</span>
+                    </button>
+
+                    <p
+                        id="paymentMessage"
+                        class="payment-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <div class="security-information">
+                        <span>🔒</span>
+                        <p>
+                            Secure payment processing powered by Razorpay.
+                            Your payment details are handled by the payment provider.
+                        </p>
+                    </div>
+
+                </div>
+
+            </main>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="checkout-sidebar">
+
+                <div class="sidebar-card">
+
+                    <div class="sidebar-title">
+                        <span>YOUR PURCHASE</span>
+                        <h3>Course access</h3>
+                    </div>
+
+                    <div class="sidebar-price">
+                        <small>Total amount</small>
+                        <strong>₹{{ payment.amount }}</strong>
+                    </div>
+
+                    <div class="sidebar-divider"></div>
+
+                    <h4>What's included</h4>
+
+                    <ul class="purchase-benefits">
+                        <li><span>✓</span> Access to course lessons</li>
+                        <li><span>✓</span> Track learning progress</li>
+                        <li><span>✓</span> Resume learning anytime</li>
+                        <li><span>✓</span> Video, PDF and text lessons</li>
+                        <li><span>✓</span> Certificate when eligible</li>
+                    </ul>
+
+                    <div class="sidebar-divider"></div>
+
+                    <div class="support-note">
+                        <span>ⓘ</span>
+                        <p>
+                            Having trouble with payment? Contact the
+                            RBiteZone support team for assistance.
+                        </p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <div class="checkout-footer">
+            <span>🔒</span>
+            Secure checkout · Powered by Razorpay · RBiteZone
+        </div>
+
+    </div>
+
+</section>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+(function () {
+    "use strict";
+
+    const button = document.getElementById("payNow");
+    const buttonText = document.getElementById("payButtonText");
+    const message = document.getElementById("paymentMessage");
+
+    let checkoutStarted = false;
+
+    if (!button) return;
+
+    button.addEventListener("click", function () {
+
+        if (checkoutStarted) return;
+
+        if (!window.Razorpay) {
+            message.textContent =
+                "Checkout could not load. Please refresh and try again.";
+            return;
+        }
+
+        checkoutStarted = true;
+        button.disabled = true;
+        buttonText.textContent = "Opening secure checkout...";
+        message.textContent = "";
+
+        const options = {
+
+            key: "{{ razorpay_key_id|escapejs }}",
+
+            amount: "{{ amount_paise }}",
+
+            currency: "{{ currency|escapejs }}",
+
+            name: "RBiteZone",
+
+            description: "{{ course.title|escapejs }}",
+
+            order_id: "{{ razorpay_order_id|escapejs }}",
+
+            prefill: {
+                name: "{{ request.user.get_full_name|escapejs }}",
+                email: "{{ request.user.email|escapejs }}"
+            },
+
+            theme: {
+                color: "#123B78"
+            },
+
+            handler: function (response) {
+
+                // Server-side signature and payment verification.
+                const form = document.createElement("form");
+
+                form.method = "POST";
+
+                form.action =
+                    "{% url 'core:course_verify_payment' course.slug %}";
+
+                const csrf = document.createElement("input");
+
+                csrf.type = "hidden";
+                csrf.name = "csrfmiddlewaretoken";
+                csrf.value = "{{ csrf_token }}";
+
+                form.appendChild(csrf);
+
+                [
+                    ["razorpay_order_id", response.razorpay_order_id],
+                    ["razorpay_payment_id", response.razorpay_payment_id],
+                    ["razorpay_signature", response.razorpay_signature]
+
+                ].forEach(function (pair) {
+
+                    const input = document.createElement("input");
+
+                    input.type = "hidden";
+                    input.name = pair[0];
+                    input.value = pair[1];
+
+                    form.appendChild(input);
+
+                });
+
+                document.body.appendChild(form);
+
+                form.submit();
+
+            }
+
+        };
+
+        try {
+
+            const checkout = new Razorpay(options);
+
+            checkout.on("payment.failed", function () {
+
+                checkoutStarted = false;
+
+                button.disabled = false;
+
+                buttonText.textContent =
+                    "Pay securely and continue";
+
+                message.textContent =
+                    "Payment failed. Please try again or choose another payment method.";
+
+            });
+
+            checkout.open();
+
+        } catch (error) {
+
+            checkoutStarted = false;
+
+            button.disabled = false;
+
+            buttonText.textContent =
+                "Pay ₹{{ payment.amount }} securely";
+
+            message.textContent =
+                "Unable to start checkout. Please refresh and try again.";
+
+        }
+
+    });
+
+})();
+</script>
+
+<style>
+
+/* ==========================================
+   RBITEZONE SECURE CHECKOUT
+========================================== */
+
+.checkout-page {
+    min-height: 80vh;
+    padding: 42px 20px 75px;
+    background: #F5F7FB;
+    color: #172B4D;
+}
+
+.checkout-container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.checkout-heading {
+    margin-bottom: 30px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 27px;
+    color: #0876C9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.back-link:hover {
+    color: #FF8500;
+}
+
+.back-link span {
+    font-size: 18px;
+}
+
+.secure-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #168052;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+}
+
+.secure-icon {
+    font-size: 14px;
+}
+
+.checkout-heading h1 {
+    margin: 12px 0 8px;
+    color: #123B78;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 900;
+}
+
+.checkout-heading > p {
+    max-width: 600px;
+    margin: 0;
+    color: #8290A5;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 23px;
+    align-items: start;
+}
+
+.checkout-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* CARDS */
+
+.checkout-card,
+.sidebar-card {
+    padding: 25px;
+    border: 1px solid #E2E8F0;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(18, 59, 120, .035);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #0876C9;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+}
+
+.card-heading h2 {
+    margin: 0;
+    color: #123B78;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.order-badge {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #EAF2FC;
+    color: #0876C9;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+/* COURSE */
+
+.order-course {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.order-image {
+    width: 115px;
+    height: 85px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #EAF2FC;
+}
+
+.order-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.order-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    color: #fff;
+    font-size: 25px;
+    font-weight: 950;
+}
+
+.order-course-details {
+    min-width: 0;
+}
+
+.course-category {
+    color: #0876C9;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.order-course-details h3 {
+    margin: 6px 0;
+    color: #123B78;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.course-level {
+    color: #8290A5;
+    font-size: 10px;
+}
+
+/* PRICE */
+
+.order-divider,
+.sidebar-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: #E9EEF5;
+}
+
+.price-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    color: #64748B;
+    font-size: 12px;
+}
+
+.price-row strong {
+    color: #123B78;
+    font-size: 12px;
+}
+
+.total-row {
+    padding-top: 17px;
+    border-top: 1px solid #E9EEF5;
+}
+
+.total-row span {
+    color: #123B78;
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.total-row strong {
+    color: #123B78;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* INFORMATION */
+
+.payment-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px;
+    border-radius: 8px;
+    background: #EAF2FC;
+}
+
+.information-icon {
+    color: #0876C9;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.payment-information p {
+    margin: 0;
+    color: #496482;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* PAYMENT */
+
+.razorpay-brand {
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #F0F4FA;
+    color: #123B78;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #0876C9;
+    border-radius: 9px;
+    background: #F7FAFE;
+}
+
+.payment-method-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #EAF2FC;
+    color: #0876C9;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.payment-method-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-method-details strong,
+.payment-method-details span {
+    display: block;
+}
+
+.payment-method-details strong {
+    color: #123B78;
+    font-size: 12px;
+}
+
+.payment-method-details span {
+    margin-top: 5px;
+    color: #8290A5;
+    font-size: 10px;
+}
+
+.payment-selected {
+    color: #168052;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+/* PAY BUTTON */
+
+.pay-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 0;
+    border-radius: 9px;
+    background: #FF8500;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.pay-button:hover:not(:disabled) {
+    background: #E87500;
+    transform: translateY(-1px);
+}
+
+.pay-button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.pay-arrow {
+    font-size: 17px;
+}
+
+.payment-message {
+    min-height: 15px;
+    margin: 12px 0 0;
+    color: #B33D32;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.security-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 8px;
+    padding-top: 15px;
+    border-top: 1px solid #E9EEF5;
+}
+
+.security-information > span {
+    font-size: 13px;
+}
+
+.security-information p {
+    margin: 0;
+    color: #8290A5;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* SIDEBAR */
+
+.checkout-sidebar {
+    position: sticky;
+    top: 25px;
+}
+
+.sidebar-card {
+    padding: 23px;
+}
+
+.sidebar-title > span {
+    color: #0876C9;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.sidebar-title h3 {
+    margin: 8px 0 0;
+    color: #123B78;
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.sidebar-price small,
+.sidebar-price strong {
+    display: block;
+}
+
+.sidebar-price small {
+    margin-top: 22px;
+    color: #8290A5;
+    font-size: 11px;
+}
+
+.sidebar-price strong {
+    margin-top: 7px;
+    color: #123B78;
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.sidebar-card h4 {
+    margin: 0 0 15px;
+    color: #123B78;
+    font-size: 13px;
+}
+
+.purchase-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.purchase-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #64748B;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.purchase-benefits li span {
+    color: #168052;
+    font-weight: 900;
+}
+
+.support-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.support-note > span {
+    color: #0876C9;
+    font-size: 16px;
+}
+
+.support-note p {
+    margin: 0;
+    color: #8290A5;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.checkout-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 27px;
+    color: #8290A5;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-sidebar {
+        position: static;
+    }
+
+}
+
+@media (max-width: 520px) {
+
+    .checkout-page {
+        padding: 23px 13px 50px;
+    }
+
+    .checkout-heading h1 {
+        font-size: 28px;
+    }
+
+    .checkout-card {
+        padding: 19px 15px;
+    }
+
+    .sidebar-card {
+        padding: 20px;
+    }
+
+    .order-image {
+        width: 90px;
+        height: 75px;
+    }
+
+    .order-course-details h3 {
+        font-size: 13px;
+    }
+
+    .card-heading h2 {
+        font-size: 17px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

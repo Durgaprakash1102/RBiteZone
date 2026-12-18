@@ -1,0 +1,723 @@
+
+<article class="social-card social-post-card"
+         data-post-id="{{ post.id }}">
+
+<style>
+.social-post-card {
+    padding: 20px;
+    border: 1px solid #E5EAF2;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(15, 35, 65, .035);
+    color: #243247;
+}
+
+.social-post-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.social-post-avatar {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.social-post-author {
+    min-width: 0;
+    flex: 1;
+}
+
+.social-post-author a {
+    color: #123B78;
+    text-decoration: none;
+}
+
+.social-post-author a:hover {
+    text-decoration: underline;
+}
+
+.social-post-author strong {
+    display: block;
+    color: #123B78;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.social-post-author small {
+    display: block;
+    margin-top: 3px;
+    color: #718096;
+    font-size: 12px;
+}
+
+.social-post-time {
+    display: block;
+    margin-top: 5px;
+    color: #8793A4;
+    font-size: 11px;
+}
+
+.social-post-menu {
+    color: #94A3B8;
+}
+
+.social-post-content {
+    margin: 17px 0 14px;
+    color: #35445A;
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.social-post-content p {
+    margin: 0;
+}
+
+.social-read-more {
+    display: inline-block;
+    margin-top: 6px;
+    color: #0876C9;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.social-read-more:hover {
+    text-decoration: underline;
+}
+
+.social-post-media {
+    margin-top: 13px;
+    overflow: hidden;
+    border: 1px solid #EDF0F5;
+    border-radius: 13px;
+    background: #F8FAFC;
+}
+
+.social-post-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+    cursor: zoom-in;
+    background: #F8FAFC;
+}
+
+.social-shared-post {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid #E5EAF2;
+    border-radius: 13px;
+    background: #FAFCFF;
+}
+
+.social-shared-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+}
+
+.social-shared-avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    color: #fff;
+    background: #416B9E;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.social-shared-header strong {
+    display: block;
+    color: #123B78;
+    font-size: 12px;
+}
+
+.social-shared-header small {
+    display: block;
+    margin-top: 3px;
+    color: #8793A4;
+    font-size: 11px;
+}
+
+.social-shared-content {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.social-shared-link {
+    display: inline-block;
+    margin-top: 9px;
+    color: #0876C9;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.social-post-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #EDF0F5;
+    color: #718096;
+    font-size: 12px;
+}
+
+.social-post-stat-left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.social-like-dot {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #0876C9;
+}
+
+/* ACTION BAR */
+.social-post-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding-top: 10px;
+}
+
+.social-action-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 5px;
+    border: 0;
+    border-radius: 9px;
+    color: #64748B;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.social-action-btn:hover {
+    color: #0876C9;
+    background: #EFF6FF;
+}
+
+.social-action-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.social-action-btn.is-liked {
+    color: #0876C9;
+}
+
+/* QUICK COMMENT */
+.social-quick-comment {
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #EDF0F5;
+}
+
+.social-quick-comment[hidden] {
+    display: none !important;
+}
+
+.social-quick-comment-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+}
+
+.social-quick-comment-avatar {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #123B78;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.social-quick-comment-form input {
+    min-width: 0;
+    flex: 1;
+    height: 41px;
+    padding: 0 13px;
+    border: 1px solid #E5EAF2;
+    border-radius: 22px;
+    outline: none;
+    background: #F8FAFC;
+    color: #243247;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.social-quick-comment-form input:focus {
+    border-color: #0876C9;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8, 118, 201, .08);
+}
+
+.social-quick-comment-form button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    background: #0876C9;
+    cursor: pointer;
+}
+
+.social-quick-comment-form button:hover {
+    background: #123B78;
+}
+
+.social-quick-comment-form button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* COMMENT PREVIEW */
+.social-comment-preview {
+    display: flex;
+    gap: 9px;
+    margin-top: 14px;
+    padding-top: 13px;
+    border-top: 1px solid #EDF0F5;
+}
+
+.social-comment-avatar {
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: #fff;
+    background: #8A9CB5;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.social-comment-bubble {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 0 11px 11px 11px;
+    background: #F4F7FB;
+}
+
+.social-comment-bubble strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #123B78;
+    font-size: 11px;
+}
+
+.social-comment-bubble p {
+    margin: 0;
+    color: #526176;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.social-comment-cta {
+    display: block;
+    margin-top: 12px;
+    color: #0876C9;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.social-comment-cta:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .social-post-card {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .social-post-actions {
+        gap: 2px;
+    }
+
+    .social-action-btn {
+        gap: 4px;
+        font-size: 10px;
+    }
+
+    .social-action-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .social-quick-comment-form {
+        gap: 6px;
+    }
+}
+</style>
+
+
+<!-- POST HEADER -->
+<div class="social-post-header">
+
+    <div class="social-post-avatar">
+        {% if post.company %}
+            {{ post.company.name|first|upper }}
+        {% else %}
+            {{ post.author.username|first|upper }}
+        {% endif %}
+    </div>
+
+    <div class="social-post-author">
+
+        {% if post.company %}
+
+            <a href="{% url 'core:company_detail' post.company.slug %}">
+                <strong data-post-author>{{ post.company.name }}</strong>
+            </a>
+            <small>Company update</small>
+
+        {% else %}
+
+            <a href="{% url 'core:public_profile' post.author.username %}">
+                <strong data-post-author>
+                    {{ post.author.get_full_name|default:post.author.username }}
+                </strong>
+            </a>
+
+            {% if post.author.professional_profile.headline %}
+                <small>{{ post.author.professional_profile.headline }}</small>
+            {% else %}
+                <small>RBiteZone member</small>
+            {% endif %}
+
+        {% endif %}
+
+        <span class="social-post-time">
+            {{ post.created_at|timesince }} ago
+        </span>
+
+    </div>
+
+    <div class="social-post-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24"
+             fill="currentColor">
+            <circle cx="5" cy="12" r="1.7"/>
+            <circle cx="12" cy="12" r="1.7"/>
+            <circle cx="19" cy="12" r="1.7"/>
+        </svg>
+    </div>
+</div>
+
+
+<!-- POST CONTENT -->
+{% if post.content %}
+
+    <div class="social-post-content">
+        <p data-post-caption>{{ post.content|truncatechars:450 }}</p>
+
+        <a class="social-read-more"
+           href="{% url 'core:feed_post_detail' post.id %}">
+            {% if post.content|length > 450 %}
+                Read more
+            {% else %}
+                View post
+            {% endif %}
+        </a>
+    </div>
+
+{% else %}
+    <span data-post-caption hidden></span>
+{% endif %}
+
+
+<!-- POST IMAGE -->
+{% if post.image %}
+    <div class="social-post-media">
+        <img src="{{ post.image.url }}"
+             alt="Post image"
+             class="social-post-image"
+             loading="lazy">
+    </div>
+{% endif %}
+
+
+<!-- REPOSTED POST -->
+{% if post.shared_post %}
+
+    <div class="social-shared-post">
+
+        <div class="social-shared-header">
+
+            <div class="social-shared-avatar">
+                {% if post.shared_post.company %}
+                    {{ post.shared_post.company.name|first|upper }}
+                {% else %}
+                    {{ post.shared_post.author.username|first|upper }}
+                {% endif %}
+            </div>
+
+            <div>
+                {% if post.shared_post.company %}
+                    <strong>{{ post.shared_post.company.name }}</strong>
+                {% else %}
+                    <strong>
+                        {{ post.shared_post.author.get_full_name|default:post.shared_post.author.username }}
+                    </strong>
+                {% endif %}
+
+                <small>{{ post.shared_post.created_at|timesince }} ago</small>
+            </div>
+
+        </div>
+
+        {% if post.shared_post.content %}
+            <div class="social-shared-content">
+                {{ post.shared_post.content|truncatechars:500 }}
+            </div>
+        {% endif %}
+
+        {% if post.shared_post.image %}
+            <div class="social-post-media">
+                <img src="{{ post.shared_post.image.url }}"
+                     alt="Reposted image"
+                     class="social-post-image"
+                     loading="lazy">
+            </div>
+        {% endif %}
+
+        <a class="social-shared-link"
+           href="{% url 'core:feed_post_detail' post.shared_post.id %}">
+            View original post
+        </a>
+
+    </div>
+
+{% endif %}
+
+
+<!-- POST COUNTS -->
+<div class="social-post-stats">
+
+    <div class="social-post-stat-left">
+        <span class="social-like-dot">
+            <svg width="11" height="11" viewBox="0 0 24 24"
+                 fill="currentColor">
+                <path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/>
+            </svg>
+        </span>
+
+        <span>{{ post.likes.count }} likes</span>
+    </div>
+
+    <div>
+        {{ post.comments.count }} comments
+        <span style="padding:0 3px;">·</span>
+        {{ post.shares.count }} reposts
+    </div>
+
+</div>
+
+
+<!-- ACTION BAR -->
+<div class="social-post-actions">
+
+    <!-- LIKE -->
+    <form method="post"
+          action="{% url 'core:feed_like_toggle' post.id %}"
+          style="margin:0;">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="next"
+               value="{{ request.get_full_path }}">
+
+        <button type="submit"
+                class="social-action-btn {% if post.liked_by_me %}is-liked{% endif %}">
+
+            <svg viewBox="0 0 24 24"
+                 fill="{% if post.liked_by_me %}currentColor{% else %}none{% endif %}"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M20.8 8.8c0 5.5-8.8 11-8.8 11s-8.8-5.5-8.8-11a4.8 4.8 0 0 1 8.8-2.5 4.8 4.8 0 0 1 8.8 2.5z"/>
+            </svg>
+
+            <span>{% if post.liked_by_me %}Liked{% else %}Like{% endif %}</span>
+        </button>
+    </form>
+
+
+    <!-- COMMENT -->
+    <button type="button"
+            class="social-action-btn"
+            data-comment-toggle="{{ post.id }}">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+        </svg>
+
+        <span>Comment</span>
+    </button>
+
+
+    <!-- REPOST -->
+    <button type="button"
+            class="social-action-btn"
+            data-repost-button
+            data-repost-url="{% url 'core:feed_share' post.id %}">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="m17 2 4 4-4 4"/>
+            <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+            <path d="m7 22-4-4 4-4"/>
+            <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+        </svg>
+
+        <span>Repost</span>
+    </button>
+
+
+    <!-- COPY LINK -->
+    <button type="button"
+            class="social-action-btn"
+            data-copy-post-link
+            data-url="{% url 'core:feed_post_detail' post.id %}">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/>
+            <path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/>
+        </svg>
+
+        <span>Copy link</span>
+    </button>
+
+</div>
+
+
+<!-- QUICK COMMENT FORM -->
+<div class="social-quick-comment"
+     id="comment-box-{{ post.id }}"
+     hidden>
+
+    <form method="post"
+          action="{% url 'core:feed_comment_create' post.id %}"
+          class="social-quick-comment-form">
+
+        {% csrf_token %}
+
+        <input type="hidden"
+               name="next"
+               value="{{ request.get_full_path }}">
+
+        <div class="social-quick-comment-avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <input type="text"
+               name="content"
+               placeholder="Write a comment..."
+               maxlength="2000"
+               required
+               autocomplete="off">
+
+        <button type="submit" aria-label="Post comment">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+            </svg>
+
+        </button>
+
+    </form>
+</div>
+
+
+<!-- LATEST COMMENT -->
+{% with latest_comment=post.comments.all|first %}
+
+    {% if latest_comment %}
+
+        <div class="social-comment-preview">
+
+            <div class="social-comment-avatar">
+                {{ latest_comment.user.username|first|upper }}
+            </div>
+
+            <div class="social-comment-bubble">
+
+                <strong>
+                    {{ latest_comment.user.get_full_name|default:latest_comment.user.username }}
+                </strong>
+
+                <p>{{ latest_comment.content|truncatechars:180 }}</p>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- VIEW ALL COMMENTS -->
+<a href="{% url 'core:feed_post_detail' post.id %}"
+   class="social-comment-cta">
+    View all {{ post.comments.count }} comments →
+</a>
+
+</article>

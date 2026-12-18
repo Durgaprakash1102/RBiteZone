@@ -1,0 +1,761 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Create Trainer | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+.trainer-create-page,
+.trainer-create-page * {
+    box-sizing: border-box;
+}
+
+.trainer-create-page {
+    --navy: #102F60;
+    --blue: #0876C9;
+    --orange: #FF8500;
+    --text: #263750;
+    --muted: #7B899D;
+    --border: #E8EDF4;
+
+    width: 100%;
+    max-width: 1050px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 25px 22px 45px;
+    color: var(--text);
+}
+
+/* Icons */
+
+.tc-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tc-icon-sm {
+    width: 15px;
+    height: 15px;
+}
+
+.tc-icon-lg {
+    width: 25px;
+    height: 25px;
+}
+
+/* Back link */
+
+.tc-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 23px;
+    color: #536A88;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.tc-back:hover {
+    color: var(--orange);
+}
+
+/* Hero */
+
+.tc-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px 29px;
+    margin-bottom: 21px;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(115deg, #102F60, #1454A0);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(16,47,96,.13);
+}
+
+.tc-hero::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 65px;
+    top: -140px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(255,255,255,.035),
+                0 0 0 45px rgba(255,255,255,.025);
+}
+
+.tc-hero-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.tc-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 11px;
+    color: #FFD08B;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.tc-hero h1 {
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 850;
+    letter-spacing: -.6px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.tc-hero p {
+    max-width: 570px;
+    margin: 0;
+    color: rgba(255,255,255,.77);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.tc-hero-icon {
+    position: relative;
+    z-index: 1;
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 19px;
+}
+
+.tc-hero-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Benefits */
+
+.tc-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.tc-benefit {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.tc-benefit-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: #EDF5FF;
+    border-radius: 10px;
+}
+
+.tc-benefit strong {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.tc-benefit span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Form panel */
+
+.tc-form-panel {
+    min-width: 0;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(30,57,93,.04);
+}
+
+.tc-form-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 21px;
+    border-bottom: 1px solid #EEF1F5;
+}
+
+.tc-form-header-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    color: var(--orange);
+    background: #FFF4E7;
+    border: 1px solid #FFE6C9;
+    border-radius: 12px;
+}
+
+.tc-form-header h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.tc-form-header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Error box */
+
+.tc-error-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 19px;
+    color: #B4232D;
+    background: #FFF0F0;
+    border: 1px solid #F6D2D4;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.tc-error-box ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+/* Fields */
+
+.tc-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 17px;
+    row-gap: 18px;
+}
+
+.tc-field {
+    min-width: 0;
+}
+
+.tc-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #42546D;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.tc-field input,
+.tc-field select,
+.tc-field textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 12px;
+    color: var(--text);
+    background: #FBFCFE;
+    border: 1px solid #DFE6EF;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    transition: border .2s, box-shadow .2s, background .2s;
+}
+
+.tc-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.tc-field input:focus,
+.tc-field select:focus,
+.tc-field textarea:focus {
+    background: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+}
+
+.tc-field input::placeholder,
+.tc-field textarea::placeholder {
+    color: #A4AFBD;
+}
+
+.tc-field small {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.tc-field small.field-error {
+    color: #C33D45;
+    font-weight: 700;
+}
+
+.tc-field .errorlist {
+    padding: 0;
+    margin: 6px 0 0;
+    color: #C33D45;
+    font-size: 10px;
+    list-style: none;
+}
+
+.tc-field .errorlist li {
+    margin-top: 4px;
+}
+
+.tc-field-wide {
+    grid-column: 1 / -1;
+}
+
+/* Checkbox fields */
+
+.tc-field input[type="checkbox"] {
+    width: 17px;
+    min-height: 17px;
+    height: 17px;
+    padding: 0;
+    display: inline-block;
+    vertical-align: middle;
+    accent-color: var(--blue);
+    box-shadow: none;
+}
+
+/* Submit section */
+
+.tc-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 21px;
+    margin-top: 23px;
+    border-top: 1px solid #EEF1F5;
+}
+
+.tc-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.tc-security-note svg {
+    color: #16845A;
+    margin-top: 1px;
+}
+
+.tc-submit {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 21px;
+    color: #fff;
+    background: linear-gradient(110deg, #FF8500, #E87500);
+    border: 1px solid #E87500;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(232,117,0,.15);
+    transition: .2s ease;
+}
+
+.tc-submit:hover {
+    background: linear-gradient(110deg, #E87500, #CF6500);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 15px rgba(232,117,0,.2);
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+    .trainer-create-page {
+        padding: 20px 16px 35px;
+    }
+
+    .tc-form-panel {
+        padding: 21px;
+    }
+
+    .tc-benefits {
+        gap: 9px;
+    }
+
+    .tc-benefit {
+        padding: 11px;
+    }
+}
+
+@media (max-width: 600px) {
+    .trainer-create-page {
+        padding: 16px 12px 28px;
+    }
+
+    .tc-back {
+        margin-bottom: 17px;
+    }
+
+    .tc-hero {
+        padding: 21px 18px;
+        gap: 12px;
+        margin-bottom: 15px;
+        border-radius: 13px;
+    }
+
+    .tc-hero h1 {
+        font-size: 24px;
+    }
+
+    .tc-hero p {
+        font-size: 11px;
+    }
+
+    .tc-hero-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        border-radius: 13px;
+    }
+
+    .tc-hero-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .tc-benefits {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .tc-benefit {
+        padding: 11px 13px;
+    }
+
+    .tc-form-panel {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .tc-form-header {
+        gap: 10px;
+        margin-bottom: 17px;
+        padding-bottom: 15px;
+    }
+
+    .tc-form-header h2 {
+        font-size: 14px;
+    }
+
+    .tc-fields {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 15px;
+    }
+
+    .tc-field-wide {
+        grid-column: auto;
+    }
+
+    .tc-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .tc-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .trainer-create-page {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .tc-hero {
+        padding: 17px 13px;
+    }
+
+    .tc-hero h1 {
+        font-size: 21px;
+    }
+
+    .tc-hero-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+
+    .tc-form-panel {
+        padding: 13px;
+    }
+}
+</style>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0" height="0"
+     style="position:absolute;overflow:hidden"
+     aria-hidden="true">
+
+    <symbol id="tc-arrow" viewBox="0 0 24 24">
+        <path d="M19 12H5m7 7-7-7 7-7"/>
+    </symbol>
+
+    <symbol id="tc-trainer" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21a8 8 0 0 1 16 0"/>
+        <path d="m16 5 2 2 3-3"/>
+    </symbol>
+
+    <symbol id="tc-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </symbol>
+
+    <symbol id="tc-infinity" viewBox="0 0 24 24">
+        <path d="M12 12c-2.5-3.5-4-5-6-5a5 5 0 0 0 0 10c2 0 3.5-1.5 6-5Zm0 0c2.5 3.5 4 5 6 5a5 5 0 0 0 0-10c-2 0-3.5 1.5-6 5Z"/>
+    </symbol>
+
+    <symbol id="tc-user-plus" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M19 8v6m-3-3h6"/>
+    </symbol>
+
+    <symbol id="tc-lock" viewBox="0 0 24 24">
+        <rect x="3" y="10" width="18" height="12" rx="2"/>
+        <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+    </symbol>
+
+    <symbol id="tc-form" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="18" rx="2"/>
+        <path d="M8 8h8m-8 4h8m-8 4h5"/>
+    </symbol>
+
+</svg>
+
+<section class="trainer-create-page">
+
+    <!-- Back -->
+    <a href="{% url 'core:trainer_course_list' %}" class="tc-back">
+        <svg class="tc-icon tc-icon-sm">
+            <use href="#tc-arrow"/>
+        </svg>
+        Back to Trainer Courses
+    </a>
+
+    <!-- Hero -->
+    <header class="tc-hero">
+
+        <div class="tc-hero-content">
+
+            <span class="tc-eyebrow">
+                <svg class="tc-icon tc-icon-sm">
+                    <use href="#tc-shield"/>
+                </svg>
+                PLATFORM ADMINISTRATION
+            </span>
+
+            <h1>Create Trainer Account</h1>
+
+            <p>
+                Add a new trainer to the RBiteZone learning platform
+                and provide access to unlimited course publishing.
+            </p>
+
+        </div>
+
+        <div class="tc-hero-icon">
+            <svg class="tc-icon">
+                <use href="#tc-trainer"/>
+            </svg>
+        </div>
+
+    </header>
+
+    <!-- Benefits -->
+    <div class="tc-benefits">
+
+        <div class="tc-benefit">
+            <div class="tc-benefit-icon">
+                <svg class="tc-icon">
+                    <use href="#tc-infinity"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>Unlimited Courses</strong>
+                <span>Unlimited course uploads</span>
+            </div>
+        </div>
+
+        <div class="tc-benefit">
+            <div class="tc-benefit-icon">
+                <svg class="tc-icon">
+                    <use href="#tc-user-plus"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>Trainer Access</strong>
+                <span>Dedicated trainer account</span>
+            </div>
+        </div>
+
+        <div class="tc-benefit">
+            <div class="tc-benefit-icon">
+                <svg class="tc-icon">
+                    <use href="#tc-shield"/>
+                </svg>
+            </div>
+
+            <div>
+                <strong>Admin Managed</strong>
+                <span>Created by platform admin</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Form -->
+    <form method="post" class="tc-form-panel">
+
+        {% csrf_token %}
+
+        <div class="tc-form-header">
+            <div class="tc-form-header-icon">
+                <svg class="tc-icon">
+                    <use href="#tc-form"/>
+                </svg>
+            </div>
+
+            <div>
+                <h2>Trainer Account Information</h2>
+                <p>Complete the account details below.</p>
+            </div>
+        </div>
+
+        <!-- Non-field errors -->
+        {% if form.non_field_errors %}
+            <div class="tc-error-box">
+                <svg class="tc-icon">
+                    <use href="#tc-shield"/>
+                </svg>
+
+                <div>
+                    {{ form.non_field_errors }}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Dynamic Django fields -->
+        <div class="tc-fields">
+
+            {% for field in form %}
+
+                <div class="tc-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Footer -->
+        <div class="tc-form-footer">
+
+            <div class="tc-security-note">
+                <svg class="tc-icon tc-icon-sm">
+                    <use href="#tc-lock"/>
+                </svg>
+
+                <span>
+                    Trainer account creation is managed securely
+                    through the platform administration.
+                </span>
+            </div>
+
+            <button type="submit" class="tc-submit">
+                <svg class="tc-icon tc-icon-sm">
+                    <use href="#tc-user-plus"/>
+                </svg>
+                Create Trainer Account
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+{% endblock %}

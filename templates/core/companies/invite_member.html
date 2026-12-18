@@ -1,0 +1,12 @@
+
+{% extends "core/base.html" %}
+{% block content %}
+<div class="page-container">
+  <h1>Invite a recruiter to {{ company.name }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send invitation</button>
+  </form>
+</div>
+{% endblock %}

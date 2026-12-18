@@ -1,0 +1,1672 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Find Jobs | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --jobs-primary: #123B78;
+        --jobs-primary-dark: #0B2C5B;
+        --jobs-blue: #0876C9;
+        --jobs-light: #EAF2FC;
+        --jobs-orange: #FF8500;
+        --jobs-text: #202B3C;
+        --jobs-muted: #718096;
+        --jobs-border: #E3EAF2;
+        --jobs-success: #08784F;
+        --jobs-success-bg: #E8F7F0;
+        --jobs-external-bg: #FFF4E2;
+        --jobs-external-text: #985B00;
+        --jobs-shadow: 0 5px 22px rgba(18, 59, 120, .055);
+    }
+
+    .jobs-page,
+    .jobs-page * {
+        box-sizing: border-box;
+    }
+
+    .jobs-page {
+        color: var(--jobs-text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", Roboto, Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    .jobs-page a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .jobs-page button,
+    .jobs-page input,
+    .jobs-page select {
+        font: inherit;
+    }
+
+    /* BUTTONS */
+
+    .jobs-page .btn {
+        min-height: 41px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: .2s ease;
+        white-space: nowrap;
+    }
+
+    .jobs-page .btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .jobs-page .btn-primary {
+        color: #fff;
+        background: var(--jobs-primary);
+    }
+
+    .jobs-page .btn-primary:hover {
+        background: var(--jobs-primary-dark);
+    }
+
+    .jobs-page .btn-outline {
+        color: var(--jobs-primary);
+        background: #fff;
+        border-color: #CAD9EA;
+    }
+
+    .jobs-page .btn-outline:hover {
+        background: var(--jobs-light);
+        border-color: #AFC8E5;
+    }
+
+    /* HERO */
+
+    .jobs-hero {
+        padding: 58px 20px 82px;
+        color: #fff;
+        background:
+            radial-gradient(circle at 85% 20%, rgba(255,255,255,.15), transparent 25%),
+            linear-gradient(120deg, #123B78 0%, #0876C9 68%, #FF8500 125%);
+    }
+
+    .jobs-hero-inner {
+        max-width: 920px;
+        margin: auto;
+        text-align: center;
+    }
+
+    .jobs-eyebrow {
+        display: inline-block;
+        padding: 6px 13px;
+        margin-bottom: 15px;
+        border: 1px solid rgba(255,255,255,.3);
+        border-radius: 30px;
+        background: rgba(255,255,255,.1);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .jobs-hero h1 {
+        margin: 0 0 14px;
+        color: #fff;
+        font-size: clamp(32px, 5vw, 47px);
+        font-weight: 850;
+        line-height: 1.15;
+        letter-spacing: -1.4px;
+    }
+
+    .jobs-hero p {
+        max-width: 650px;
+        margin: 0 auto 30px;
+        color: rgba(255,255,255,.88);
+        font-size: 15px;
+    }
+
+    .jobs-search-panel {
+        max-width: 850px;
+        margin: auto;
+        padding: 9px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 16px 42px rgba(18,59,120,.20);
+    }
+
+    .jobs-search-input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 13px;
+        color: #8793A5;
+    }
+
+    .jobs-search-input-wrap svg {
+        flex-shrink: 0;
+    }
+
+    .jobs-search-input {
+        width: 100%;
+        min-width: 0;
+        height: 48px;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--jobs-text);
+        font-size: 14px;
+    }
+
+    .jobs-search-input::placeholder {
+        color: #9AA4B2;
+    }
+
+    .jobs-search-button {
+        min-width: 130px;
+        min-height: 48px !important;
+        font-size: 13px !important;
+    }
+
+    .jobs-hero-note {
+        margin-top: 15px;
+        color: rgba(255,255,255,.82);
+        font-size: 12px;
+    }
+
+    /* MAIN CONTAINER */
+
+    .jobs-main {
+        position: relative;
+        width: min(1200px, calc(100% - 40px));
+        margin: -32px auto 60px;
+    }
+
+    /* STATISTICS */
+
+    .jobs-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 27px;
+    }
+
+    .jobs-stat-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 21px;
+        background: #fff;
+        border: 1px solid var(--jobs-border);
+        border-radius: 14px;
+        box-shadow: var(--jobs-shadow);
+    }
+
+    .jobs-stat-label {
+        color: var(--jobs-muted);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .jobs-stat-value {
+        margin-top: 3px;
+        color: var(--jobs-primary);
+        font-size: 24px;
+        font-weight: 850;
+    }
+
+    .jobs-stat-icon {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--jobs-light);
+        color: var(--jobs-primary);
+        font-size: 20px;
+    }
+
+    /* TWO COLUMN LAYOUT */
+
+    .jobs-layout {
+        display: grid;
+        grid-template-columns: 245px minmax(0, 1fr);
+        align-items: start;
+        gap: 24px;
+    }
+
+    /* FILTER CARD */
+
+    .jobs-filter-card {
+        position: sticky;
+        top: 94px;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid var(--jobs-border);
+        border-radius: 15px;
+        box-shadow: var(--jobs-shadow);
+    }
+
+    .jobs-filter-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .jobs-filter-heading h2 {
+        margin: 0;
+        color: var(--jobs-primary);
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .jobs-clear-link {
+        color: var(--jobs-blue) !important;
+        font-size: 11px;
+        font-weight: 750;
+    }
+
+    .jobs-filter-group {
+        padding-bottom: 19px;
+        margin-bottom: 19px;
+        border-bottom: 1px solid #EDF0F5;
+    }
+
+    .jobs-filter-label {
+        display: block;
+        margin-bottom: 9px;
+        color: #36465C;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .jobs-filter-select {
+        width: 100%;
+        min-height: 43px;
+        padding: 9px 11px;
+        border: 1px solid var(--jobs-border);
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: #45546A;
+        font-size: 12px;
+    }
+
+    .jobs-filter-select:focus {
+        border-color: var(--jobs-blue);
+        box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+    }
+
+    .jobs-filter-submit {
+        width: 100%;
+    }
+
+    /* RESULTS HEADER */
+
+    .jobs-results-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        margin: 3px 0 19px;
+    }
+
+    .jobs-results-heading h2 {
+        margin: 0;
+        color: var(--jobs-primary);
+        font-size: 23px;
+        font-weight: 850;
+        letter-spacing: -.5px;
+    }
+
+    .jobs-results-heading p {
+        margin: 4px 0 0;
+        color: var(--jobs-muted);
+        font-size: 12px;
+    }
+
+    .jobs-result-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: var(--jobs-light);
+        color: var(--jobs-primary);
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* ACTIVE FILTERS */
+
+    .jobs-active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 17px;
+    }
+
+    .jobs-filter-chip {
+        padding: 5px 11px;
+        border: 1px solid #D6E5F5;
+        border-radius: 30px;
+        background: #F1F6FC;
+        color: var(--jobs-primary);
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    /* =================================
+       PREMIUM JOB CARDS
+    ================================= */
+
+    .jobs-list {
+        display: grid;
+        gap: 19px;
+    }
+
+    .jobs-card {
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        background: #fff;
+        border: 1px solid var(--jobs-border);
+        border-radius: 17px;
+        box-shadow: 0 4px 18px rgba(18,59,120,.045);
+        transition: transform .22s ease, box-shadow .22s ease,
+                    border-color .22s ease;
+    }
+
+    .jobs-card:hover {
+        border-color: #B8D1ED;
+        box-shadow: 0 12px 32px rgba(18,59,120,.10);
+        transform: translateY(-3px);
+    }
+
+    .jobs-card-accent {
+        height: 4px;
+        background: linear-gradient(90deg, #123B78, #0876C9, #FF8500);
+    }
+
+    .jobs-card-content {
+        padding: 23px 24px 20px;
+    }
+
+    .jobs-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .jobs-identity {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        min-width: 0;
+    }
+
+    .jobs-company-avatar {
+        width: 58px;
+        height: 58px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid #DCE8F5;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #EAF2FC, #D8E8FA);
+        color: var(--jobs-primary);
+        font-size: 23px;
+        font-weight: 850;
+        text-transform: uppercase;
+    }
+
+    .jobs-title {
+        margin: 0 0 6px;
+        color: #172B4D;
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: -.3px;
+        overflow-wrap: anywhere;
+    }
+
+    .jobs-title a {
+        color: inherit;
+    }
+
+    .jobs-title a:hover {
+        color: var(--jobs-blue);
+    }
+
+    .jobs-company-name {
+        margin: 0;
+        color: #4F5F75;
+        font-size: 13px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .jobs-company-name a {
+        color: inherit;
+    }
+
+    .jobs-company-name a:hover {
+        color: var(--jobs-blue);
+    }
+
+    .jobs-location {
+        margin-top: 7px;
+        color: #78869A;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .jobs-card-badges {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    .jobs-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .3px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .jobs-badge-internal {
+        color: var(--jobs-success);
+        background: var(--jobs-success-bg);
+        border: 1px solid #CDEDDD;
+    }
+
+    .jobs-badge-external {
+        color: var(--jobs-external-text);
+        background: var(--jobs-external-bg);
+        border: 1px solid #F6E0BC;
+    }
+
+    .jobs-description {
+        margin: 19px 0 17px;
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    /* JOB DETAILS */
+
+    .jobs-card-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 18px;
+    }
+
+    .jobs-detail-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border: 1px solid #E8EDF4;
+        border-radius: 9px;
+        background: #F8FAFD;
+        color: #526176;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    .jobs-detail-item-icon {
+        color: var(--jobs-primary);
+    }
+
+    /* JOB TAGS */
+
+    .jobs-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 18px;
+    }
+
+    .jobs-tag {
+        padding: 6px 11px;
+        border: 1px solid #DCE8F5;
+        border-radius: 7px;
+        background: #F0F6FD;
+        color: #234F83;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    /* MATCH SCORE */
+
+    .jobs-match-panel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px 13px;
+        padding: 13px 15px;
+        margin: 0 0 18px;
+        border: 1px solid #D4EDDF;
+        border-radius: 12px;
+        background: #F1FBF5;
+    }
+
+    .jobs-match-score {
+        color: #08784F;
+        font-size: 14px;
+        font-weight: 850;
+        white-space: nowrap;
+    }
+
+    .jobs-match-detail {
+        color: #547263;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* CARD FOOTER */
+
+    .jobs-card-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 15px 24px;
+        border-top: 1px solid #EDF0F5;
+        background: #FAFBFD;
+    }
+
+    .jobs-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+        color: #7B8798;
+        font-size: 11px;
+    }
+
+    .jobs-source {
+        color: #526176;
+        font-weight: 750;
+    }
+
+    .jobs-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .jobs-actions .btn {
+        min-height: 39px;
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .jobs-save-form {
+        display: inline-flex;
+        margin: 0;
+    }
+
+    .jobs-save-button {
+        min-height: 39px;
+        padding: 9px 13px;
+        border: 1px solid #CAD9EA;
+        border-radius: 9px;
+        background: #fff;
+        color: var(--jobs-primary);
+        font-size: 12px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .jobs-save-button:hover {
+        background: var(--jobs-light);
+        border-color: #AFC8E5;
+    }
+
+    .jobs-save-button:focus-visible {
+        outline: 3px solid rgba(8,118,201,.25);
+        outline-offset: 3px;
+    }
+
+    /* EMPTY STATE */
+
+    .jobs-empty {
+        padding: 60px 25px;
+        border: 1px solid var(--jobs-border);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: var(--jobs-shadow);
+        text-align: center;
+    }
+
+    .jobs-empty-icon {
+        width: 70px;
+        height: 70px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 18px;
+        border-radius: 20px;
+        background: var(--jobs-light);
+        color: var(--jobs-primary);
+        font-size: 30px;
+    }
+
+    .jobs-empty h3 {
+        margin: 0 0 8px;
+        color: #172B4D;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .jobs-empty p {
+        max-width: 430px;
+        margin: 0 auto 22px;
+        color: var(--jobs-muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* PAGINATION */
+
+    .jobs-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+    }
+
+    .jobs-page-link {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0 12px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid var(--jobs-border);
+        border-radius: 9px;
+        background: #fff;
+        color: #4E5369;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .jobs-page-link:hover {
+        border-color: var(--jobs-primary);
+        color: var(--jobs-primary);
+    }
+
+    .jobs-page-link.current {
+        border-color: var(--jobs-primary);
+        background: var(--jobs-primary);
+        color: #fff;
+    }
+
+    .jobs-page-link.disabled {
+        opacity: .4;
+        pointer-events: none;
+    }
+
+    .jobs-page-summary {
+        width: 100%;
+        margin-top: 5px;
+        color: var(--jobs-muted);
+        text-align: center;
+        font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .jobs-layout {
+            grid-template-columns: 215px minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .jobs-filter-card {
+            padding: 17px;
+        }
+
+        .jobs-card-content {
+            padding: 20px;
+        }
+
+        .jobs-card-bottom {
+            padding: 14px 20px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .jobs-hero {
+            padding: 42px 15px 65px;
+        }
+
+        .jobs-hero p {
+            font-size: 14px;
+        }
+
+        .jobs-search-panel {
+            grid-template-columns: 1fr;
+            padding: 9px;
+        }
+
+        .jobs-search-input-wrap {
+            padding: 0 10px;
+        }
+
+        .jobs-search-button {
+            width: 100%;
+        }
+
+        .jobs-main {
+            width: calc(100% - 28px);
+            margin-top: -25px;
+        }
+
+        .jobs-stats {
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .jobs-stat-card {
+            padding: 12px;
+        }
+
+        .jobs-stat-label {
+            font-size: 10px;
+        }
+
+        .jobs-stat-value {
+            font-size: 19px;
+        }
+
+        .jobs-stat-icon {
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+        }
+
+        .jobs-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .jobs-filter-card {
+            position: static;
+        }
+
+        .jobs-filter-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .jobs-filter-heading,
+        .jobs-filter-submit {
+            grid-column: 1 / -1;
+        }
+
+        .jobs-filter-heading {
+            margin-bottom: 0;
+        }
+
+        .jobs-filter-group {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .jobs-results-heading h2 {
+            font-size: 20px;
+        }
+
+        .jobs-card-bottom {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .jobs-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .jobs-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .jobs-stat-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .jobs-filter-form {
+            grid-template-columns: 1fr;
+        }
+
+        .jobs-filter-heading,
+        .jobs-filter-submit {
+            grid-column: auto;
+        }
+
+        .jobs-card-content {
+            padding: 17px;
+        }
+
+        .jobs-card-top {
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .jobs-identity {
+            gap: 11px;
+        }
+
+        .jobs-company-avatar {
+            width: 47px;
+            height: 47px;
+            font-size: 19px;
+        }
+
+        .jobs-title {
+            font-size: 16px;
+        }
+
+        .jobs-card-badges {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .jobs-card-bottom {
+            padding: 14px 17px;
+        }
+
+        .jobs-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .jobs-actions .btn,
+        .jobs-actions form,
+        .jobs-actions form button {
+            width: 100%;
+        }
+
+        .jobs-actions form {
+            display: block;
+        }
+
+        .jobs-empty {
+            padding: 42px 17px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .jobs-page *,
+        .jobs-page *::before,
+        .jobs-page *::after {
+            transition: none !important;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="jobs-page">
+
+    <!-- SEARCH HERO -->
+
+    <section class="jobs-hero">
+        <div class="jobs-hero-inner">
+
+            <span class="jobs-eyebrow">
+                Your next opportunity starts here
+            </span>
+
+            <h1>Find a job you'll love.</h1>
+
+            <p>
+                Discover opportunities from employers and external job boards.
+                Search, explore, and take the next step in your career with RBiteZone.
+            </p>
+
+            <form method="get"
+                  action="{% url 'core:job_list' %}"
+                  class="jobs-search-panel"
+                  role="search">
+
+                <div class="jobs-search-input-wrap">
+
+                    <svg width="21" height="21" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-4-4"></path>
+                    </svg>
+
+                    <input
+                        class="jobs-search-input"
+                        type="search"
+                        name="q"
+                        value="{{ query }}"
+                        placeholder="Job title, skills, company, or location"
+                        aria-label="Search jobs"
+                    >
+                </div>
+
+                <input type="hidden" name="source" value="{{ source_filter }}">
+                <input type="hidden" name="country" value="{{ country_filter }}">
+                <input type="hidden" name="board" value="{{ board_filter|default:'all' }}">
+
+                <button class="btn btn-primary jobs-search-button" type="submit">
+                    Search Jobs
+                </button>
+
+            </form>
+
+            <div class="jobs-hero-note">
+                Search internal openings and external application links.
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="jobs-main">
+
+        <!-- JOB STATISTICS -->
+
+        <section class="jobs-stats" aria-label="Job search overview">
+
+            <div class="jobs-stat-card">
+                <div>
+                    <div class="jobs-stat-label">Matching opportunities</div>
+                    <div class="jobs-stat-value">
+                        {{ page_obj.paginator.count }}
+                    </div>
+                </div>
+                <div class="jobs-stat-icon">▤</div>
+            </div>
+
+            <div class="jobs-stat-card">
+                <div>
+                    <div class="jobs-stat-label">Current page</div>
+                    <div class="jobs-stat-value">
+                        {{ page_obj.number }} / {{ page_obj.paginator.num_pages|default:1 }}
+                    </div>
+                </div>
+                <div class="jobs-stat-icon">▦</div>
+            </div>
+
+            <div class="jobs-stat-card">
+                <div>
+                    <div class="jobs-stat-label">Results per page</div>
+                    <div class="jobs-stat-value">
+                        {{ page_obj.paginator.per_page }}
+                    </div>
+                </div>
+                <div class="jobs-stat-icon">⌕</div>
+            </div>
+
+        </section>
+
+
+        <div class="jobs-layout">
+
+            <!-- FILTER SIDEBAR -->
+
+            <aside class="jobs-filter-card" aria-label="Filter jobs">
+
+                <div class="jobs-filter-heading">
+                    <h2>Filters</h2>
+
+                    <a class="jobs-clear-link"
+                       href="{% url 'core:job_list' %}">
+                        Clear all
+                    </a>
+                </div>
+
+                <form method="get"
+                      action="{% url 'core:job_list' %}"
+                      class="jobs-filter-form">
+
+                    <input type="hidden" name="q" value="{{ query }}">
+
+                    <!-- SOURCE FILTER -->
+
+                    <div class="jobs-filter-group">
+
+                        <label class="jobs-filter-label" for="jobs-source">
+                            Job source
+                        </label>
+
+                        <select class="jobs-filter-select"
+                                id="jobs-source"
+                                name="source">
+
+                            <option value="all"
+                                {% if source_filter == "all" %}selected{% endif %}>
+                                All jobs
+                            </option>
+
+                            <option value="internal"
+                                {% if source_filter == "internal" %}selected{% endif %}>
+                                RBiteZone jobs
+                            </option>
+
+                            <option value="external"
+                                {% if source_filter == "external" %}selected{% endif %}>
+                                External jobs
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- LOCATION FILTER -->
+
+                    <div class="jobs-filter-group">
+
+                        <label class="jobs-filter-label" for="jobs-country">
+                            Location
+                        </label>
+
+                        <select class="jobs-filter-select"
+                                id="jobs-country"
+                                name="country">
+
+                            <option value="all"
+                                {% if country_filter == "all" %}selected{% endif %}>
+                                All locations
+                            </option>
+
+                            <option value="india"
+                                {% if country_filter == "india" %}selected{% endif %}>
+                                India
+                            </option>
+
+                            <option value="usa"
+                                {% if country_filter == "usa" %}selected{% endif %}>
+                                United States
+                            </option>
+
+                            <option value="uk"
+                                {% if country_filter == "uk" %}selected{% endif %}>
+                                United Kingdom
+                            </option>
+
+                            <option value="canada"
+                                {% if country_filter == "canada" %}selected{% endif %}>
+                                Canada
+                            </option>
+
+                            <option value="australia"
+                                {% if country_filter == "australia" %}selected{% endif %}>
+                                Australia
+                            </option>
+
+                            <option value="remote"
+                                {% if country_filter == "remote" %}selected{% endif %}>
+                                Remote
+                            </option>
+
+                            <option value="other"
+                                {% if country_filter == "other" %}selected{% endif %}>
+                                Other locations
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- JOB BOARD FILTER -->
+
+                    <div class="jobs-filter-group">
+
+                        <label class="jobs-filter-label" for="jobs-board">
+                            External job board
+                        </label>
+
+                        <select class="jobs-filter-select"
+                                id="jobs-board"
+                                name="board">
+
+                            <option value="all"
+                                {% if board_filter == "all" or not board_filter %}selected{% endif %}>
+                                All job boards
+                            </option>
+
+                            {% for source in available_sources %}
+                                <option value="{{ source }}"
+                                    {% if board_filter == source %}selected{% endif %}>
+                                    {{ source }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <button class="btn btn-primary jobs-filter-submit"
+                            type="submit">
+                        Apply Filters
+                    </button>
+
+                </form>
+
+            </aside>
+
+
+            <!-- JOB RESULTS -->
+
+            <section class="jobs-results" aria-label="Job results">
+
+                <div class="jobs-results-heading">
+
+                    <div>
+                        <h2>
+                            {% if query %}
+                                Search results
+                            {% else %}
+                                Latest opportunities
+                            {% endif %}
+                        </h2>
+
+                        <p>
+                            {% if query %}
+                                Results for "{{ query }}"
+                            {% else %}
+                                Explore available career opportunities.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <span class="jobs-result-count">
+                        {{ page_obj.paginator.count }} jobs
+                    </span>
+
+                </div>
+
+
+                <!-- ACTIVE FILTERS -->
+
+                {% if query or source_filter != "all" or country_filter != "all" or board_filter != "all" %}
+
+                    <div class="jobs-active-filters">
+
+                        {% if query %}
+                            <span class="jobs-filter-chip">
+                                Search: {{ query }}
+                            </span>
+                        {% endif %}
+
+                        {% if source_filter != "all" %}
+                            <span class="jobs-filter-chip">
+                                Source:
+                                {% if source_filter == "internal" %}
+                                    RBiteZone
+                                {% else %}
+                                    External
+                                {% endif %}
+                            </span>
+                        {% endif %}
+
+                        {% if country_filter != "all" %}
+                            <span class="jobs-filter-chip">
+                                Location: {{ country_filter|title }}
+                            </span>
+                        {% endif %}
+
+                        {% if board_filter and board_filter != "all" %}
+                            <span class="jobs-filter-chip">
+                                Job board: {{ board_filter }}
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- JOB CARDS -->
+
+                <div class="jobs-list">
+
+                    {% for job in page_obj %}
+
+                        <article class="jobs-card">
+
+                            <div class="jobs-card-accent"></div>
+
+                            <div class="jobs-card-content">
+
+                                <!-- COMPANY AND JOB HEADER -->
+
+                                <div class="jobs-card-top">
+
+                                    <div class="jobs-identity">
+
+                                        <div class="jobs-company-avatar"
+                                             aria-hidden="true">
+                                            {{ job.company_name|default:"E"|slice:":1" }}
+                                        </div>
+
+                                        <div>
+
+                                            <h3 class="jobs-title">
+                                                <a href="{{ job.detail_url }}">
+                                                    {{ job.title }}
+                                                </a>
+                                            </h3>
+
+                                            <p class="jobs-company-name">
+
+                                                {% if job.company_url %}
+                                                    <a href="{{ job.company_url }}">
+                                                        {{ job.company_name|default:"Employer" }}
+                                                    </a>
+                                                {% else %}
+                                                    {{ job.company_name|default:"Employer" }}
+                                                {% endif %}
+
+                                            </p>
+
+                                            <div class="jobs-location">
+                                                📍 {{ job.location|default:"Location not specified" }}
+
+                                                {% if job.country %}
+                                                    · {{ job.country|title }}
+                                                {% endif %}
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="jobs-card-badges">
+
+                                        {% if job.is_external %}
+
+                                            <span class="jobs-badge jobs-badge-external">
+                                                External Job
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="jobs-badge jobs-badge-internal">
+                                                RBiteZone Job
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- JOB DESCRIPTION -->
+
+                                <div class="jobs-description">
+                                    {{ job.description|striptags|truncatewords:38 }}
+                                </div>
+
+
+                                <!-- JOB DETAILS -->
+
+                                <div class="jobs-card-details">
+
+                                    {% if job.employment_type %}
+                                        <span class="jobs-detail-item">
+                                            <span class="jobs-detail-item-icon">💼</span>
+                                            {{ job.employment_type }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if job.work_mode %}
+                                        <span class="jobs-detail-item">
+                                            <span class="jobs-detail-item-icon">🏢</span>
+                                            {{ job.work_mode }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if job.country %}
+                                        <span class="jobs-detail-item">
+                                            <span class="jobs-detail-item-icon">🌍</span>
+                                            {{ job.country|title }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- JOB MATCH SCORE -->
+
+                                {% if show_match_scores and job.match_score is not None %}
+
+                                    <div class="jobs-match-panel">
+
+                                        <span class="jobs-match-score">
+                                            ✦ {{ job.match_score }}% Match
+                                        </span>
+
+                                        <span class="jobs-match-detail">
+                                            Based on your profile and job requirements
+                                        </span>
+
+                                        {% if job.matched_skills %}
+                                            <span class="jobs-match-detail">
+                                                <strong>Matching skills:</strong>
+                                                {{ job.matched_skills|join:", " }}
+                                            </span>
+                                        {% endif %}
+
+                                        {% if job.missing_skills %}
+                                            <span class="jobs-match-detail">
+                                                <strong>Skills to develop:</strong>
+                                                {{ job.missing_skills|join:", " }}
+                                            </span>
+                                        {% endif %}
+
+                                    </div>
+
+                                {% endif %}
+
+
+                                <!-- JOB TAGS -->
+
+                                <div class="jobs-tags">
+
+                                    {% if job.employment_type %}
+                                        <span class="jobs-tag">
+                                            {{ job.employment_type }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if job.work_mode %}
+                                        <span class="jobs-tag">
+                                            {{ job.work_mode }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if job.country %}
+                                        <span class="jobs-tag">
+                                            {{ job.country|title }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- CARD FOOTER -->
+
+                            <div class="jobs-card-bottom">
+
+                                <div class="jobs-meta">
+
+                                    <span class="jobs-source">
+                                        Source: {{ job.source|default:"RBiteZone" }}
+                                    </span>
+
+                                    {% if job.published_at %}
+                                        <span>
+                                            📅 Posted {{ job.published_at|date:"M d, Y" }}
+                                        </span>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- ACTIONS -->
+
+                                <div class="jobs-actions">
+
+                                    <!-- SAVE JOB -->
+
+                                    {% if is_professional %}
+
+                                        {% if job.is_external %}
+
+                                            <form method="post"
+                                                  action="{% url 'core:saved_external_job_toggle' %}"
+                                                  class="jobs-save-form">
+
+                                                {% csrf_token %}
+
+                                                <input type="hidden"
+                                                       name="external_job_id"
+                                                       value="{{ job.id }}">
+
+                                                <input type="hidden"
+                                                       name="next"
+                                                       value="{{ request.get_full_path }}">
+
+                                                <button type="submit"
+                                                        class="jobs-save-button"
+                                                        aria-label="{% if job.is_saved %}Remove {{ job.title }} from saved jobs{% else %}Save {{ job.title }}{% endif %}">
+
+                                                    {% if job.is_saved %}
+                                                        ♥ Saved
+                                                    {% else %}
+                                                        ♡ Save
+                                                    {% endif %}
+
+                                                </button>
+
+                                            </form>
+
+                                        {% else %}
+
+                                            <form method="post"
+                                                  action="{% url 'core:saved_job_toggle' job.internal_id %}"
+                                                  class="jobs-save-form">
+
+                                                {% csrf_token %}
+
+                                                <input type="hidden"
+                                                       name="next"
+                                                       value="{{ request.get_full_path }}">
+
+                                                <button type="submit"
+                                                        class="jobs-save-button"
+                                                        aria-label="{% if job.is_saved %}Remove {{ job.title }} from saved jobs{% else %}Save {{ job.title }}{% endif %}">
+
+                                                    {% if job.is_saved %}
+                                                        ♥ Saved
+                                                    {% else %}
+                                                        ♡ Save
+                                                    {% endif %}
+
+                                                </button>
+
+                                            </form>
+
+                                        {% endif %}
+
+                                    {% elif not user.is_authenticated %}
+
+                                        <a class="btn btn-outline"
+                                           href="{% url 'core:login' %}?next={{ request.get_full_path|urlencode }}">
+                                            Sign in to save
+                                        </a>
+
+                                    {% endif %}
+
+
+                                    <!-- APPLY / VIEW JOB -->
+
+                                    {% if job.is_external %}
+
+                                        <a class="btn btn-outline"
+                                           href="{{ job.detail_url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            View Details
+                                        </a>
+
+                                        <a class="btn btn-primary"
+                                           href="{{ job.apply_url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            Apply Now ↗
+                                        </a>
+
+                                    {% else %}
+
+                                        <a class="btn btn-primary"
+                                           href="{{ job.detail_url }}">
+                                            View Job →
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                    {% empty %}
+
+                        <!-- EMPTY STATE -->
+
+                        <div class="jobs-empty">
+
+                            <div class="jobs-empty-icon" aria-hidden="true">
+                                ⌕
+                            </div>
+
+                            <h3>No jobs found</h3>
+
+                            <p>
+                                We couldn't find opportunities matching your current
+                                search. Try different keywords or remove some filters
+                                to discover more jobs.
+                            </p>
+
+                            <a class="btn btn-primary"
+                               href="{% url 'core:job_list' %}">
+                                Explore All Jobs
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                {% if page_obj.paginator.num_pages > 1 %}
+
+                    <nav class="jobs-pagination" aria-label="Job result pages">
+
+                        {% if page_obj.has_previous %}
+
+                            <a class="jobs-page-link"
+                               href="?q={{ query|urlencode }}&amp;source={{ source_filter|urlencode }}&amp;country={{ country_filter|urlencode }}&amp;board={{ board_filter|urlencode }}&amp;page={{ page_obj.previous_page_number }}">
+                                ← Previous
+                            </a>
+
+                        {% else %}
+
+                            <span class="jobs-page-link disabled">
+                                ← Previous
+                            </span>
+
+                        {% endif %}
+
+
+                        {% for page_number in page_obj.paginator.page_range %}
+
+                            {% if page_number == page_obj.number %}
+
+                                <span class="jobs-page-link current"
+                                      aria-current="page">
+                                    {{ page_number }}
+                                </span>
+
+                            {% elif page_number >= page_obj.number|add:"-2" and page_number <= page_obj.number|add:"2" %}
+
+                                <a class="jobs-page-link"
+                                   href="?q={{ query|urlencode }}&amp;source={{ source_filter|urlencode }}&amp;country={{ country_filter|urlencode }}&amp;board={{ board_filter|urlencode }}&amp;page={{ page_number }}">
+                                    {{ page_number }}
+                                </a>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+
+                        {% if page_obj.has_next %}
+
+                            <a class="jobs-page-link"
+                               href="?q={{ query|urlencode }}&amp;source={{ source_filter|urlencode }}&amp;country={{ country_filter|urlencode }}&amp;board={{ board_filter|urlencode }}&amp;page={{ page_obj.next_page_number }}">
+                                Next →
+                            </a>
+
+                        {% else %}
+
+                            <span class="jobs-page-link disabled">
+                                Next →
+                            </span>
+
+                        {% endif %}
+
+
+                        <div class="jobs-page-summary">
+                            Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                            of {{ page_obj.paginator.count }} jobs
+                        </div>
+
+                    </nav>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+{% endblock %}

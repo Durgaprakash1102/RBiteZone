@@ -1,0 +1,608 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Trainer Dashboard | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --trainer-navy: #123B78;
+    --trainer-blue: #0876C9;
+    --trainer-orange: #FF8500;
+    --trainer-bg: #F4F7FC;
+    --trainer-text: #25344A;
+    --trainer-muted: #78869B;
+    --trainer-border: #E7ECF3;
+    --trainer-white: #FFFFFF;
+}
+
+.trainer-dashboard {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    color: var(--trainer-text);
+}
+
+.trainer-dashboard * {
+    box-sizing: border-box;
+}
+
+/* Welcome Banner */
+
+.trainer-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin-bottom: 22px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #102F65, #1457A5 72%, #0876C9);
+    color: #fff;
+}
+
+.trainer-hero::before,
+.trainer-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.trainer-hero::before {
+    width: 280px;
+    height: 280px;
+    right: 30px;
+    top: -155px;
+}
+
+.trainer-hero::after {
+    width: 190px;
+    height: 190px;
+    right: 75px;
+    top: -110px;
+}
+
+.trainer-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.trainer-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 30px;
+    background: rgba(255,255,255,.1);
+    color: #DCEBFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.trainer-eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--trainer-orange);
+}
+
+.trainer-hero h1 {
+    margin: 19px 0 8px;
+    color: #fff;
+    font-size: clamp(26px, 4vw, 37px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.trainer-hero h1 strong {
+    color: #FFD16A;
+}
+
+.trainer-hero p {
+    max-width: 560px;
+    margin: 0;
+    color: #D8E6F8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Common Panel */
+
+.trainer-panel {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid var(--trainer-border);
+    border-radius: 16px;
+    background: var(--trainer-white);
+    box-shadow: 0 5px 20px rgba(28,55,90,.035);
+}
+
+.trainer-section-heading {
+    margin-bottom: 17px;
+}
+
+.trainer-section-heading h2 {
+    margin: 0 0 5px;
+    color: var(--trainer-navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.trainer-section-heading p {
+    margin: 0;
+    color: var(--trainer-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Resume Builder */
+
+.trainer-resume-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 21px 23px;
+    margin-bottom: 22px;
+    border: 1px solid #F5D9B7;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #FFF9F0, #FFFFFF 75%);
+}
+
+.trainer-resume-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.trainer-resume-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #FFF0DB;
+    color: #D96C00;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.trainer-resume-info h3 {
+    margin: 0 0 5px;
+    color: var(--trainer-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.trainer-resume-info p {
+    margin: 0;
+    color: var(--trainer-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+
+.trainer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 9px;
+    background: var(--trainer-orange);
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.trainer-btn:hover {
+    background: #E87500;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,133,0,.2);
+}
+
+.trainer-btn-blue {
+    background: var(--trainer-navy);
+}
+
+.trainer-btn-blue:hover {
+    background: var(--trainer-blue);
+}
+
+/* Trainer Actions */
+
+.trainer-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.trainer-action-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    min-height: 130px;
+    padding: 17px 15px;
+    border: 1px solid var(--trainer-border);
+    border-radius: 13px;
+    background: #fff;
+    color: var(--trainer-text) !important;
+    text-decoration: none !important;
+    transition: .2s ease;
+}
+
+.trainer-action-link:hover {
+    border-color: #B7D4F3;
+    background: #F7FAFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(18,59,120,.07);
+}
+
+.trainer-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #EAF3FF;
+    color: var(--trainer-blue);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.trainer-action-link:nth-child(2) .trainer-action-icon {
+    background: #FFF1DE;
+    color: #E77A00;
+}
+
+.trainer-action-link:nth-child(3) .trainer-action-icon {
+    background: #F1ECFF;
+    color: #7355C7;
+}
+
+.trainer-action-label {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.trainer-action-arrow {
+    margin-top: auto;
+    color: #91A0B4;
+    font-size: 17px;
+}
+
+/* Approval Status */
+
+.trainer-status-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.trainer-status-content {
+    flex: 1;
+}
+
+.trainer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    margin-bottom: 13px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.trainer-status.approved {
+    background: #E8F8EF;
+    color: #16834C;
+}
+
+.trainer-status.pending {
+    background: #FFF5E5;
+    color: #B76B00;
+}
+
+.trainer-status.rejected {
+    background: #FDECEC;
+    color: #C62828;
+}
+
+.trainer-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.trainer-status-content h3 {
+    margin: 0 0 5px;
+    color: var(--trainer-navy);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.trainer-status-content p {
+    margin: 0;
+    color: var(--trainer-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.trainer-approval-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 22px;
+    margin-top: 15px;
+}
+
+.trainer-approval-details p {
+    margin: 0;
+    color: var(--trainer-muted);
+    font-size: 12px;
+}
+
+.trainer-approval-details strong {
+    color: var(--trainer-text);
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .trainer-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .trainer-dashboard {
+        padding: 16px 13px 30px;
+    }
+
+    .trainer-hero {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .trainer-panel {
+        padding: 18px 15px;
+    }
+
+    .trainer-resume-card,
+    .trainer-status-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .trainer-resume-card .trainer-btn,
+    .trainer-status-card > .trainer-btn {
+        width: 100%;
+    }
+
+    .trainer-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .trainer-actions {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="trainer-dashboard">
+
+    <!-- Welcome Banner -->
+    <section class="trainer-hero">
+        <div class="trainer-hero-content">
+
+            <span class="trainer-eyebrow">
+                <span></span>
+                TRAINER WORKSPACE
+            </span>
+
+            <h1>
+                Welcome,
+                <strong>{{ request.user.first_name|default:request.user.username }}</strong>
+            </h1>
+
+            <p>
+                Share your expertise, create valuable learning experiences
+                and help professionals build successful careers through RBiteZone.
+            </p>
+
+            {% include "core/includes/profile_completion.html" %}
+
+        </div>
+    </section>
+
+
+    <!-- Resume Builder -->
+    <section class="trainer-resume-card">
+
+        <div class="trainer-resume-info">
+            <div class="trainer-resume-icon">CV</div>
+
+            <div>
+                <h3>Resume Builder</h3>
+
+                {% if is_premium %}
+                    <p>Create professional resumes and download them as PDFs.</p>
+                {% else %}
+                    <p>Create professional resumes with RBiteZone Premium.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if is_premium %}
+            <a href="{% url 'core:resume_list' %}" class="trainer-btn">
+                My Resumes <span>→</span>
+            </a>
+        {% else %}
+            <a href="{% url 'core:premium_plans' %}" class="trainer-btn">
+                Upgrade to Premium <span>→</span>
+            </a>
+        {% endif %}
+
+    </section>
+
+
+    <!-- Trainer Workspace -->
+    <section class="trainer-panel">
+
+        <div class="trainer-section-heading">
+            <h2>Your Training Workspace</h2>
+            <p>
+                Manage your courses and build learning experiences
+                for professionals on RBiteZone.
+            </p>
+        </div>
+
+        <div class="trainer-actions">
+
+            <a href="{% url 'core:trainer_course_list' %}"
+               class="trainer-action-link">
+
+                <span class="trainer-action-icon">▤</span>
+                <span class="trainer-action-label">Manage My Courses</span>
+                <span class="trainer-action-arrow">↗</span>
+
+            </a>
+
+            <a href="{% url 'core:course_catalog' %}"
+               class="trainer-action-link">
+
+                <span class="trainer-action-icon">⌕</span>
+                <span class="trainer-action-label">Explore Courses</span>
+                <span class="trainer-action-arrow">↗</span>
+
+            </a>
+
+            <a href="{% url 'core:my_profile' %}"
+               class="trainer-action-link">
+
+                <span class="trainer-action-icon">♙</span>
+                <span class="trainer-action-label">My Public Profile</span>
+                <span class="trainer-action-arrow">↗</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Trainer Approval -->
+    <section class="trainer-panel">
+
+        <div class="trainer-section-heading">
+            <h2>Trainer Account Status</h2>
+            <p>
+                Check your trainer-specific approval and platform account status.
+            </p>
+        </div>
+
+        <div class="trainer-status-card">
+
+            <div class="trainer-status-content">
+
+                {% if role_profile.approval_status == "APPROVED" %}
+
+                    <span class="trainer-status approved">
+                        <span class="trainer-status-dot"></span>
+                        Approved
+                    </span>
+
+                    <h3>Your trainer profile is approved.</h3>
+
+                    <p>
+                        You can manage your courses and training activities.
+                    </p>
+
+                {% elif role_profile.approval_status == "REJECTED" %}
+
+                    <span class="trainer-status rejected">
+                        <span class="trainer-status-dot"></span>
+                        Rejected
+                    </span>
+
+                    <h3>Your trainer profile was not approved.</h3>
+
+                    <p>
+                        Please contact the platform administrator for further information.
+                    </p>
+
+                {% else %}
+
+                    <span class="trainer-status pending">
+                        <span class="trainer-status-dot"></span>
+                        Pending Approval
+                    </span>
+
+                    <h3>Your trainer profile is awaiting approval.</h3>
+
+                    <p>
+                        Your trainer-specific approval is still being processed.
+                    </p>
+
+                {% endif %}
+
+                <div class="trainer-approval-details">
+
+                    <p>
+                        Trainer approval:
+                        <strong>{{ role_profile.get_approval_status_display }}</strong>
+                    </p>
+
+                    <p>
+                        Platform account:
+                        {% if request.user.is_approved %}
+                            <strong>Approved</strong>
+                        {% else %}
+                            <strong>Pending</strong>
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a class="trainer-btn trainer-btn-blue"
+               href="{% url 'core:role_profile_edit' %}">
+                Edit Trainer Profile
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Dashboard Feed -->
+    {% include "core/feed/_dashboard_feed.html" %}
+
+</div>
+
+{% endblock %}

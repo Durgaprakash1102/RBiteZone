@@ -1,0 +1,372 @@
+
+{% extends "core/base.html" %}
+{% block title %}Manage Courses | RBiteZone{% endblock %}
+
+{% block content %}
+<section class="trainer-page">
+    <header class="trainer-hero">
+        <div>
+            <span class="eyebrow">TRAINER STUDIO</span>
+            <h1>Manage your courses</h1>
+            <p>Create, publish, and improve your learning content.</p>
+        </div>
+        <a href="{% url 'core:trainer_course_create' %}">+ Create course</a>
+    </header>
+
+    <div class="trainer-stats">
+        <div>
+            <span>Your courses</span>
+            <strong>{{ courses|length }}</strong>
+        </div>
+        <div>
+            <span>Total learners</span>
+            <strong>{{ total_learners }}</strong>
+        </div>
+        <div>
+            <span>Published courses</span>
+            <strong>{{ published_count }}</strong>
+        </div>
+    </div>
+
+    <div class="trainer-table-wrap">
+        <table class="trainer-table">
+            <thead>
+                <tr>
+                    <th>Course</th>
+                    <th>Lessons</th>
+                    <th>Learners</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>
+                        <div class="course-cell">
+                            {% if course.thumbnail %}
+                                <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                            {% else %}
+                                <div class="small-placeholder">RB</div>
+                            {% endif %}
+
+                            <div>
+                                <strong>{{ course.title }}</strong>
+                                <small>
+                                    {{ course.category }} · {{ course.get_level_display }}
+                                </small>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>{{ course.annotated_lesson_count }}</td>
+                    <td>{{ course.annotated_learner_count }}</td>
+
+                    <td>
+                        {% if course.is_free %}
+                            <span class="price-free">Free</span>
+                        {% else %}
+                            ₹{{ course.price|floatformat:2 }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if course.premium_suspended %}
+                            <span class="unpublished">Paused — Premium expired</span>
+                        {% elif course.is_published %}
+                            <span class="published">Published</span>
+                        {% else %}
+                            <span class="unpublished">Unpublished</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="action-links">
+                            <a href="{% url 'core:trainer_course_edit' course.pk %}">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'core:course_detail' course.slug %}">
+                                View
+                            </a>
+
+                            {% if course.is_published and not course.premium_suspended %}
+                                <form method="post"
+                                      action="{% url 'core:trainer_course_unpublish' course.pk %}"
+                                      onsubmit="return confirm('Unpublish this course? Learners may lose access depending on your course access rules.')">
+                                    {% csrf_token %}
+                                    <button type="submit">Unpublish</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-row">
+                        <div class="empty-icon">▤</div>
+                        <strong>No courses yet</strong>
+                        <p>Create your first course to start sharing your knowledge.</p>
+                        <a href="{% url 'core:trainer_course_create' %}" class="empty-create">
+                            + Create your first course
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<style>
+.trainer-page {
+    max-width: 1300px;
+    margin: 35px auto 80px;
+    padding: 0 22px;
+    color: #183b31;
+}
+
+.trainer-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 35px;
+    border-radius: 19px;
+    background: linear-gradient(120deg, #102f5b, #176b55);
+    color: white;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #ffc16d;
+    font-weight: 900;
+}
+
+.trainer-hero h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin: 12px 0;
+}
+
+.trainer-hero p {
+    font-size: 13px;
+    color: #dfebe5;
+    line-height: 1.7;
+}
+
+.trainer-hero > a,
+.empty-create {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 13px 16px;
+    background: #f58220;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.trainer-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 24px 0;
+}
+
+.trainer-stats > div {
+    min-width: 0;
+    padding: 19px 20px;
+    border: 1px solid #e1eae4;
+    border-radius: 12px;
+    background: white;
+}
+
+.trainer-stats span,
+.trainer-stats strong {
+    display: block;
+}
+
+.trainer-stats span {
+    font-size: 11px;
+    color: #718078;
+}
+
+.trainer-stats strong {
+    font-size: 25px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.trainer-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e1eae4;
+    border-radius: 14px;
+    background: white;
+}
+
+.trainer-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.trainer-table th,
+.trainer-table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf1ee;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.trainer-table th {
+    background: #f5f8f6;
+    color: #68796e;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.trainer-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.course-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 220px;
+}
+
+.course-cell img,
+.small-placeholder {
+    width: 58px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.small-placeholder {
+    display: grid;
+    place-items: center;
+    background: #e9f2ec;
+    color: #176b55;
+    font-weight: 900;
+}
+
+.course-cell strong,
+.course-cell small {
+    display: block;
+}
+
+.course-cell strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.course-cell small {
+    font-size: 10px;
+    color: #718078;
+    margin-top: 5px;
+}
+
+.published,
+.unpublished,
+.price-free {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.published,
+.price-free {
+    background: #e7f7eb;
+    color: #18834b;
+}
+
+.unpublished {
+    background: #f4eee7;
+    color: #91652d;
+}
+
+.action-links {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.action-links form {
+    margin: 0;
+}
+
+.action-links a,
+.action-links button {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: #176b55;
+    text-decoration: none;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.action-links a:hover,
+.action-links button:hover {
+    text-decoration: underline;
+}
+
+.empty-row {
+    text-align: center;
+    padding: 45px 20px !important;
+    color: #718078;
+}
+
+.empty-icon {
+    font-size: 30px;
+    color: #176b55;
+    margin-bottom: 10px;
+}
+
+.empty-row strong {
+    display: block;
+    color: #183b31;
+    font-size: 15px;
+}
+
+.empty-row p {
+    font-size: 12px;
+    margin: 9px 0 18px;
+}
+
+@media (max-width: 700px) {
+    .trainer-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .trainer-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .trainer-stats > div {
+        padding: 15px 18px;
+    }
+
+    .trainer-stats strong {
+        font-size: 22px;
+    }
+}
+</style>
+{% endblock %}

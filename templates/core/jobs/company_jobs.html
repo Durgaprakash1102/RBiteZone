@@ -1,0 +1,321 @@
+
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="page-container">
+
+  <div class="page-header">
+    <h1>Jobs — {{ company.name }}</h1>
+    <p>Manage your company's job postings and hiring activity.</p>
+  </div>
+
+  <!-- Job Slot Summary -->
+  <section class="card">
+    <h2>Job Posting Usage</h2>
+
+    <p>
+      <strong>Active jobs:</strong>
+      {{ active_job_count }} / {{ slot_allowance }}
+    </p>
+
+    <p>
+      <strong>Available slots:</strong>
+      {{ available_slots }}
+    </p>
+
+    {% if available_slots > 0 %}
+      <p class="success-message">
+        You have {{ available_slots }} job slot{{ available_slots|pluralize }} available.
+      </p>
+    {% else %}
+      <div class="upgrade-notice">
+        <h3>You've reached your job posting limit!</h3>
+        <p>
+          All your available job slots are occupied.
+          Upgrade your subscription to publish more jobs,
+          or close an existing published job to free up a slot.
+        </p>
+
+        <a
+          href="{% url 'core:subscription_plans' company.slug %}"
+          class="btn btn-primary"
+        >
+          Upgrade Your Plan
+        </a>
+      </div>
+    {% endif %}
+  </section>
+
+  <!-- Actions -->
+  <section class="job-actions">
+    {% if available_slots > 0 %}
+      <a
+        href="{% url 'core:job_create' company.slug %}"
+        class="btn btn-primary"
+      >
+        + Create Job
+      </a>
+    {% else %}
+      <a
+        href="{% url 'core:subscription_plans' company.slug %}"
+        class="btn btn-primary"
+      >
+        Upgrade Plan to Create Jobs
+      </a>
+    {% endif %}
+
+    <a
+      href="{% url 'core:company_applications' company.slug %}"
+      class="btn btn-secondary"
+    >
+      View Applicants
+    </a>
+
+    <a
+      href="{% url 'core:subscription_plans' company.slug %}"
+      class="btn btn-secondary"
+    >
+      Manage Subscription
+    </a>
+  </section>
+
+  <!-- Job Listings -->
+  <section class="jobs-section">
+    <h2>Your Job Postings</h2>
+
+    {% for job in jobs %}
+      <article class="card job-card">
+
+        <div class="job-card-header">
+          <h3>{{ job.title }}</h3>
+
+          <span class="job-status status-{{ job.status|lower }}">
+            {{ job.get_status_display }}
+          </span>
+        </div>
+
+        <div class="job-card-actions">
+
+          <a
+            href="{% url 'core:job_edit' company.slug job.id %}"
+            class="btn btn-secondary"
+          >
+            Edit
+          </a>
+
+          {% if job.status == "PUBLISHED" %}
+
+            <a
+              href="{% url 'core:job_detail' job.slug %}"
+              class="btn btn-secondary"
+            >
+              View Public Listing
+            </a>
+
+            <form
+              method="post"
+              action="{% url 'core:job_close' company.slug job.id %}"
+            >
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger">
+                Close Job
+              </button>
+            </form>
+
+          {% elif job.status != "CLOSED" %}
+
+            {% if available_slots > 0 %}
+              <form
+                method="post"
+                action="{% url 'core:job_publish' company.slug job.id %}"
+              >
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">
+                  Publish Job
+                </button>
+              </form>
+            {% else %}
+              <a
+                href="{% url 'core:subscription_plans' company.slug %}"
+                class="btn btn-primary"
+              >
+                Upgrade to Publish
+              </a>
+            {% endif %}
+
+          {% endif %}
+
+        </div>
+
+      </article>
+
+    {% empty %}
+      <div class="card empty-state">
+        <h3>No jobs created yet</h3>
+        <p>
+          Create your first job posting to start attracting candidates.
+        </p>
+
+        {% if available_slots > 0 %}
+          <a
+            href="{% url 'core:job_create' company.slug %}"
+            class="btn btn-primary"
+          >
+            Create Your First Job
+          </a>
+        {% else %}
+          <a
+            href="{% url 'core:subscription_plans' company.slug %}"
+            class="btn btn-primary"
+          >
+            Upgrade Plan
+          </a>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+  </section>
+
+</div>
+
+<style>
+  .page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px;
+  }
+
+  .page-header {
+    margin-bottom: 24px;
+  }
+
+  .page-header h1 {
+    margin-bottom: 8px;
+  }
+
+  .card {
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .job-actions,
+  .job-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .job-actions {
+    margin: 22px 0;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: #2563eb;
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: #f3f4f6;
+    color: #1f2937;
+    border-color: #d1d5db;
+  }
+
+  .btn-danger {
+    background: #dc2626;
+    color: #fff;
+  }
+
+  .upgrade-notice {
+    padding: 16px;
+    margin-top: 16px;
+    border: 1px solid #f3d18b;
+    border-radius: 9px;
+    background: #fffbeb;
+  }
+
+  .success-message {
+    color: #15803d;
+  }
+
+  .job-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .job-card-header h3 {
+    margin: 0;
+  }
+
+  .job-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: #f3f4f6;
+  }
+
+  .status-published {
+    color: #166534;
+    background: #dcfce7;
+  }
+
+  .status-draft {
+    color: #92400e;
+    background: #fef3c7;
+  }
+
+  .status-closed {
+    color: #991b1b;
+    background: #fee2e2;
+  }
+
+  .job-card-actions form {
+    margin: 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  @media (max-width: 600px) {
+    .page-container {
+      padding: 18px 12px;
+    }
+
+    .job-actions,
+    .job-card-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .job-actions .btn,
+    .job-card-actions .btn,
+    .job-card-actions form,
+    .job-card-actions form button {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+</style>
+{% endblock %}

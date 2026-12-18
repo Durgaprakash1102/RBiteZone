@@ -1,0 +1,616 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Saved Jobs | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    .saved-jobs-page {
+        min-height: calc(100vh - 70px);
+        padding: 30px 22px 45px;
+        background: #F5F7FB;
+    }
+
+    .saved-jobs-container {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .saved-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+
+    .saved-header h1 {
+        margin: 0 0 7px;
+        color: #123B78;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .saved-header p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .saved-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .saved-total {
+        padding: 8px 13px;
+        background: #EAF4FF;
+        color: #0876C9;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    /* BUTTONS */
+
+    .saved-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 39px;
+        padding: 9px 16px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+        white-space: nowrap;
+    }
+
+    .saved-btn-primary {
+        color: #FFFFFF;
+        background: #123B78;
+        border-color: #123B78;
+    }
+
+    .saved-btn-primary:hover {
+        color: #FFFFFF;
+        background: #0876C9;
+        border-color: #0876C9;
+    }
+
+    .saved-btn-light {
+        color: #475569;
+        background: #FFFFFF;
+        border-color: #DCE4EF;
+    }
+
+    .saved-btn-light:hover {
+        color: #B42318;
+        background: #FFF5F4;
+        border-color: #F4C7C3;
+    }
+
+    /* SAVED JOBS GRID */
+
+    .saved-jobs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 19px;
+    }
+
+    /* JOB CARD */
+
+    .saved-job-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        min-height: 250px;
+        padding: 21px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 14px;
+        box-shadow: 0 3px 13px rgba(15, 35, 70, .045);
+        transition: .22s ease;
+    }
+
+    .saved-job-card:hover {
+        transform: translateY(-4px);
+        border-color: #C9DDF3;
+        box-shadow: 0 10px 25px rgba(18, 59, 120, .09);
+    }
+
+    .saved-job-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .saved-company-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, #123B78, #0876C9);
+        border-radius: 11px;
+        font-size: 19px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .saved-job-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .saved-job-badge.internal {
+        color: #0876C9;
+        background: #EAF4FF;
+    }
+
+    .saved-job-badge.external {
+        color: #C56600;
+        background: #FFF2E2;
+    }
+
+    .saved-job-badge.unavailable {
+        color: #B42318;
+        background: #FFF1F0;
+    }
+
+    .saved-job-title {
+        margin: 17px 0 8px;
+        color: #123B78;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .saved-company-name {
+        margin: 0 0 9px;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .saved-job-location {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        color: #718096;
+        font-size: 11px;
+    }
+
+    .saved-job-location span {
+        color: #0876C9;
+        font-size: 14px;
+    }
+
+    .saved-job-divider {
+        height: 1px;
+        margin: 18px 0 14px;
+        background: #EEF1F5;
+    }
+
+    /* CARD ACTIONS */
+
+    .saved-job-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+    .saved-job-actions form {
+        display: flex;
+        margin: 0;
+    }
+
+    .saved-job-actions .saved-btn {
+        min-height: 35px;
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    /* EMPTY STATE */
+
+    .saved-empty-state {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 370px;
+        padding: 45px 20px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .saved-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 75px;
+        height: 75px;
+        margin-bottom: 18px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 50%;
+        font-size: 30px;
+    }
+
+    .saved-empty-state h2 {
+        margin: 0 0 9px;
+        color: #123B78;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .saved-empty-state p {
+        max-width: 390px;
+        margin: 0 0 20px;
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+        .saved-jobs-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 650px) {
+        .saved-jobs-page {
+            padding: 22px 13px 35px;
+        }
+
+        .saved-header h1 {
+            font-size: 23px;
+        }
+
+        .saved-header-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .saved-jobs-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .saved-job-card {
+            min-height: 225px;
+        }
+
+        .saved-job-actions {
+            width: 100%;
+        }
+
+        .saved-job-actions > a,
+        .saved-job-actions form {
+            flex: 1;
+        }
+
+        .saved-job-actions form button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="saved-jobs-page">
+
+    <div class="saved-jobs-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="saved-header">
+
+            <div>
+                <h1>Saved Jobs</h1>
+                <p>Your bookmarked opportunities, all in one place.</p>
+            </div>
+
+            <div class="saved-header-actions">
+
+                <span class="saved-total">
+                    {{ saved_jobs|length }} Saved
+                </span>
+
+                <a href="{% url 'core:job_list' %}"
+                   class="saved-btn saved-btn-primary">
+                    Explore Jobs →
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVED JOBS -->
+
+        <div class="saved-jobs-grid">
+
+            {% for saved in saved_jobs %}
+
+                <article class="saved-job-card">
+
+                    <div>
+
+                        <div class="saved-job-top">
+
+                            <!-- COMPANY INITIAL -->
+
+                            <div class="saved-company-avatar">
+
+                                {% if saved.is_external %}
+                                    {{ saved.external_company|default:"J"|first|upper }}
+
+                                {% elif saved.job_id %}
+                                    {{ saved.job.company.name|default:"J"|first|upper }}
+
+                                {% else %}
+                                    J
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- JOB TYPE -->
+
+                            {% if saved.is_external %}
+
+                                <span class="saved-job-badge external">
+                                    ↗ External Job
+                                </span>
+
+                            {% elif saved.job_id %}
+
+                                <span class="saved-job-badge internal">
+                                    RBiteZone Job
+                                </span>
+
+                            {% else %}
+
+                                <span class="saved-job-badge unavailable">
+                                    Unavailable
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- EXTERNAL JOB -->
+
+                        {% if saved.is_external %}
+
+                            <h2 class="saved-job-title">
+                                {{ saved.external_title }}
+                            </h2>
+
+                            <p class="saved-company-name">
+                                {{ saved.external_company|default:"Company not specified" }}
+                            </p>
+
+                            <p class="saved-job-location">
+                                <span>⌖</span>
+                                {{ saved.external_location|default:"Location not specified" }}
+                            </p>
+
+
+                        <!-- RBITEZONE JOB -->
+
+                        {% elif saved.job_id %}
+
+                            <h2 class="saved-job-title">
+                                {{ saved.job.title }}
+                            </h2>
+
+                            <p class="saved-company-name">
+                                {{ saved.job.company.name }}
+                            </p>
+
+                            <p class="saved-job-location">
+                                <span>⌖</span>
+                                {{ saved.job.location|default:"Location not specified" }}
+                            </p>
+
+
+                        <!-- UNAVAILABLE JOB -->
+
+                        {% else %}
+
+                            <h2 class="saved-job-title">
+                                Job no longer available
+                            </h2>
+
+                            <p class="saved-company-name">
+                                Posting unavailable
+                            </p>
+
+                            <p class="saved-job-location">
+                                <span>ⓘ</span>
+                                This job posting may have been removed.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div>
+
+                        <div class="saved-job-divider"></div>
+
+                        <div class="saved-job-actions">
+
+                            {% if saved.is_external %}
+
+                                {% if saved.external_apply_url %}
+
+                                    <a href="{{ saved.external_apply_url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="saved-btn saved-btn-primary">
+                                        View Original Job ↗
+                                    </a>
+
+                                {% endif %}
+
+
+                                <form method="post"
+                                      action="{% url 'core:saved_external_job_toggle' %}">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden"
+                                           name="external_job_id"
+                                           value="{{ saved.external_job_id }}">
+
+                                    <input type="hidden"
+                                           name="external_source"
+                                           value="{{ saved.external_source }}">
+
+                                    <input type="hidden"
+                                           name="next"
+                                           value="{% url 'core:saved_jobs' %}">
+
+                                    <button type="submit"
+                                            class="saved-btn saved-btn-light">
+                                        Remove
+                                    </button>
+
+                                </form>
+
+
+                            {% elif saved.job_id %}
+
+                                {% if saved.job.slug %}
+
+                                    <a href="{% url 'core:job_detail' saved.job.slug %}"
+                                       class="saved-btn saved-btn-primary">
+                                        View Job →
+                                    </a>
+
+                                {% endif %}
+
+
+                                <form method="post"
+                                      action="{% url 'core:saved_job_toggle' saved.job.id %}">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden"
+                                           name="next"
+                                           value="{% url 'core:saved_jobs' %}">
+
+                                    <button type="submit"
+                                            class="saved-btn saved-btn-light">
+                                        Remove
+                                    </button>
+
+                                </form>
+
+
+                            {% else %}
+
+                                <form method="post"
+                                      action="{% url 'core:saved_external_job_toggle' %}">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden"
+                                           name="external_job_id"
+                                           value="{{ saved.external_job_id }}">
+
+                                    <input type="hidden"
+                                           name="external_source"
+                                           value="{{ saved.external_source }}">
+
+                                    <input type="hidden"
+                                           name="next"
+                                           value="{% url 'core:saved_jobs' %}">
+
+                                    <button type="submit"
+                                            class="saved-btn saved-btn-light">
+                                        Remove
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            {% empty %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="saved-empty-state">
+
+                    <div class="saved-empty-icon">
+                        ♡
+                    </div>
+
+                    <h2>No saved jobs yet</h2>
+
+                    <p>
+                        You haven't bookmarked any opportunities.
+                        Explore available jobs and save the ones that match
+                        your career goals. You can come back to them anytime.
+                    </p>
+
+                    <a href="{% url 'core:job_list' %}"
+                       class="saved-btn saved-btn-primary">
+                        Browse Jobs →
+                    </a>
+
+                </div>
+
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

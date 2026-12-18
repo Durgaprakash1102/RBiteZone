@@ -1,0 +1,1137 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}About RBiteZone | Our Platform, Purpose & Vision{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =========================================
+   RBITEZONE ABOUT PAGE
+   Matches homepage visual identity
+========================================= */
+
+.rb-about {
+    --rb-navy: #123B78;
+    --rb-dark: #092B55;
+    --rb-blue: #0876C9;
+    --rb-orange: #FF8500;
+    --rb-light: #F5F8FC;
+    --rb-muted: #778399;
+    --rb-border: #E8EDF4;
+
+    width: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+    color: #25344A;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.rb-about *,
+.rb-about *::before,
+.rb-about *::after {
+    box-sizing: border-box;
+}
+
+.rb-about a {
+    text-decoration: none;
+}
+
+.rb-about-container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.rb-about-section {
+    padding: 30px 0;
+}
+
+.rb-about-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--rb-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.rb-about-heading {
+    max-width: 780px;
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+.rb-about-heading h2,
+.rb-about-content h2 {
+    color: var(--rb-dark);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.rb-about-heading h2 span,
+.rb-about-content h2 span {
+    color: var(--rb-orange);
+}
+
+.rb-about-heading p,
+.rb-about-content p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+
+.rb-about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border: 1px solid var(--rb-orange);
+    border-radius: 7px;
+    background: var(--rb-orange);
+    color: #FFFFFF !important;
+    font-size: 13px;
+    font-weight: 750;
+    transition: .25s ease;
+}
+
+.rb-about-btn:hover {
+    background: var(--rb-dark);
+    border-color: var(--rb-dark);
+    transform: translateY(-3px);
+}
+
+/* INTRODUCTION */
+
+.rb-about-intro {
+    padding: 45px 0 35px;
+    background: #FFFFFF;
+}
+
+.rb-about-intro-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.rb-about-intro-content {
+    min-width: 0;
+}
+
+.rb-about-intro-content h1 {
+    color: var(--rb-dark);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 850;
+    line-height: 1.15;
+    margin: 0 0 17px;
+}
+
+.rb-about-intro-content h1 span {
+    color: var(--rb-orange);
+}
+
+.rb-about-intro-content p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin-bottom: 13px;
+}
+
+.rb-about-intro-visual {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #EAF4FF, #FFF1DF);
+}
+
+.rb-about-visual-card {
+    padding: 22px;
+    border: 1px solid rgba(18,59,120,.08);
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(18,59,120,.10);
+}
+
+.rb-about-visual-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rb-about-mark {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--rb-navy);
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.rb-about-visual-top strong {
+    display: block;
+    color: var(--rb-navy);
+    font-size: 17px;
+}
+
+.rb-about-visual-top small {
+    color: var(--rb-muted);
+    font-size: 10px;
+}
+
+.rb-about-visual-message {
+    padding: 17px;
+    border-radius: 9px;
+    background: var(--rb-light);
+}
+
+.rb-about-visual-message h3 {
+    color: var(--rb-navy);
+    font-size: 19px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+}
+
+.rb-about-visual-message p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.rb-about-visual-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.rb-about-visual-pill {
+    padding: 8px 11px;
+    border-radius: 6px;
+    background: #EAF3FC;
+    color: var(--rb-navy);
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.rb-about-visual-pill:nth-child(2) {
+    background: #FFF1DF;
+    color: #D66B00;
+}
+
+.rb-about-visual-pill:nth-child(3) {
+    background: #F0EAFF;
+    color: #7955CF;
+}
+
+.rb-about-visual-pill:nth-child(4) {
+    background: #E5F7EE;
+    color: #168A5C;
+}
+
+/* PURPOSE */
+
+.rb-about-purpose {
+    background: #F0F7FF;
+}
+
+.rb-about-purpose-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.rb-about-purpose-panel {
+    padding: 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #092B55, #15538D);
+}
+
+.rb-about-purpose-panel small {
+    color: #FFB65F;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rb-about-purpose-panel h3 {
+    color: #FFFFFF;
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.rb-about-purpose-panel p {
+    color: #D8E7F7;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.rb-about-purpose-content h2 {
+    color: var(--rb-dark);
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+    margin: 0 0 13px;
+}
+
+.rb-about-purpose-content h2 span {
+    color: var(--rb-orange);
+}
+
+.rb-about-purpose-content p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* APPROACH */
+
+.rb-about-approach {
+    background: #FFFFFF;
+}
+
+.rb-about-approach-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.rb-about-approach-card {
+    padding: 19px;
+    border: 1px solid var(--rb-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: .25s ease;
+}
+
+.rb-about-approach-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18,59,120,.08);
+}
+
+.rb-about-approach-number {
+    color: var(--rb-orange);
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.rb-about-approach-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    margin: 12px 0;
+    border-radius: 9px;
+    background: #E6F2FF;
+    color: var(--rb-navy);
+    font-size: 20px;
+}
+
+.rb-about-approach-card:nth-child(2) .rb-about-approach-icon {
+    background: #FFF1DF;
+    color: var(--rb-orange);
+}
+
+.rb-about-approach-card:nth-child(3) .rb-about-approach-icon {
+    background: #F0EAFF;
+    color: #7955CF;
+}
+
+.rb-about-approach-card:nth-child(4) .rb-about-approach-icon {
+    background: #E5F7EE;
+    color: #16A36A;
+}
+
+.rb-about-approach-card h3 {
+    color: var(--rb-navy);
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.rb-about-approach-card p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* COMMUNITY */
+
+.rb-about-community {
+    background: #F5F8FC;
+}
+
+.rb-about-community-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.rb-about-community-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 19px;
+    border: 1px solid var(--rb-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: .25s ease;
+}
+
+.rb-about-community-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(18,59,120,.07);
+}
+
+.rb-about-community-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #E6F2FF;
+    color: var(--rb-navy);
+    font-size: 21px;
+}
+
+.rb-about-community-card:nth-child(2) .rb-about-community-icon {
+    background: #FFF1DF;
+    color: var(--rb-orange);
+}
+
+.rb-about-community-card:nth-child(3) .rb-about-community-icon {
+    background: #F0EAFF;
+    color: #7955CF;
+}
+
+.rb-about-community-card:nth-child(4) .rb-about-community-icon {
+    background: #E5F7EE;
+    color: #16A36A;
+}
+
+.rb-about-community-body {
+    min-width: 0;
+}
+
+.rb-about-community-body h3 {
+    color: var(--rb-navy);
+    font-size: 14px;
+    margin: 2px 0 7px;
+}
+
+.rb-about-community-body p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.75;
+    margin: 0;
+}
+
+/* DIFFERENCE */
+
+.rb-about-difference {
+    background: #FFFFFF;
+}
+
+.rb-about-difference-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.rb-about-difference-content h2 {
+    color: var(--rb-dark);
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+    margin: 0 0 13px;
+}
+
+.rb-about-difference-content h2 span {
+    color: var(--rb-orange);
+}
+
+.rb-about-difference-content p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.rb-about-check-list {
+    padding: 0;
+    margin: 17px 0 0;
+    list-style: none;
+}
+
+.rb-about-check-list li {
+    position: relative;
+    padding-left: 27px;
+    margin-bottom: 12px;
+    color: #25344A;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.rb-about-check-list li::before {
+    content: "✓";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #E5F7EE;
+    color: #16A36A;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.rb-about-difference-visual {
+    padding: 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #DDEEFF, #FFF0DC);
+}
+
+.rb-about-difference-box {
+    padding: 22px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 25px rgba(18,59,120,.09);
+}
+
+.rb-about-difference-box h3 {
+    color: var(--rb-navy);
+    font-size: 19px;
+    margin: 0 0 15px;
+}
+
+.rb-about-difference-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 0;
+    border-top: 1px solid var(--rb-border);
+}
+
+.rb-about-difference-item span {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #FFF1DF;
+    color: var(--rb-orange);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.rb-about-difference-item strong {
+    color: var(--rb-navy);
+    font-size: 12px;
+}
+
+/* VISION */
+
+.rb-about-vision {
+    background: #F0F7FF;
+}
+
+.rb-about-vision-inner {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.rb-about-vision-inner h2 {
+    color: var(--rb-dark);
+    font-size: clamp(27px, 3.5vw, 38px);
+    line-height: 1.25;
+    margin: 0 0 14px;
+}
+
+.rb-about-vision-inner h2 span {
+    color: var(--rb-orange);
+}
+
+.rb-about-vision-inner p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0 auto;
+    max-width: 760px;
+}
+
+/* CTA */
+
+.rb-about-cta {
+    padding: 30px 0;
+    background: linear-gradient(110deg, #092B55, #15538D);
+}
+
+.rb-about-cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.rb-about-cta-content {
+    max-width: 730px;
+}
+
+.rb-about-cta-content small {
+    color: #FFB65F;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.rb-about-cta-content h2 {
+    color: #FFFFFF;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+    margin: 10px 0;
+}
+
+.rb-about-cta-content h2 span {
+    color: #FF9D25;
+}
+
+.rb-about-cta-content p {
+    color: #D8E7F7;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.rb-about-cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.rb-about-cta-secondary {
+    color: #FFFFFF !important;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rb-about-cta-secondary:hover {
+    color: #FFB65F !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .rb-about-approach-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .rb-about-intro-grid,
+    .rb-about-purpose-grid,
+    .rb-about-difference-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .rb-about-intro {
+        padding: 30px 0;
+    }
+
+    .rb-about-cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rb-about-cta-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .rb-about-container {
+        width: calc(100% - 28px);
+    }
+
+    .rb-about-section {
+        padding: 30px 0;
+    }
+
+    .rb-about-heading {
+        margin-bottom: 20px;
+    }
+
+    .rb-about-heading h2,
+    .rb-about-content h2 {
+        font-size: 25px;
+    }
+
+    .rb-about-heading p,
+    .rb-about-content p {
+        font-size: 12px;
+    }
+
+    .rb-about-intro-content h1 {
+        font-size: 31px;
+    }
+
+    .rb-about-intro-visual,
+    .rb-about-purpose-panel,
+    .rb-about-difference-visual {
+        padding: 14px;
+    }
+
+    .rb-about-approach-grid,
+    .rb-about-community-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-about-approach-card,
+    .rb-about-community-card {
+        padding: 16px;
+    }
+
+    .rb-about-cta-inner {
+        gap: 18px;
+    }
+
+    .rb-about-cta-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rb-about-cta-actions .rb-about-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .rb-about-container {
+        width: calc(100% - 22px);
+    }
+
+    .rb-about-intro-content h1 {
+        font-size: 27px;
+    }
+
+    .rb-about-visual-card,
+    .rb-about-difference-box {
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-about">
+
+    <!-- 1. ABOUT INTRODUCTION -->
+    <section class="rb-about-intro">
+        <div class="rb-about-container rb-about-intro-grid">
+
+            <div class="rb-about-intro-content">
+                <span class="rb-about-label">ABOUT RBITEZONE</span>
+
+                <h1>
+                    Your Career Deserves
+                    <span>More Possibilities.</span>
+                </h1>
+
+                <p>
+                    RBiteZone is a professional platform designed to bring
+                    career opportunities, professional networking, and
+                    learning experiences together in one place.
+                </p>
+
+                <p>
+                    We bring professionals, recruiters, trainers, and
+                    organizations into a connected environment where people
+                    can discover opportunities, showcase their capabilities,
+                    build meaningful relationships, and continue growing.
+                </p>
+
+                <p>
+                    Whether you are taking your first career step, exploring
+                    your next opportunity, looking for talent, or sharing
+                    your knowledge, RBiteZone provides a space to move forward.
+                </p>
+
+                <a href="{% url 'core:job_list' %}" class="rb-about-btn">
+                    Explore Opportunities →
+                </a>
+            </div>
+
+            <div class="rb-about-intro-visual">
+                <div class="rb-about-visual-card">
+
+                    <div class="rb-about-visual-top">
+                        <div class="rb-about-mark">RB</div>
+                        <div>
+                            <strong>RBiteZone</strong>
+                            <small>Your Career. Your Network. Your Growth.</small>
+                        </div>
+                    </div>
+
+                    <div class="rb-about-visual-message">
+                        <h3>One connected space for your professional journey.</h3>
+                        <p>
+                            Discover opportunities, connect with people,
+                            develop your skills, and take your next step.
+                        </p>
+                    </div>
+
+                    <div class="rb-about-visual-pill-row">
+                        <span class="rb-about-visual-pill">Careers</span>
+                        <span class="rb-about-visual-pill">Networking</span>
+                        <span class="rb-about-visual-pill">Learning</span>
+                        <span class="rb-about-visual-pill">Growth</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 2. WHY RBITEZONE EXISTS -->
+    <section class="rb-about-section rb-about-purpose">
+        <div class="rb-about-container rb-about-purpose-grid">
+
+            <div class="rb-about-purpose-panel">
+                <small>OUR PURPOSE</small>
+                <h3>Bringing Professional Possibilities Closer.</h3>
+                <p>
+                    A career is built through more than applications.
+                    It grows through opportunities, relationships,
+                    knowledge, and continuous development.
+                </p>
+            </div>
+
+            <div class="rb-about-purpose-content">
+                <span class="rb-about-label">WHY RBITEZONE</span>
+
+                <h2>
+                    A Career Journey Is
+                    <span>More Than Finding a Job.</span>
+                </h2>
+
+                <p>
+                    Professional growth involves discovering the right
+                    opportunities, presenting your experience, connecting
+                    with the right people, and continuously improving your
+                    skills.
+                </p>
+
+                <p>
+                    RBiteZone brings these parts of the professional journey
+                    together. Instead of treating job searching, networking,
+                    and learning as separate activities, the platform
+                    connects them through a shared professional ecosystem.
+                </p>
+
+                <p>
+                    Our focus is to make it easier for people and organizations
+                    to find meaningful ways to connect, collaborate, and grow.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 3. OUR PLATFORM APPROACH -->
+    <section class="rb-about-section rb-about-approach">
+        <div class="rb-about-container">
+
+            <div class="rb-about-heading">
+                <span class="rb-about-label">THE RBITEZONE APPROACH</span>
+
+                <h2>
+                    Four Ways to
+                    <span>Move Forward.</span>
+                </h2>
+
+                <p>
+                    Every professional journey is different. RBiteZone
+                    brings together four important parts of that journey.
+                </p>
+            </div>
+
+            <div class="rb-about-approach-grid">
+
+                <div class="rb-about-approach-card">
+                    <div class="rb-about-approach-number">01</div>
+                    <div class="rb-about-approach-icon">⌕</div>
+                    <h3>Discover</h3>
+                    <p>
+                        Explore job opportunities, companies, professional
+                        profiles, and learning resources that support
+                        your next career move.
+                    </p>
+                </div>
+
+                <div class="rb-about-approach-card">
+                    <div class="rb-about-approach-number">02</div>
+                    <div class="rb-about-approach-icon">◎</div>
+                    <h3>Connect</h3>
+                    <p>
+                        Build professional relationships, connect with
+                        people in your industry, and participate in
+                        a professional community.
+                    </p>
+                </div>
+
+                <div class="rb-about-approach-card">
+                    <div class="rb-about-approach-number">03</div>
+                    <div class="rb-about-approach-icon">✦</div>
+                    <h3>Learn</h3>
+                    <p>
+                        Discover courses, explore trainers, and continue
+                        developing the knowledge and skills needed
+                        for professional growth.
+                    </p>
+                </div>
+
+                <div class="rb-about-approach-card">
+                    <div class="rb-about-approach-number">04</div>
+                    <div class="rb-about-approach-icon">↗</div>
+                    <h3>Grow</h3>
+                    <p>
+                        Showcase your expertise, pursue new opportunities,
+                        strengthen your network, and keep moving towards
+                        your career goals.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. OUR COMMUNITY -->
+    <section class="rb-about-section rb-about-community">
+        <div class="rb-about-container">
+
+            <div class="rb-about-heading">
+                <span class="rb-about-label">OUR COMMUNITY</span>
+
+                <h2>
+                    One Platform.
+                    <span>Different Professional Goals.</span>
+                </h2>
+
+                <p>
+                    RBiteZone brings together people and organizations
+                    with different goals, creating opportunities for
+                    professional interaction and growth.
+                </p>
+            </div>
+
+            <div class="rb-about-community-grid">
+
+                <div class="rb-about-community-card">
+                    <div class="rb-about-community-icon">♙</div>
+                    <div class="rb-about-community-body">
+                        <h3>Professionals</h3>
+                        <p>
+                            Create a professional identity, showcase
+                            skills and experience, discover job openings,
+                            connect with others, and explore learning
+                            opportunities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rb-about-community-card">
+                    <div class="rb-about-community-icon">⌕</div>
+                    <div class="rb-about-community-body">
+                        <h3>Recruiters & Employers</h3>
+                        <p>
+                            Build company profiles, publish job openings,
+                            discover professional talent, and manage
+                            recruitment activities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rb-about-community-card">
+                    <div class="rb-about-community-icon">✦</div>
+                    <div class="rb-about-community-body">
+                        <h3>Trainers</h3>
+                        <p>
+                            Share knowledge, create professional courses,
+                            and contribute to the learning and development
+                            of professionals.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rb-about-community-card">
+                    <div class="rb-about-community-icon">▦</div>
+                    <div class="rb-about-community-body">
+                        <h3>Organizations</h3>
+                        <p>
+                            Establish a professional presence, connect
+                            with talent, and participate in a platform
+                            focused on careers and professional development.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. WHAT MAKES RBITEZONE DIFFERENT -->
+    <section class="rb-about-section rb-about-difference">
+        <div class="rb-about-container rb-about-difference-grid">
+
+            <div class="rb-about-difference-content">
+                <span class="rb-about-label">A CONNECTED EXPERIENCE</span>
+
+                <h2>
+                    More Than Individual Tools.
+                    <span>A Connected Professional Ecosystem.</span>
+                </h2>
+
+                <p>
+                    Career opportunities, professional relationships,
+                    and skill development are closely connected.
+                    RBiteZone brings these experiences together so
+                    users can engage with different aspects of their
+                    professional journey from one platform.
+                </p>
+
+                <ul class="rb-about-check-list">
+                    <li>Job discovery and application management.</li>
+                    <li>Professional profiles and career presentation.</li>
+                    <li>Networking, connections, and community updates.</li>
+                    <li>Company profiles and recruiter workspaces.</li>
+                    <li>Courses, trainers, and learning experiences.</li>
+                    <li>Professional growth and profile insights.</li>
+                </ul>
+            </div>
+
+            <div class="rb-about-difference-visual">
+                <div class="rb-about-difference-box">
+                    <h3>Connected Professional Journey</h3>
+
+                    <div class="rb-about-difference-item">
+                        <span>01</span>
+                        <strong>Professional Identity</strong>
+                    </div>
+
+                    <div class="rb-about-difference-item">
+                        <span>02</span>
+                        <strong>Career Opportunities</strong>
+                    </div>
+
+                    <div class="rb-about-difference-item">
+                        <span>03</span>
+                        <strong>Professional Connections</strong>
+                    </div>
+
+                    <div class="rb-about-difference-item">
+                        <span>04</span>
+                        <strong>Learning & Development</strong>
+                    </div>
+
+                    <div class="rb-about-difference-item">
+                        <span>05</span>
+                        <strong>Career Growth</strong>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 6. OUR VISION -->
+    <section class="rb-about-section rb-about-vision">
+        <div class="rb-about-container">
+
+            <div class="rb-about-vision-inner">
+                <span class="rb-about-label">OUR VISION</span>
+
+                <h2>
+                    Building a More
+                    <span>Connected Professional Future.</span>
+                </h2>
+
+                <p>
+                    We envision RBiteZone as a professional ecosystem
+                    where people can discover opportunities, build
+                    meaningful connections, share knowledge, and
+                    continuously develop their capabilities.
+                    Our direction is to bring career growth, recruitment,
+                    networking, and learning closer together through
+                    one connected platform.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 7. FINAL CTA -->
+    <section class="rb-about-cta">
+        <div class="rb-about-container rb-about-cta-inner">
+
+            <div class="rb-about-cta-content">
+                <small>BE PART OF RBITEZONE</small>
+
+                <h2>
+                    Your Next Chapter Starts
+                    <span>with a Connection.</span>
+                </h2>
+
+                <p>
+                    Discover opportunities, build your professional
+                    network, share knowledge, and take the next step
+                    in your professional journey with RBiteZone.
+                </p>
+            </div>
+
+            <div class="rb-about-cta-actions">
+                <a href="{% url 'core:register_professional' %}"
+                   class="rb-about-btn">
+                    Join RBiteZone →
+                </a>
+
+                <a href="{% url 'core:job_list' %}"
+                   class="rb-about-cta-secondary">
+                    Explore Opportunities
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+{% endblock %}

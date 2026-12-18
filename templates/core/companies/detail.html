@@ -1,0 +1,1555 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}{{ company.name }} | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --co-primary: #123B78;
+    --co-dark: #092B59;
+    --co-blue: #0876C9;
+    --co-orange: #FF8500;
+    --co-bg: #F3F6FB;
+    --co-light: #EAF2FC;
+    --co-text: #26364A;
+    --co-muted: #718096;
+    --co-border: #E3EAF2;
+    --co-green: #078451;
+}
+
+.company-detail-page,
+.company-detail-page * {
+    box-sizing: border-box;
+}
+
+.company-detail-page {
+    min-height: 100vh;
+    padding: 24px 0 50px;
+    background: var(--co-bg);
+    color: var(--co-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.company-detail-page a {
+    text-decoration: none;
+}
+
+.co-container {
+    width: min(1180px, calc(100% - 36px));
+    margin: auto;
+}
+
+/* Breadcrumb */
+
+.co-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: var(--co-muted);
+    font-size: 12px;
+}
+
+.co-breadcrumb a {
+    color: var(--co-blue);
+    font-weight: 750;
+}
+
+.co-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Company header */
+
+.co-profile-card {
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid var(--co-border);
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(18,59,120,.05);
+}
+
+.co-cover {
+    height: 215px;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(255,255,255,.23), transparent 25%),
+        radial-gradient(circle at 15% 100%, rgba(255,133,0,.3), transparent 30%),
+        linear-gradient(120deg, #092B59, #0876C9 68%, #123B78);
+}
+
+.co-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(5,30,65,.12), transparent);
+    pointer-events: none;
+}
+
+.co-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.co-cover-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.85);
+    font-size: 17px;
+    font-weight: 850;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.co-profile-content {
+    padding: 0 28px 24px;
+    position: relative;
+}
+
+.co-profile-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: -52px;
+}
+
+.co-identity {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    min-width: 0;
+}
+
+.co-logo {
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 5px solid #fff;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 17px rgba(18,59,120,.12);
+    position: relative;
+    z-index: 1;
+}
+
+.co-logo img {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    object-fit: contain;
+}
+
+.co-logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: var(--co-light);
+    color: var(--co-primary);
+    font-size: 40px;
+    font-weight: 900;
+}
+
+.co-company-heading {
+    min-width: 0;
+    padding-bottom: 5px;
+}
+
+.co-company-heading h1 {
+    margin: 0 0 5px;
+    color: var(--co-dark);
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.25;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.co-tagline {
+    margin: 0 0 10px;
+    color: #617087;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.co-company-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    color: var(--co-muted);
+    font-size: 11px;
+}
+
+.co-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--co-green);
+    font-weight: 800;
+}
+
+.co-verified-icon {
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #E1F5E9;
+    font-size: 11px;
+}
+
+.co-profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-bottom: 5px;
+}
+
+.co-btn {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.co-btn-primary {
+    background: var(--co-primary);
+    color: #fff;
+}
+
+.co-btn-primary:hover {
+    background: var(--co-dark);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.co-btn-outline {
+    border-color: #C9D9EA;
+    background: #fff;
+    color: var(--co-primary);
+}
+
+.co-btn-outline:hover {
+    background: var(--co-light);
+    color: var(--co-primary);
+}
+
+.co-btn-follow {
+    min-width: 125px;
+}
+
+.co-btn-follow.is-following {
+    background: #fff;
+    color: var(--co-primary);
+    border-color: #C9D9EA;
+}
+
+/* Membership */
+
+.co-membership-notice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 12px 15px;
+    margin-top: 20px;
+    border: 1px solid #D4E8F8;
+    border-radius: 10px;
+    background: #F1F7FD;
+    color: var(--co-primary);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.co-membership-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.co-membership-actions a {
+    padding: 9px 12px;
+    border: 1px solid var(--co-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--co-blue);
+    font-size: 11px;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.co-membership-actions a:hover {
+    border-color: #BBD3EC;
+    background: var(--co-light);
+}
+
+.co-join-box {
+    padding: 17px;
+    margin-top: 19px;
+    border: 1px solid #DCE8F5;
+    border-radius: 12px;
+    background: #F8FAFD;
+}
+
+.co-join-box h3,
+.co-composer h3 {
+    margin: 0 0 7px;
+    color: var(--co-primary);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.co-join-box p {
+    margin: 0 0 13px;
+    color: var(--co-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.co-pending {
+    padding: 13px 15px;
+    margin-top: 18px;
+    border: 1px solid #F0DDB9;
+    border-radius: 9px;
+    background: #FFF8EB;
+    color: #93600B;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Forms */
+
+.co-join-box textarea,
+.co-composer textarea {
+    width: 100%;
+    min-height: 85px;
+    padding: 12px;
+    border: 1px solid #DCE4EF;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: var(--co-text);
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+}
+
+.co-join-box textarea:focus,
+.co-composer textarea:focus {
+    border-color: var(--co-blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.08);
+}
+
+/* Navigation */
+
+.co-nav {
+    position: sticky;
+    top: 72px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 8px;
+    margin-bottom: 19px;
+    border: 1px solid var(--co-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(18,59,120,.04);
+    scrollbar-width: thin;
+}
+
+.co-nav a {
+    flex-shrink: 0;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: #64748B;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.co-nav a:hover {
+    background: var(--co-light);
+    color: var(--co-primary);
+}
+
+/* Main layout */
+
+.co-content-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 285px;
+    align-items: start;
+    gap: 19px;
+}
+
+.co-main-column {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.co-sidebar {
+    position: sticky;
+    top: 130px;
+    display: grid;
+    gap: 15px;
+}
+
+/* Cards */
+
+.co-card,
+.co-side-card {
+    padding: 22px;
+    border: 1px solid var(--co-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(18,59,120,.035);
+}
+
+.co-card {
+    scroll-margin-top: 145px;
+}
+
+.co-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.co-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--co-primary);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.co-section-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--co-light);
+    color: var(--co-blue);
+    font-size: 16px;
+}
+
+.co-section-action {
+    color: var(--co-blue);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.co-section-action:hover {
+    text-decoration: underline;
+}
+
+.co-description {
+    color: #5E6D80;
+    font-size: 12px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.co-description p {
+    margin: 0 0 12px;
+}
+
+.co-description p:last-child {
+    margin-bottom: 0;
+}
+
+.co-description a {
+    color: var(--co-blue);
+}
+
+/* Company details */
+
+.co-about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+    margin-top: 19px;
+}
+
+.co-about-item {
+    padding: 13px;
+    border: 1px solid #E9EEF5;
+    border-radius: 10px;
+    background: #FAFBFD;
+}
+
+.co-about-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--co-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+
+.co-about-value {
+    color: var(--co-primary);
+    font-size: 12px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.co-website-link {
+    display: inline-flex;
+    margin-top: 16px;
+    color: var(--co-blue);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.co-website-link:hover {
+    text-decoration: underline;
+}
+
+/* Composer */
+
+.co-composer {
+    padding: 16px;
+    margin-bottom: 18px;
+    border: 1px solid #E0E9F3;
+    border-radius: 12px;
+    background: #F8FAFD;
+}
+
+.co-composer textarea {
+    min-height: 95px;
+}
+
+.co-composer-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.co-file-input {
+    max-width: 100%;
+    color: var(--co-muted);
+    font-size: 11px;
+}
+
+/* Posts */
+
+.co-post-list {
+    display: grid;
+    gap: 14px;
+}
+
+/* Jobs */
+
+.co-job-list {
+    display: grid;
+    gap: 11px;
+}
+
+.co-job-card {
+    padding: 17px;
+    border: 1px solid #E7EDF5;
+    border-radius: 11px;
+    background: #fff;
+    transition: .2s ease;
+}
+
+.co-job-card:hover {
+    border-color: #B9D1EC;
+    background: #FBFDFF;
+    transform: translateY(-2px);
+}
+
+.co-job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.co-job-title {
+    margin: 0 0 8px;
+    color: var(--co-primary);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.co-job-title a {
+    color: inherit;
+}
+
+.co-job-title a:hover {
+    color: var(--co-blue);
+}
+
+.co-job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 13px;
+    color: var(--co-muted);
+    font-size: 10px;
+}
+
+.co-job-view {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border: 1px solid #CAD9EA;
+    border-radius: 8px;
+    color: var(--co-primary);
+    font-size: 10px;
+    font-weight: 850;
+    transition: .2s;
+}
+
+.co-job-view:hover {
+    background: var(--co-light);
+}
+
+/* People */
+
+.co-people-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.co-person-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+    border: 1px solid #E8EDF4;
+    border-radius: 11px;
+    background: #fff;
+    transition: .2s;
+}
+
+.co-person-card:hover {
+    border-color: #B9D1EC;
+    background: #FBFDFF;
+}
+
+.co-person-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--co-light);
+    color: var(--co-primary);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.co-person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.co-person-name {
+    display: block;
+    color: var(--co-primary);
+    font-size: 11px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.co-person-role {
+    margin-top: 4px;
+    color: var(--co-muted);
+    font-size: 10px;
+}
+
+.co-person-link {
+    flex-shrink: 0;
+    color: var(--co-blue);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* Sidebar */
+
+.co-side-card {
+    padding: 19px;
+}
+
+.co-side-card h3 {
+    margin: 0 0 16px;
+    color: var(--co-primary);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.co-stat-list {
+    display: grid;
+    gap: 14px;
+}
+
+.co-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.co-stat-label {
+    color: var(--co-muted);
+}
+
+.co-stat-value {
+    color: var(--co-primary);
+    font-weight: 850;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.co-side-divider {
+    height: 1px;
+    margin: 15px 0;
+    background: #EDF0F5;
+}
+
+.co-verified-panel {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 13px;
+    border: 1px solid #CDEDDD;
+    border-radius: 10px;
+    background: #F0FBF5;
+}
+
+.co-verified-panel-icon {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #DDF4E7;
+    color: var(--co-green);
+    font-size: 14px;
+}
+
+.co-verified-panel strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--co-green);
+    font-size: 11px;
+}
+
+.co-verified-panel p {
+    margin: 0;
+    color: #5B7D69;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.co-quick-link {
+    display: block;
+    color: var(--co-blue);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.co-quick-link:hover {
+    color: var(--co-orange);
+}
+
+/* Empty states */
+
+.co-empty {
+    padding: 32px 17px;
+    border: 1px dashed #D6E0EB;
+    border-radius: 11px;
+    background: #FAFBFD;
+    text-align: center;
+}
+
+.co-empty-icon {
+    margin-bottom: 9px;
+    font-size: 27px;
+}
+
+.co-empty h3 {
+    margin: 0 0 6px;
+    color: var(--co-primary);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.co-empty p {
+    margin: 0;
+    color: var(--co-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.co-empty a {
+    color: var(--co-blue);
+    font-weight: 800;
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+    .co-content-layout {
+        grid-template-columns: minmax(0, 1fr) 245px;
+        gap: 13px;
+    }
+
+    .co-profile-content {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .co-card {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 720px) {
+    .company-detail-page {
+        padding-top: 17px;
+    }
+
+    .co-container {
+        width: calc(100% - 26px);
+    }
+
+    .co-cover {
+        height: 165px;
+    }
+
+    .co-profile-content {
+        padding: 0 16px 19px;
+    }
+
+    .co-profile-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-top: -42px;
+    }
+
+    .co-identity {
+        gap: 12px;
+    }
+
+    .co-logo {
+        width: 88px;
+        height: 88px;
+    }
+
+    .co-logo-fallback {
+        font-size: 30px;
+    }
+
+    .co-company-heading h1 {
+        font-size: 21px;
+    }
+
+    .co-profile-actions {
+        width: 100%;
+    }
+
+    .co-profile-actions form {
+        flex: 1;
+    }
+
+    .co-profile-actions .co-btn {
+        width: 100%;
+    }
+
+    .co-nav {
+        top: 65px;
+    }
+
+    .co-content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .co-sidebar {
+        position: static;
+        grid-row: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .co-people-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .co-job-top {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 460px) {
+    .co-identity {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .co-profile-main {
+        margin-top: -37px;
+    }
+
+    .co-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .co-about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .co-composer-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .co-composer-footer .co-btn {
+        width: 100%;
+    }
+
+    .co-section-heading {
+        align-items: flex-start;
+    }
+
+    .co-card {
+        padding: 16px;
+    }
+
+    .co-section-title {
+        font-size: 14px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="company-detail-page">
+<div class="co-container">
+
+    <!-- Breadcrumb -->
+    <nav class="co-breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'core:company_directory' %}">Discover Companies</a>
+        <span>›</span>
+        <span>{{ company.name }}</span>
+    </nav>
+
+    <!-- Company Header -->
+    <section class="co-profile-card">
+
+        <div class="co-cover">
+            {% if company.cover_image %}
+                <img src="{{ company.cover_image.url }}"
+                     alt="{{ company.name }} cover image">
+            {% else %}
+                <div class="co-cover-placeholder">{{ company.name }}</div>
+            {% endif %}
+        </div>
+
+        <div class="co-profile-content">
+
+            <div class="co-profile-main">
+
+                <div class="co-identity">
+
+                    <div class="co-logo">
+                        {% if company.logo %}
+                            <img src="{{ company.logo.url }}"
+                                 alt="{{ company.name }} logo">
+                        {% else %}
+                            <div class="co-logo-fallback">
+                                {{ company.name|first|upper }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="co-company-heading">
+                        <h1>{{ company.name }}</h1>
+
+                        {% if company.tagline %}
+                            <p class="co-tagline">{{ company.tagline }}</p>
+                        {% endif %}
+
+                        <div class="co-company-meta">
+
+                            {% if company.industry %}
+                                <span>{{ company.industry }}</span>
+                            {% endif %}
+
+                            {% if company.headquarters %}
+                                <span>📍 {{ company.headquarters }}</span>
+                            {% endif %}
+
+                            <span>👥 {{ company.followers.count }} followers</span>
+                            <span>💼 {{ jobs.count }} active jobs</span>
+
+                            {% if company.is_verified %}
+                                <span class="co-verified">
+                                    <span class="co-verified-icon">✓</span>
+                                    Verified company
+                                </span>
+                            {% endif %}
+
+                        </div>
+                    </div>
+                </div>
+
+                {% if user.is_authenticated %}
+                    <div class="co-profile-actions">
+                        <form method="post"
+                              action="{% url 'core:company_follow_toggle' company.slug %}">
+                            {% csrf_token %}
+
+                            <input type="hidden"
+                                   name="next"
+                                   value="{{ request.get_full_path }}">
+
+                            <button type="submit"
+                                    class="co-btn co-btn-primary co-btn-follow {% if is_following_company %}is-following{% endif %}">
+                                {% if is_following_company %}
+                                    ✓ Following
+                                {% else %}
+                                    ＋ Follow
+                                {% endif %}
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- Membership Information -->
+            {% if membership %}
+                <div class="co-membership-notice">
+                    <span>✓</span>
+                    You are a member of {{ company.name }} as
+                    {{ membership.get_role_display }}.
+                </div>
+
+                <div class="co-membership-actions">
+
+                    {% if membership.role == "ADMIN" or membership.can_edit_company %}
+                        <a href="{% url 'core:company_edit' company.slug %}">
+                            ✎ Edit Company Page
+                        </a>
+                    {% endif %}
+
+                    {% if membership.role == "ADMIN" or membership.can_manage_members %}
+                        <a href="{% url 'core:company_members' company.slug %}">
+                            👥 Manage Members
+                        </a>
+
+                        <a href="{% url 'core:company_invite_member' company.slug %}">
+                            ＋ Invite Recruiter
+                        </a>
+
+                        <a href="{% url 'core:company_join_requests' company.slug %}">
+                            Join Requests
+                        </a>
+                    {% endif %}
+
+                    {% if membership.role == "ADMIN" or membership.can_manage_jobs %}
+                        <a href="{% url 'core:company_jobs' company.slug %}">
+                            💼 Manage Jobs
+                        </a>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+            <!-- Recruiter Join Request -->
+            {% if not membership and user.is_authenticated and user.role == "RECRUITER" %}
+
+                {% if join_request %}
+                    <div class="co-pending">
+                        ⏳ Your request to join this company is pending approval.
+                    </div>
+                {% else %}
+                    <div class="co-join-box">
+                        <h3>Want to join this company?</h3>
+                        <p>
+                            Send a request to become a member of
+                            {{ company.name }}.
+                        </p>
+
+                        <form method="post"
+                              action="{% url 'core:company_request_join' company.slug %}">
+                            {% csrf_token %}
+
+                            <label for="join-message"
+                                   style="display:block;margin-bottom:8px;font-size:11px;font-weight:750;color:#36465C;">
+                                Your message (optional)
+                            </label>
+
+                            <textarea name="message"
+                                      id="join-message"
+                                      placeholder="Introduce yourself and explain why you want to join this company."></textarea>
+
+                            <button type="submit"
+                                    class="co-btn co-btn-primary"
+                                    style="margin-top:12px;">
+                                Request to Join →
+                            </button>
+                        </form>
+                    </div>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- Section Navigation -->
+    <nav class="co-nav" aria-label="Company sections">
+        <a href="#overview">Overview</a>
+        <a href="#about">About</a>
+        <a href="#company-posts">Posts</a>
+        <a href="#company-jobs">Jobs</a>
+        <a href="#company-people">People</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="co-content-layout">
+
+        <main class="co-main-column">
+
+            <!-- Overview -->
+            <section id="overview" class="co-card">
+
+                <div class="co-section-heading">
+                    <h2 class="co-section-title">
+                        <span class="co-section-icon">▦</span>
+                        Company Overview
+                    </h2>
+                </div>
+
+                <div class="co-description">
+                    {{ company.description|default:"Company information will be updated soon."|linebreaks }}
+                </div>
+
+                <div class="co-about-grid">
+
+                    <div class="co-about-item">
+                        <span class="co-about-label">Industry</span>
+                        <span class="co-about-value">
+                            {{ company.industry|default:"Not specified" }}
+                        </span>
+                    </div>
+
+                    <div class="co-about-item">
+                        <span class="co-about-label">Company Size</span>
+                        <span class="co-about-value">
+                            {{ company.company_size|default:"Not specified" }}
+                        </span>
+                    </div>
+
+                    <div class="co-about-item">
+                        <span class="co-about-label">Headquarters</span>
+                        <span class="co-about-value">
+                            {{ company.headquarters|default:"Not specified" }}
+                        </span>
+                    </div>
+
+                    {% if company.founded_year %}
+                        <div class="co-about-item">
+                            <span class="co-about-label">Founded</span>
+                            <span class="co-about-value">
+                                {{ company.founded_year }}
+                            </span>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                {% if company.website %}
+                    <a href="{{ company.website }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="co-website-link">
+                        🌐 Visit Company Website ↗
+                    </a>
+                {% endif %}
+
+            </section>
+
+            <!-- About -->
+            <section id="about" class="co-card">
+
+                <div class="co-section-heading">
+                    <h2 class="co-section-title">
+                        <span class="co-section-icon">ⓘ</span>
+                        About {{ company.name }}
+                    </h2>
+                </div>
+
+                <div class="co-description">
+                    {{ company.description|default:"No company description has been added yet."|linebreaks }}
+                </div>
+
+            </section>
+
+            <!-- Company Posts -->
+            <section id="company-posts" class="co-card">
+
+                <div class="co-section-heading">
+                    <h2 class="co-section-title">
+                        <span class="co-section-icon">▤</span>
+                        Company Posts
+                    </h2>
+
+                    {% if membership and membership.is_active %}
+                        <a class="co-section-action"
+                           href="{% url 'core:feed_home' %}">
+                            Open Feed →
+                        </a>
+                    {% endif %}
+                </div>
+
+                <!-- Publish Company Update -->
+                {% if user.is_authenticated %}
+                    {% if membership and membership.is_active and membership.can_manage_jobs %}
+
+                        <div class="co-composer">
+                            <h3>Publish a company update</h3>
+
+                            <form method="post"
+                                  action="{% url 'core:feed_post_create' %}"
+                                  enctype="multipart/form-data">
+
+                                {% csrf_token %}
+
+                                <input type="hidden"
+                                       name="company_id"
+                                       value="{{ company.id }}">
+
+                                <input type="hidden"
+                                       name="next"
+                                       value="{{ request.get_full_path }}#company-posts">
+
+                                <textarea name="content"
+                                          maxlength="5000"
+                                          rows="3"
+                                          placeholder="Share company news, achievements or updates"></textarea>
+
+                                <div class="co-composer-footer">
+                                    <input class="co-file-input"
+                                           type="file"
+                                           name="image"
+                                           accept="image/*">
+
+                                    <button type="submit"
+                                            class="co-btn co-btn-primary">
+                                        Publish as {{ company.name }} →
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+
+                    {% endif %}
+                {% endif %}
+
+                <!-- Posts List -->
+                <div class="co-post-list">
+
+                    {% for post in company_posts %}
+                        {% include "core/feed/_post_card.html" with post=post %}
+                    {% empty %}
+                        <div class="co-empty">
+                            <div class="co-empty-icon">📰</div>
+                            <h3>No company updates yet</h3>
+                            <p>
+                                This company hasn't published any posts.
+                                Check back later for updates and announcements.
+                            </p>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <!-- Company Jobs -->
+            <section id="company-jobs" class="co-card">
+
+                <div class="co-section-heading">
+                    <h2 class="co-section-title">
+                        <span class="co-section-icon">💼</span>
+                        Open Positions
+                    </h2>
+
+                    {% if membership and membership.is_active and membership.can_manage_jobs %}
+                        <a class="co-section-action"
+                           href="{% url 'core:company_jobs' company.slug %}">
+                            Manage Jobs →
+                        </a>
+                    {% endif %}
+                </div>
+
+                <div class="co-job-list">
+
+                    {% for job in jobs %}
+                        <article class="co-job-card">
+
+                            <div class="co-job-top">
+
+                                <div>
+                                    <h3 class="co-job-title">
+                                        <a href="{% url 'core:job_detail' job.slug %}">
+                                            {{ job.title }}
+                                        </a>
+                                    </h3>
+
+                                    <div class="co-job-meta">
+                                        <span>💼 {{ job.get_employment_type_display }}</span>
+                                        <span>🏢 {{ job.get_work_mode_display }}</span>
+                                        <span>📍 {{ job.location }}</span>
+                                    </div>
+                                </div>
+
+                                <a class="co-job-view"
+                                   href="{% url 'core:job_detail' job.slug %}">
+                                    View Job →
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+                        <div class="co-empty">
+                            <div class="co-empty-icon">💼</div>
+                            <h3>No open positions</h3>
+                            <p>
+                                This company currently has no published
+                                job openings. Check back for future opportunities.
+                            </p>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <!-- Company People -->
+            <section id="company-people" class="co-card">
+
+                <div class="co-section-heading">
+                    <h2 class="co-section-title">
+                        <span class="co-section-icon">♙</span>
+                        People at {{ company.name }}
+                    </h2>
+                </div>
+
+                <div class="co-people-grid">
+
+                    {% for member in company_members %}
+                        <article class="co-person-card">
+
+                            <div class="co-person-avatar">
+                                {{ member.user.username|first|upper }}
+                            </div>
+
+                            <div class="co-person-info">
+                                <a class="co-person-name"
+                                   href="{% url 'core:public_profile' member.user.username %}">
+                                    {{ member.user.get_full_name|default:member.user.username }}
+                                </a>
+
+                                <div class="co-person-role">
+                                    {{ member.get_role_display }}
+                                </div>
+                            </div>
+
+                            <a class="co-person-link"
+                               href="{% url 'core:public_profile' member.user.username %}">
+                                View →
+                            </a>
+
+                        </article>
+
+                    {% empty %}
+                        <div class="co-empty" style="grid-column:1/-1;">
+                            <div class="co-empty-icon">👥</div>
+                            <h3>No visible members yet</h3>
+                            <p>
+                                There are no publicly visible company
+                                members to display.
+                            </p>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="co-sidebar">
+
+            <!-- Company Statistics -->
+            <section class="co-side-card">
+
+                <h3>Company at a Glance</h3>
+
+                <div class="co-stat-list">
+
+                    <div class="co-stat">
+                        <span class="co-stat-label">Followers</span>
+                        <span class="co-stat-value">
+                            {{ company.followers.count }}
+                        </span>
+                    </div>
+
+                    <div class="co-stat">
+                        <span class="co-stat-label">Active Jobs</span>
+                        <span class="co-stat-value">
+                            {{ jobs.count }}
+                        </span>
+                    </div>
+
+                    <div class="co-stat">
+                        <span class="co-stat-label">Company Members</span>
+                        <span class="co-stat-value">
+                            {{ company_members|length }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="co-side-divider"></div>
+
+                {% if company.is_verified %}
+                    <div class="co-verified-panel">
+                        <div class="co-verified-panel-icon">✓</div>
+                        <div>
+                            <strong>Verified Company</strong>
+                            <p>
+                                This company has been verified on RBiteZone.
+                            </p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p style="margin:0;color:var(--co-muted);font-size:11px;line-height:1.7;">
+                        This company has not yet received verified status.
+                    </p>
+                {% endif %}
+
+            </section>
+
+            <!-- Company Details -->
+            <section class="co-side-card">
+
+                <h3>Company Details</h3>
+
+                <div class="co-stat-list">
+
+                    <div>
+                        <div class="co-stat-label">Industry</div>
+                        <div class="co-stat-value" style="margin-top:4px;">
+                            {{ company.industry|default:"Not specified" }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="co-stat-label">Headquarters</div>
+                        <div class="co-stat-value" style="margin-top:4px;">
+                            {{ company.headquarters|default:"Not specified" }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="co-stat-label">Company Size</div>
+                        <div class="co-stat-value" style="margin-top:4px;">
+                            {{ company.company_size|default:"Not specified" }}
+                        </div>
+                    </div>
+
+                    {% if company.founded_year %}
+                        <div>
+                            <div class="co-stat-label">Founded</div>
+                            <div class="co-stat-value" style="margin-top:4px;">
+                                {{ company.founded_year }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+            <!-- Quick Links -->
+            <section class="co-side-card">
+
+                <h3>Explore {{ company.name }}</h3>
+
+                <div class="co-stat-list">
+                    <a class="co-quick-link" href="#overview">
+                        Company Overview →
+                    </a>
+
+                    <a class="co-quick-link" href="#company-posts">
+                        Company Updates →
+                    </a>
+
+                    <a class="co-quick-link" href="#company-jobs">
+                        Career Opportunities →
+                    </a>
+
+                    <a class="co-quick-link" href="#company-people">
+                        Meet the Team →
+                    </a>
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

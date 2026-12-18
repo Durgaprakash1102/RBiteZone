@@ -1,0 +1,24 @@
+
+{% extends "core/base.html" %}
+{% block content %}
+<div class="page-container">
+  <h1>Join requests — {{ company.name }}</h1>
+  {% for item in join_requests %}
+    <article class="card">
+      <h3>{{ item.user.get_full_name|default:item.user.username }}</h3>
+      <p>{{ item.user.email }}</p>
+      <p>{{ item.message }}</p>
+      <form method="post" action="{% url 'core:company_review_join_request' company.slug item.id 'approve' %}">
+        {% csrf_token %}
+        <button type="submit">Approve</button>
+      </form>
+      <form method="post" action="{% url 'core:company_review_join_request' company.slug item.id 'reject' %}">
+        {% csrf_token %}
+        <button type="submit">Reject</button>
+      </form>
+    </article>
+  {% empty %}
+    <p>No pending requests.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,533 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}My Resumes | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    .rb-resume-page {
+        min-height: calc(100vh - 70px);
+        padding: 30px 22px 45px;
+        background: #F5F7FB;
+    }
+
+    .rb-resume-container {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .rb-resume-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 26px;
+    }
+
+    .rb-resume-heading h1 {
+        margin: 0 0 7px;
+        color: #123B78;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .rb-resume-heading p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .rb-resume-heading-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .rb-resume-count {
+        padding: 8px 13px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    /* BUTTONS */
+
+    .rb-primary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 40px;
+        padding: 10px 17px;
+        color: #FFFFFF;
+        background: #123B78;
+        border: 1px solid #123B78;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .rb-primary-btn:hover {
+        color: #FFFFFF;
+        background: #0876C9;
+        border-color: #0876C9;
+    }
+
+    /* GRID */
+
+    .rb-resume-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 19px;
+    }
+
+    /* RESUME CARD */
+
+    .rb-resume-card {
+        min-width: 0;
+        padding: 21px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 14px;
+        box-shadow: 0 3px 14px rgba(15, 35, 70, .045);
+        transition: .22s ease;
+    }
+
+    .rb-resume-card:hover {
+        transform: translateY(-3px);
+        border-color: #C9DDF3;
+        box-shadow: 0 9px 23px rgba(18, 59, 120, .08);
+    }
+
+    .rb-resume-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    /* RESUME ICON */
+
+    .rb-resume-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 58px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border: 1px solid #D5E8FA;
+        border-radius: 9px;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        position: relative;
+    }
+
+    .rb-resume-icon::after {
+        content: "";
+        position: absolute;
+        bottom: 12px;
+        left: 11px;
+        width: 28px;
+        height: 2px;
+        background: #A7CBEA;
+        box-shadow: 0 -6px #A7CBEA, 0 -12px #A7CBEA;
+    }
+
+    /* DEFAULT BADGE */
+
+    .rb-default-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 10px;
+        color: #16834A;
+        background: #E9F8EF;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .rb-default-label span {
+        font-size: 12px;
+    }
+
+    /* RESUME DETAILS */
+
+    .rb-resume-card h2 {
+        margin: 0 0 7px;
+        color: #123B78;
+        font-size: 16px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .rb-resume-template {
+        margin: 0 0 13px;
+        color: #64748B;
+        font-size: 12px;
+    }
+
+    .rb-resume-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #94A3B8;
+        font-size: 10px;
+    }
+
+    .rb-resume-divider {
+        height: 1px;
+        margin: 17px 0;
+        background: #EEF1F5;
+    }
+
+    /* PRIMARY ACTIONS */
+
+    .rb-resume-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .rb-resume-actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 35px;
+        padding: 7px 8px;
+        color: #123B78;
+        background: #F1F6FC;
+        border: 1px solid #E0EAF5;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .rb-resume-actions a:hover {
+        color: #FFFFFF;
+        background: #0876C9;
+        border-color: #0876C9;
+    }
+
+    .rb-resume-actions a:last-child {
+        color: #FFFFFF;
+        background: #123B78;
+        border-color: #123B78;
+    }
+
+    .rb-resume-actions a:last-child:hover {
+        background: #0876C9;
+        border-color: #0876C9;
+    }
+
+    /* SECONDARY ACTIONS */
+
+    .rb-resume-secondary-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 12px;
+    }
+
+    .rb-resume-secondary-actions form {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .rb-resume-secondary-actions button {
+        width: 100%;
+        min-height: 33px;
+        padding: 7px 8px;
+        color: #475569;
+        background: #FFFFFF;
+        border: 1px solid #DCE4EF;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .rb-resume-secondary-actions button:hover {
+        color: #0876C9;
+        background: #EAF4FF;
+        border-color: #C6DDF5;
+    }
+
+    .rb-resume-secondary-actions .rb-delete-action {
+        color: #B42318;
+        background: #FFF5F4;
+        border-color: #F4C7C3;
+    }
+
+    .rb-resume-secondary-actions .rb-delete-action:hover {
+        color: #FFFFFF;
+        background: #B42318;
+        border-color: #B42318;
+    }
+
+    /* EMPTY STATE */
+
+    .rb-resume-empty {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 380px;
+        padding: 40px 20px;
+        background: #FFFFFF;
+        border: 1px dashed #CBD5E1;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .rb-resume-empty .rb-resume-icon {
+        width: 72px;
+        height: 80px;
+        margin-bottom: 18px;
+        font-size: 22px;
+    }
+
+    .rb-resume-empty h2 {
+        margin: 0 0 8px;
+        color: #123B78;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .rb-resume-empty p {
+        margin: 0 0 20px;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+        .rb-resume-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 650px) {
+        .rb-resume-page {
+            padding: 21px 12px 35px;
+        }
+
+        .rb-resume-heading h1 {
+            font-size: 23px;
+        }
+
+        .rb-resume-heading-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .rb-resume-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .rb-resume-card {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="rb-resume-page">
+
+    <div class="rb-resume-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="rb-resume-heading">
+
+            <div>
+                <h1>My Resumes</h1>
+                <p>Create, customize and manage your professional resumes.</p>
+            </div>
+
+            <div class="rb-resume-heading-actions">
+
+                <span class="rb-resume-count">
+                    {{ resumes|length }} Resumes
+                </span>
+
+                <a href="{% url 'core:resume_create' %}"
+                   class="rb-primary-btn">
+                    + Create Resume
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESUME GRID -->
+
+        <div class="rb-resume-grid">
+
+            {% for resume in resumes %}
+
+                <article class="rb-resume-card">
+
+                    <!-- CARD HEADER -->
+
+                    <div class="rb-resume-card-top">
+
+                        <div class="rb-resume-icon">
+                            CV
+                        </div>
+
+                        {% if resume.is_default %}
+
+                            <span class="rb-default-label">
+                                <span>✓</span>
+                                Default Resume
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- RESUME DETAILS -->
+
+                    <h2>{{ resume.title }}</h2>
+
+                    <p class="rb-resume-template">
+                        {{ resume.get_template_display }} Template
+                    </p>
+
+                    <span class="rb-resume-date">
+                        Updated {{ resume.updated_at|date:"d M Y" }}
+                    </span>
+
+
+                    <div class="rb-resume-divider"></div>
+
+
+                    <!-- PRIMARY ACTIONS -->
+
+                    <div class="rb-resume-actions">
+
+                        <a href="{% url 'core:resume_edit' resume.pk %}">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'core:resume_preview' resume.pk %}">
+                            Preview
+                        </a>
+
+                        <a href="{% url 'core:resume_download' resume.pk %}">
+                            PDF ↓
+                        </a>
+
+                    </div>
+
+
+                    <!-- SECONDARY ACTIONS -->
+
+                    <div class="rb-resume-secondary-actions">
+
+                        {% if not resume.is_default %}
+
+                            <form method="post"
+                                  action="{% url 'core:resume_set_default' resume.pk %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit">
+                                    Set Default
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+
+                        <form method="post"
+                              action="{% url 'core:resume_duplicate' resume.pk %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit">
+                                Duplicate
+                            </button>
+
+                        </form>
+
+
+                        <form method="post"
+                              action="{% url 'core:resume_delete' resume.pk %}"
+                              onsubmit="return confirm('Delete this resume permanently?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="rb-delete-action">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+
+            {% empty %}
+
+
+                <!-- EMPTY STATE -->
+
+                <div class="rb-resume-empty">
+
+                    <div class="rb-resume-icon">
+                        CV
+                    </div>
+
+                    <h2>No resumes created yet</h2>
+
+                    <p>
+                        Build your professional resume and showcase your
+                        skills, experience, education and achievements.
+                    </p>
+
+                    <a href="{% url 'core:resume_create' %}"
+                       class="rb-primary-btn">
+                        + Create Your First Resume
+                    </a>
+
+                </div>
+
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

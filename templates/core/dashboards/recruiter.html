@@ -1,0 +1,558 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Recruiter Dashboard | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --rec-navy: #123B78;
+    --rec-blue: #0876C9;
+    --rec-orange: #FF8500;
+    --rec-bg: #F4F7FC;
+    --rec-text: #25344A;
+    --rec-muted: #78869B;
+    --rec-border: #E7ECF3;
+    --rec-white: #FFFFFF;
+}
+
+.recruiter-dashboard {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    color: var(--rec-text);
+}
+
+.recruiter-dashboard * {
+    box-sizing: border-box;
+}
+
+.rec-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #102F65, #1457A5 72%, #0876C9);
+    color: #fff;
+    margin-bottom: 22px;
+}
+
+.rec-hero::before,
+.rec-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.rec-hero::before {
+    width: 280px;
+    height: 280px;
+    right: 30px;
+    top: -155px;
+}
+
+.rec-hero::after {
+    width: 190px;
+    height: 190px;
+    right: 75px;
+    top: -110px;
+}
+
+.rec-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+.rec-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 30px;
+    background: rgba(255,255,255,.1);
+    color: #DCEBFF;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.rec-eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rec-orange);
+}
+
+.rec-hero h1 {
+    margin: 19px 0 8px;
+    color: #fff;
+    font-size: clamp(26px, 4vw, 37px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.rec-hero h1 strong {
+    color: #FFD16A;
+}
+
+.rec-hero p {
+    max-width: 560px;
+    margin: 0;
+    color: #D8E6F8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.rec-hero .profile-completion {
+    margin-top: 20px;
+}
+
+.rec-panel {
+    background: var(--rec-white);
+    border: 1px solid var(--rec-border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(28, 55, 90, .035);
+}
+
+.rec-section-heading {
+    margin-bottom: 17px;
+}
+
+.rec-section-heading h2 {
+    margin: 0 0 5px;
+    color: var(--rec-navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.rec-section-heading p {
+    margin: 0;
+    color: var(--rec-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Resume card */
+
+.rec-resume-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 21px 23px;
+    margin-bottom: 22px;
+    border: 1px solid #F5D9B7;
+    border-radius: 16px;
+    background: linear-gradient(110deg, #FFF9F0, #FFFFFF 75%);
+}
+
+.rec-resume-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.rec-resume-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #FFF0DB;
+    color: #D96C00;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.rec-resume-info h3 {
+    margin: 0 0 5px;
+    color: var(--rec-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.rec-resume-info p {
+    margin: 0;
+    color: var(--rec-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Buttons */
+
+.rec-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--rec-orange);
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.rec-btn:hover {
+    background: #E87500;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255,133,0,.2);
+}
+
+.rec-btn-blue {
+    background: var(--rec-navy);
+}
+
+.rec-btn-blue:hover {
+    background: #0876C9;
+}
+
+/* Workspace links */
+
+.rec-workspace-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.rec-workspace-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    min-height: 132px;
+    padding: 17px 15px;
+    border: 1px solid var(--rec-border);
+    border-radius: 13px;
+    background: #fff;
+    color: var(--rec-text) !important;
+    text-decoration: none !important;
+    transition: .2s ease;
+}
+
+.rec-workspace-link:hover {
+    border-color: #B7D4F3;
+    background: #F7FAFF;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(18,59,120,.07);
+}
+
+.rec-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    background: #EAF3FF;
+    color: var(--rec-blue);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.rec-workspace-link:nth-child(4) .rec-link-icon {
+    background: #FFF1DE;
+    color: #E77A00;
+}
+
+.rec-workspace-link:nth-child(5) .rec-link-icon {
+    background: #F1ECFF;
+    color: #7355C7;
+}
+
+.rec-link-label {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.rec-link-arrow {
+    margin-top: auto;
+    color: #91A0B4;
+    font-size: 17px;
+}
+
+/* Account status */
+
+.rec-account-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.rec-account-main {
+    flex: 1;
+}
+
+.rec-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border-radius: 30px;
+    margin-bottom: 13px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rec-status.approved {
+    background: #E8F8EF;
+    color: #16834C;
+}
+
+.rec-status.pending {
+    background: #FFF5E5;
+    color: #B76B00;
+}
+
+.rec-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.rec-account-role {
+    margin: 0 0 6px;
+    color: var(--rec-navy);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.rec-account-company {
+    margin: 0;
+    color: var(--rec-muted);
+    font-size: 13px;
+}
+
+.rec-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+    .rec-workspace-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .recruiter-dashboard {
+        padding: 16px 13px 30px;
+    }
+
+    .rec-hero {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .rec-panel {
+        padding: 18px 15px;
+    }
+
+    .rec-resume-card,
+    .rec-account-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .rec-resume-card .rec-btn {
+        width: 100%;
+    }
+
+    .rec-account-actions {
+        width: 100%;
+    }
+
+    .rec-account-actions .rec-btn {
+        flex: 1;
+    }
+
+    .rec-workspace-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rec-workspace-link {
+        min-height: 118px;
+        padding: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .rec-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="recruiter-dashboard">
+
+    <!-- Dashboard Welcome -->
+    <section class="rec-hero">
+        <div class="rec-hero-content">
+            <span class="rec-eyebrow">
+                <span></span>
+                RECRUITER WORKSPACE
+            </span>
+
+            <h1>
+                Welcome,
+                <strong>{{ request.user.first_name|default:request.user.username }}</strong>
+            </h1>
+
+            <p>
+                Your recruitment workspace is ready. Manage your companies,
+                discover talent and organize your hiring activities from one place.
+            </p>
+
+            {% include "core/includes/profile_completion.html" %}
+        </div>
+    </section>
+
+    <!-- Resume Builder -->
+    <section class="rec-resume-card">
+        <div class="rec-resume-info">
+            <div class="rec-resume-icon">CV</div>
+            <div>
+                <h3>Resume Builder</h3>
+
+                {% if is_premium %}
+                    <p>Create professional resumes and download them as PDFs.</p>
+                {% else %}
+                    <p>Create professional resumes with RBiteZone Premium.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if is_premium %}
+            <a href="{% url 'core:resume_list' %}" class="rec-btn">
+                My Resumes <span>→</span>
+            </a>
+        {% else %}
+            <a href="{% url 'core:premium_plans' %}" class="rec-btn">
+                Upgrade to Premium <span>→</span>
+            </a>
+        {% endif %}
+    </section>
+
+    <!-- Recruitment Workspace -->
+    <section class="rec-panel">
+        <div class="rec-section-heading">
+            <h2>Recruitment workspace</h2>
+            <p>
+                Everything you need to manage your organizations,
+                hiring activities and professional connections.
+            </p>
+        </div>
+
+        <div class="rec-workspace-grid">
+
+            <a href="{% url 'core:my_companies' %}" class="rec-workspace-link">
+                <span class="rec-link-icon">▦</span>
+                <span class="rec-link-label">My Companies</span>
+                <span class="rec-link-arrow">↗</span>
+            </a>
+
+            <a href="{% url 'core:company_directory' %}" class="rec-workspace-link">
+                <span class="rec-link-icon">⌕</span>
+                <span class="rec-link-label">Find a Company</span>
+                <span class="rec-link-arrow">↗</span>
+            </a>
+
+            <a href="{% url 'core:job_list' %}" class="rec-workspace-link">
+                <span class="rec-link-icon">▤</span>
+                <span class="rec-link-label">Browse Jobs</span>
+                <span class="rec-link-arrow">↗</span>
+            </a>
+
+            <a href="{% url 'core:company_create' %}" class="rec-workspace-link">
+                <span class="rec-link-icon">＋</span>
+                <span class="rec-link-label">Create a Company</span>
+                <span class="rec-link-arrow">↗</span>
+            </a>
+
+            <a href="{% url 'core:network_home' %}" class="rec-workspace-link">
+                <span class="rec-link-icon">♧</span>
+                <span class="rec-link-label">My Network</span>
+                <span class="rec-link-arrow">↗</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Account Status -->
+    <section class="rec-panel">
+        <div class="rec-section-heading">
+            <h2>Account status</h2>
+            <p>Review your recruiter account information and profile settings.</p>
+        </div>
+
+        <div class="rec-account-card">
+            <div class="rec-account-main">
+
+                {% if request.user.is_approved %}
+                    <span class="rec-status approved">
+                        <span class="rec-status-dot"></span>
+                        Account Approved
+                    </span>
+                {% else %}
+                    <span class="rec-status pending">
+                        <span class="rec-status-dot"></span>
+                        Approval Pending
+                    </span>
+                {% endif %}
+
+                <h3 class="rec-account-role">
+                    {{ profile.job_title|default:"Recruiter" }}
+                </h3>
+
+                <p class="rec-account-company">
+                    {% if profile.company_name %}
+                        {{ profile.company_name }}
+                    {% else %}
+                        Keep your recruiter profile up to date.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="rec-account-actions">
+                <a class="rec-btn rec-btn-blue"
+                   href="{% url 'core:role_profile_edit' %}">
+                    Edit Recruiter Profile
+                </a>
+
+                <a class="rec-btn"
+                   href="{% url 'core:my_profile' %}">
+                    Edit Shared Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Feed -->
+    {% include "core/feed/_dashboard_feed.html" %}
+
+</div>
+{% endblock %}

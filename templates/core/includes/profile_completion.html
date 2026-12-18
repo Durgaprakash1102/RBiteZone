@@ -1,0 +1,275 @@
+
+{% load static %}
+
+<style>
+.rb-profile-completion {
+    width: 100%;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #E7ECF3;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(18,59,120,.045);
+    color: #25344A;
+    box-sizing: border-box;
+}
+
+.rb-profile-completion * {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.rb-completion-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.rb-completion-heading h3 {
+    margin: 0;
+    color: #123B78;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.rb-completion-heading p {
+    margin: 5px 0 0;
+    color: #78869B;
+    font-size: 11px;
+}
+
+.rb-completion-percentage {
+    color: #123B78;
+    font-size: 23px;
+    font-weight: 850;
+}
+
+/* PROGRESS */
+
+.rb-completion-track {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #EAF0F7;
+    margin-bottom: 10px;
+}
+
+.rb-completion-fill {
+    height: 100%;
+    max-width: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#123B78,#0876C9,#FF8500);
+    transition: width .5s ease;
+}
+
+.rb-completion-count {
+    margin: 0 0 17px;
+    color: #78869B;
+    font-size: 10px;
+}
+
+/* MISSING ITEMS */
+
+.rb-missing-title {
+    margin: 0 0 11px;
+    color: #123B78;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rb-missing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.rb-missing-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border: 1px solid #F0E5D9;
+    border-radius: 8px;
+    background: #FFFAF5;
+}
+
+.rb-missing-icon {
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #FFF0DF;
+    color: #E87500;
+    font-size: 14px;
+}
+
+.rb-missing-label {
+    flex: 1;
+    min-width: 0;
+    color: #344760;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.rb-missing-status {
+    color: #E87500;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* ACTION */
+
+.rb-completion-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: #123B78;
+    color: white !important;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.rb-completion-link:hover {
+    background: #0876C9;
+    transform: translateY(-2px);
+}
+
+/* COMPLETE */
+
+.rb-completion-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px;
+    border: 1px solid #C9EDDC;
+    border-radius: 8px;
+    background: #ECF9F2;
+    color: #159768;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+@media(max-width:600px) {
+    .rb-profile-completion {
+        padding: 15px;
+    }
+
+    .rb-completion-heading h3 {
+        font-size: 13px;
+    }
+
+    .rb-completion-percentage {
+        font-size: 20px;
+    }
+
+    .rb-completion-link {
+        width: 100%;
+    }
+}
+</style>
+
+
+<div class="rb-profile-completion">
+
+    <!-- HEADER -->
+
+    <div class="rb-completion-heading">
+
+        <div>
+            <h3>Complete Your Profile</h3>
+            <p>Build a stronger professional presence.</p>
+        </div>
+
+        <strong class="rb-completion-percentage">
+            {{ profile_completion.percentage }}%
+        </strong>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div
+        class="rb-completion-track"
+        role="progressbar"
+        aria-label="Profile completion"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="{{ profile_completion.percentage }}"
+    >
+        <div
+            class="rb-completion-fill"
+            style="width:{{ profile_completion.percentage }}%;"
+        ></div>
+    </div>
+
+
+    <p class="rb-completion-count">
+        {{ profile_completion.completed }} of
+        {{ profile_completion.total }} sections completed
+    </p>
+
+
+    <!-- ONLY MISSING ITEMS -->
+
+    {% if profile_completion.missing %}
+
+        <h4 class="rb-missing-title">
+            Things you still need to complete
+        </h4>
+
+        <div class="rb-missing-list">
+
+            {% for item in profile_completion.items %}
+
+                {% if not item.done %}
+
+                    <div class="rb-missing-item">
+
+                        <span class="rb-missing-icon">
+                            !
+                        </span>
+
+                        <span class="rb-missing-label">
+                            {{ item.label }}
+                        </span>
+
+                        <span class="rb-missing-status">
+                            Incomplete
+                        </span>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <a
+            href="{% url 'core:my_profile' %}"
+            class="rb-completion-link"
+        >
+            Complete missing details →
+        </a>
+
+    {% else %}
+
+        <div class="rb-completion-success">
+            ✓ Your professional profile is 100% complete!
+        </div>
+
+    {% endif %}
+
+</div>

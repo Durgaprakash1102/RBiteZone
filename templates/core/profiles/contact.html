@@ -1,0 +1,33 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Contact details | RBiteZone{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+   <h1>
+    {{ profile.user.get_full_name|default:profile.user.username }}
+
+    {% include "core/includes/premium_badge.html" with premium_active=profile.user|yesno:"true,true" %}
+</h1>
+    <p class="muted">Contact details</p>
+
+    <p>
+        <b>Email:</b>
+        <a href="mailto:{{ profile.user.email }}">{{ profile.user.email }}</a>
+    </p>
+
+    {% if profile.user.phone %}
+        <p>
+            <b>Phone:</b>
+            <a href="tel:{{ profile.user.phone }}">{{ profile.user.phone }}</a>
+        </p>
+    {% endif %}
+
+    <p class="muted">Contact-view analytics have been recorded.</p>
+
+    <a href="{% url 'core:public_profile' profile.user.username %}">
+        ← Back to profile
+    </a>
+</section>
+{% endblock %}

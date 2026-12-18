@@ -1,0 +1,485 @@
+
+{% extends "core/base.html" %}
+{% block title %}My Certificates | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+/* =========================================
+   RBITEZONE - MY CERTIFICATES
+========================================= */
+
+.certificates-page {
+    max-width: 1180px;
+    margin: 38px auto 80px;
+    padding: 0 24px;
+    color: #172b4d;
+}
+
+.certificates-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px 36px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #0b2c5b, #123b78 65%, #0876c9);
+    color: #fff;
+}
+
+.certificates-hero::after {
+    content: "✦";
+    position: absolute;
+    right: 55px;
+    top: -55px;
+    font-size: 210px;
+    color: rgba(255,255,255,.07);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    color: #b9d9ff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.certificates-hero h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.certificates-hero p {
+    margin: 0;
+    max-width: 500px;
+    color: #d6e5f8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.hero-icon {
+    position: relative;
+    z-index: 1;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 22px;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 36px;
+}
+
+.certificates-section {
+    margin-top: 34px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #172b4d;
+    font-size: 20px;
+    font-weight: 850;
+}
+
+.certificate-count {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eaf2fc;
+    color: #0876c9;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.certificate-card {
+    overflow: hidden;
+    border: 1px solid #e3eaf3;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(18,59,120,.045);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(18,59,120,.09);
+}
+
+.certificate-art {
+    position: relative;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 24px;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(8,118,201,.08), transparent 35%),
+        linear-gradient(145deg, #f5f9ff, #eaf2fc);
+    border-bottom: 1px solid #dce7f5;
+}
+
+.certificate-art::before,
+.certificate-art::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border: 1px solid rgba(18,59,120,.12);
+    transform: rotate(45deg);
+}
+
+.certificate-art::before {
+    left: -75px;
+    top: -65px;
+}
+
+.certificate-art::after {
+    right: -75px;
+    bottom: -65px;
+}
+
+.certificate-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d9b86a;
+    border-radius: 50%;
+    background: #fff;
+    color: #c19332;
+    font-size: 23px;
+    box-shadow: 0 3px 10px rgba(18,59,120,.07);
+}
+
+.certificate-label {
+    color: #0876c9;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.certificate-art strong {
+    max-width: 100%;
+    color: #123b78;
+    font-size: 19px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.certificate-body {
+    padding: 22px;
+}
+
+.certificate-body h3 {
+    margin: 0 0 9px;
+    color: #172b4d;
+    font-size: 18px;
+    font-weight: 850;
+    line-height: 1.4;
+}
+
+.certificate-learner {
+    margin: 0 0 15px;
+    color: #68788e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.certificate-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 0;
+    border-top: 1px solid #edf1f6;
+    color: #738198;
+    font-size: 11px;
+}
+
+.certificate-meta strong {
+    color: #40536d;
+    font-weight: 750;
+}
+
+.certificate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.certificate-actions a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border: 1px solid #dce6f2;
+    border-radius: 9px;
+    color: #123b78;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.certificate-actions a:first-child {
+    border-color: #123b78;
+    background: #123b78;
+    color: #fff;
+}
+
+.certificate-actions a:first-child:hover {
+    background: #0876c9;
+    border-color: #0876c9;
+}
+
+.certificate-actions a:last-child:hover {
+    border-color: #0876c9;
+    color: #0876c9;
+    background: #f4f8ff;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 65px 25px;
+    border: 1px dashed #cbd9e9;
+    border-radius: 16px;
+    background: #fbfcff;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: #eaf2fc;
+    color: #0876c9;
+    font-size: 29px;
+}
+
+.empty-state h2 {
+    margin: 0 0 9px;
+    color: #172b4d;
+    font-size: 21px;
+    font-weight: 850;
+}
+
+.empty-state p {
+    max-width: 440px;
+    margin: 0 auto 22px;
+    color: #718198;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.empty-state a {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 19px;
+    border-radius: 9px;
+    background: #123b78;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.empty-state a:hover {
+    background: #0876c9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .certificates-page {
+        margin-top: 22px;
+        padding: 0 16px;
+    }
+
+    .certificates-hero {
+        padding: 26px 22px;
+    }
+
+    .hero-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 27px;
+        border-radius: 17px;
+    }
+
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 460px) {
+    .certificates-hero {
+        padding: 23px 18px;
+    }
+
+    .hero-icon {
+        display: none;
+    }
+
+    .certificates-hero h1 {
+        font-size: 27px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .certificate-actions {
+        flex-direction: column;
+    }
+
+    .certificate-actions a {
+        width: 100%;
+    }
+
+    .certificate-body {
+        padding: 18px;
+    }
+}
+</style>
+
+<section class="certificates-page">
+
+    <!-- PAGE HERO -->
+    <header class="certificates-hero">
+        <div class="hero-content">
+            <span class="hero-eyebrow">YOUR ACHIEVEMENTS</span>
+            <h1>My certificates</h1>
+            <p>
+                Every completed course is a step forward.
+                Download your certificates and share your achievements
+                with your professional network.
+            </p>
+        </div>
+
+        <div class="hero-icon">✦</div>
+    </header>
+
+    <!-- CERTIFICATES -->
+    <section class="certificates-section">
+
+        <div class="section-heading">
+            <h2>Your achievements</h2>
+            <span class="certificate-count">
+                {{ certificates|length }} certificate{{ certificates|length|pluralize }}
+            </span>
+        </div>
+
+        <div class="certificate-grid">
+
+            {% for certificate in certificates %}
+
+            <article class="certificate-card">
+
+                <div class="certificate-art">
+                    <span class="certificate-icon">✦</span>
+
+                    <span class="certificate-label">
+                        CERTIFICATE OF COMPLETION
+                    </span>
+
+                    <strong>{{ certificate.organization_name }}</strong>
+                </div>
+
+                <div class="certificate-body">
+
+                    <h3>{{ certificate.course_title }}</h3>
+
+                    <p class="certificate-learner">
+                        Awarded to <strong>{{ certificate.learner_name }}</strong>
+                    </p>
+
+                    <div class="certificate-meta">
+                        <span>✓</span>
+                        <span>Issued on</span>
+                        <strong>{{ certificate.issued_at|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div class="certificate-actions">
+
+                        <a href="{% url 'core:certificate_download' certificate.certificate_id %}">
+                            <span>↓</span>
+                            Download PDF
+                        </a>
+
+                        <a href="{% url 'core:certificate_verify' certificate.certificate_id %}">
+                            <span>✓</span>
+                            Verify certificate
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">✦</div>
+
+                <h2>No certificates yet</h2>
+
+                <p>
+                    Your achievements will appear here once you complete
+                    all required lessons in an eligible course.
+                    Keep learning and your first certificate will be waiting!
+                </p>
+
+                <a href="{% url 'core:course_catalog' %}">
+                    Explore courses →
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+</section>
+{% endblock %}

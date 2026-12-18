@@ -1,0 +1,614 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}My Applications | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --app-navy: #123B78;
+    --app-navy-dark: #0B2854;
+    --app-blue: #0876C9;
+    --app-orange: #FF8500;
+    --app-text: #202D40;
+    --app-muted: #78869A;
+    --app-border: #E5EAF2;
+    --app-bg: #F4F7FC;
+}
+
+.applications-page,
+.applications-page * { box-sizing: border-box; }
+
+.applications-page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 27px 22px 55px;
+    color: var(--app-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+
+.applications-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 27px 29px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(255,255,255,.14), transparent 25%),
+        linear-gradient(115deg, #0B2854, #123B78 58%, #0876C9);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(18,59,120,.13);
+}
+
+.applications-header::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -65px;
+    bottom: -115px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px rgba(255,255,255,.04),
+                0 0 0 50px rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.applications-heading,
+.applications-browse-btn { position: relative; z-index: 1; }
+
+.applications-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #FFC16B;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.applications-heading h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.applications-heading p {
+    margin: 6px 0 0;
+    color: rgba(255,255,255,.8);
+    font-size: 12px;
+}
+
+.applications-browse-btn {
+    min-height: 42px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 9px;
+    background: var(--app-orange);
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.applications-browse-btn:hover {
+    background: #E87500;
+    transform: translateY(-2px);
+}
+
+/* SUMMARY */
+
+.applications-summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 22px;
+    margin-bottom: 25px;
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 19px rgba(18,59,120,.045);
+}
+
+.applications-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.applications-summary-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #EAF2FC;
+    color: var(--app-blue);
+    font-size: 22px;
+}
+
+.applications-summary-label {
+    color: var(--app-muted);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.applications-summary-value {
+    margin-top: 2px;
+    color: var(--app-navy);
+    font-size: 25px;
+    font-weight: 850;
+    line-height: 1.3;
+}
+
+.applications-summary-note {
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #FFF5E8;
+    color: #A85B00;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* SECTION */
+
+.applications-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.applications-section-title {
+    margin: 0;
+    color: var(--app-navy);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.applications-section-subtitle {
+    margin: 3px 0 0;
+    color: var(--app-muted);
+    font-size: 11px;
+}
+
+.applications-list {
+    display: grid;
+    gap: 13px;
+}
+
+/* APPLICATION CARD */
+
+.application-card {
+    position: relative;
+    overflow: hidden;
+    padding: 19px 21px 15px;
+    border: 1px solid var(--app-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(18,59,120,.035);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.application-card:hover {
+    border-color: #B8D1ED;
+    box-shadow: 0 10px 27px rgba(18,59,120,.075);
+    transform: translateY(-2px);
+}
+
+.application-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.application-job-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+}
+
+.application-company-icon {
+    width: 51px;
+    height: 51px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid #DCE8F5;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #EDF4FC, #DCEBFA);
+    color: var(--app-navy);
+    font-size: 21px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.application-job-content { min-width: 0; }
+
+.application-job-title {
+    margin: 1px 0 5px;
+    color: var(--app-navy);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.application-job-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.application-job-title a:hover { color: var(--app-blue); }
+
+.application-company {
+    margin: 0;
+    color: #59677B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* STATUS */
+
+.application-status {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 29px;
+    padding: 6px 11px;
+    border: 1px solid #DCE7F3;
+    border-radius: 30px;
+    background: #EEF4FB;
+    color: var(--app-navy);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.application-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* DETAILS */
+
+.application-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 23px;
+    padding: 13px 0;
+    margin-top: 15px;
+    border-top: 1px solid #EDF0F5;
+}
+
+.application-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-muted);
+    font-size: 11px;
+}
+
+.application-detail strong {
+    color: #465267;
+    font-weight: 750;
+}
+
+.application-detail-icon {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #F0F5FC;
+    color: var(--app-blue);
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.application-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #EDF0F5;
+}
+
+.application-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--app-navy);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.application-view-link:hover {
+    color: var(--app-orange);
+    gap: 12px;
+}
+
+/* EMPTY STATE */
+
+.applications-empty {
+    padding: 55px 22px;
+    border: 1px solid var(--app-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 19px rgba(18,59,120,.035);
+    text-align: center;
+}
+
+.applications-empty-icon {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 17px;
+    border-radius: 20px;
+    background: linear-gradient(145deg,#EAF2FC,#F1F6FD);
+    color: var(--app-blue);
+    font-size: 29px;
+}
+
+.applications-empty h2 {
+    margin: 0 0 8px;
+    color: var(--app-navy);
+    font-size: 21px;
+    font-weight: 850;
+}
+
+.applications-empty p {
+    max-width: 440px;
+    margin: 0 auto 20px;
+    color: var(--app-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.applications-empty .applications-browse-btn {
+    border: 0;
+    padding: 11px 20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+    .applications-page { padding: 20px 14px 40px; }
+
+    .applications-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px 19px;
+    }
+
+    .applications-heading h1 { font-size: 25px; }
+
+    .applications-summary { padding: 15px; }
+    .application-card { padding: 16px; }
+
+    .application-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .application-status { margin-left: 64px; }
+
+    .application-job-title { font-size: 15px; }
+
+    .application-details { gap: 10px 15px; }
+}
+
+@media(max-width: 420px) {
+    .applications-page { padding-left: 11px; padding-right: 11px; }
+
+    .application-job-info { gap: 10px; }
+
+    .application-company-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .application-status { margin-left: 53px; }
+
+    .applications-summary-note { font-size: 9px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .applications-page *,
+    .applications-page *::before,
+    .applications-page *::after {
+        transition: none !important;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="applications-page">
+
+    <!-- PREMIUM PAGE HEADER -->
+    <header class="applications-header">
+
+        <div class="applications-heading">
+            <span class="applications-eyebrow">Your career journey</span>
+            <h1>My Applications</h1>
+            <p>Keep track of your opportunities and stay updated on your career progress.</p>
+        </div>
+
+        <a href="{% url 'core:job_list' %}" class="applications-browse-btn">
+            <span>＋</span>
+            Find More Jobs
+        </a>
+
+    </header>
+
+    <!-- APPLICATION SUMMARY -->
+    <section class="applications-summary">
+
+        <div class="applications-summary-left">
+
+            <div class="applications-summary-icon">▤</div>
+
+            <div>
+                <div class="applications-summary-label">
+                    Total applications submitted
+                </div>
+
+                <div class="applications-summary-value">
+                    {{ applications|length }}
+                </div>
+            </div>
+
+        </div>
+
+        <span class="applications-summary-note">
+            Your application activity
+        </span>
+
+    </section>
+
+    <!-- APPLICATION LIST -->
+    <section>
+
+        <div class="applications-section-header">
+            <div>
+                <h2 class="applications-section-title">Your Applications</h2>
+                <p class="applications-section-subtitle">
+                    Review the jobs you've applied for and their current status.
+                </p>
+            </div>
+        </div>
+
+        <div class="applications-list">
+
+            {% for application in applications %}
+
+                <article class="application-card">
+
+                    <div class="application-card-top">
+
+                        <div class="application-job-info">
+
+                            <div class="application-company-icon">
+                                {{ application.job.company.name|first|upper }}
+                            </div>
+
+                            <div class="application-job-content">
+
+                                <h3 class="application-job-title">
+                                    <a href="{% url 'core:job_detail' application.job.slug %}">
+                                        {{ application.job.title }}
+                                    </a>
+                                </h3>
+
+                                <p class="application-company">
+                                    {{ application.job.company.name }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <span class="application-status">
+                            {{ application.get_status_display }}
+                        </span>
+
+                    </div>
+
+                    <!-- APPLICATION DETAILS -->
+                    <div class="application-details">
+
+                        <div class="application-detail">
+                            <span class="application-detail-icon">▦</span>
+                            <span>
+                                Applied:
+                                <strong>
+                                    {{ application.applied_at|date:"M d, Y" }}
+                                </strong>
+                            </span>
+                        </div>
+
+                        <div class="application-detail">
+                            <span class="application-detail-icon">▣</span>
+                            <span>
+                                Company:
+                                <strong>{{ application.job.company.name }}</strong>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <!-- CARD FOOTER -->
+                    <div class="application-card-footer">
+
+                        <a href="{% url 'core:job_detail' application.job.slug %}"
+                           class="application-view-link">
+                            View Job Details
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- EMPTY STATE -->
+                <div class="applications-empty">
+
+                    <div class="applications-empty-icon">▤</div>
+
+                    <h2>No applications yet</h2>
+
+                    <p>
+                        You haven't applied for any jobs yet.
+                        Explore opportunities that match your skills and
+                        career goals, and start building your professional journey.
+                    </p>
+
+                    <a href="{% url 'core:job_list' %}"
+                       class="applications-browse-btn">
+                        Explore Jobs →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

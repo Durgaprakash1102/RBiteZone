@@ -1,0 +1,489 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-contact {
+    --navy: #123B78;
+    --dark: #092B55;
+    --orange: #FF8500;
+    --muted: #778399;
+    --border: #E8EDF4;
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 30px 0;
+    background: #fff;
+}
+
+.rb-contact * {
+    box-sizing: border-box;
+}
+
+.rb-contact .container {
+    width: min(1050px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* Hero */
+
+.rb-contact .hero {
+    padding: 30px;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #092B55, #15538D);
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+.rb-contact .eyebrow {
+    color: #FFB65F;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rb-contact .hero h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    margin: 10px 0;
+}
+
+.rb-contact .hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #D8E7F7;
+    margin: 0;
+    max-width: 700px;
+}
+
+/* Intro */
+
+.rb-contact .intro {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 25px;
+}
+
+.rb-contact .intro h2 {
+    color: var(--dark);
+    font-size: clamp(23px, 3vw, 31px);
+    margin: 8px 0 10px;
+}
+
+.rb-contact .intro h2 span {
+    color: var(--orange);
+}
+
+.rb-contact p {
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--muted);
+    margin: 0 0 10px;
+}
+
+/* Contact cards */
+
+.rb-contact .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rb-contact .card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    transition: .25s ease;
+    min-width: 0;
+}
+
+.rb-contact .card:hover {
+    transform: translateY(-3px);
+    border-color: #FF8500;
+    box-shadow: 0 8px 22px rgba(18, 59, 120, .07);
+}
+
+.rb-contact .icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #E6F2FF;
+    color: var(--navy);
+}
+
+.rb-contact .icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rb-contact .card:nth-child(2) .icon {
+    background: #FFF1DF;
+    color: var(--orange);
+}
+
+.rb-contact .card:nth-child(3) .icon {
+    background: #F0EAFF;
+    color: #7955CF;
+}
+
+.rb-contact .card:nth-child(4) .icon {
+    background: #E5F7EE;
+    color: #16A36A;
+}
+
+.rb-contact .card h3 {
+    font-size: 14px;
+    color: var(--navy);
+    margin: 2px 0 7px;
+}
+
+.rb-contact .card p {
+    margin: 0;
+}
+
+/* Contact details */
+
+.rb-contact .contact-details {
+    margin-top: 20px;
+    padding: 24px;
+    background: #F5F8FC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.rb-contact .contact-details-heading {
+    margin-bottom: 18px;
+}
+
+.rb-contact .contact-details-heading h2 {
+    color: var(--navy);
+    font-size: 21px;
+    margin: 0 0 7px;
+}
+
+.rb-contact .contact-details-heading p {
+    margin: 0;
+}
+
+.rb-contact .contact-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rb-contact .contact-method {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.rb-contact .contact-method:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+}
+
+.rb-contact .contact-method .icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+}
+
+.rb-contact .contact-method h3 {
+    font-size: 14px;
+    color: var(--navy);
+    margin: 0 0 5px;
+}
+
+.rb-contact .contact-method p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Bottom note */
+
+.rb-contact .bottom {
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #F0F7FF;
+    text-align: center;
+}
+
+.rb-contact .bottom h2 {
+    font-size: 18px;
+    color: var(--navy);
+    margin: 0 0 8px;
+}
+
+.rb-contact .bottom p {
+    max-width: 760px;
+    margin: 0 auto 8px;
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .rb-contact .container {
+        width: calc(100% - 28px);
+    }
+
+    .rb-contact .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-contact .contact-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-contact .hero {
+        padding: 22px;
+    }
+
+    .rb-contact .card {
+        padding: 17px;
+    }
+
+    .rb-contact .contact-details {
+        padding: 17px;
+    }
+
+    .rb-contact .bottom {
+        padding: 17px;
+    }
+}
+
+@media(max-width: 360px) {
+    .rb-contact .container {
+        width: calc(100% - 20px);
+    }
+
+    .rb-contact .hero {
+        padding: 17px;
+    }
+
+    .rb-contact .card {
+        gap: 10px;
+    }
+
+    .rb-contact .icon {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="rb-contact">
+<div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+        <span class="eyebrow">WE'RE HERE TO HELP</span>
+
+        <h1>Contact RBiteZone</h1>
+
+        <p>
+            Whether you are exploring career opportunities,
+            managing recruitment, sharing courses, or using
+            platform features, we're here to help you find
+            the right direction.
+        </p>
+    </header>
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+        <span class="eyebrow">HOW CAN WE HELP?</span>
+
+        <h2>
+            Let's Make Your <span>Experience Better.</span>
+        </h2>
+
+        <p>
+            Choose the topic that best describes your question
+            and reach out through the appropriate contact channel.
+            We're focused on making your RBiteZone experience
+            straightforward and useful.
+        </p>
+    </section>
+
+    <!-- SUPPORT CATEGORIES -->
+    <div class="grid">
+
+        <section class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>Professional Accounts</h3>
+                <p>
+                    Questions related to registration, profile
+                    information, resumes, job applications,
+                    saved jobs, connections, and account access.
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                    <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>Recruiter & Company Accounts</h3>
+                <p>
+                    Questions about company profiles, job postings,
+                    candidate discovery, applications, recruiter
+                    plans, and hiring features.
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>Courses & Trainer Accounts</h3>
+                <p>
+                    Questions about course access, learning
+                    activities, trainer accounts, course
+                    publishing, and learning content.
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 10h18M7 15h4"/>
+                </svg>
+            </div>
+
+            <div>
+                <h3>Payments & Subscriptions</h3>
+                <p>
+                    Questions about premium plans, course
+                    purchases, payment status, subscription
+                    management, and refund-related requests.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- EMAIL AND PHONE -->
+    <section class="contact-details">
+
+        <div class="contact-details-heading">
+            <h2>Get in Touch</h2>
+            <p>
+                Have a question? Reach out to the RBiteZone team.
+            </p>
+        </div>
+
+        <div class="contact-details-grid">
+
+            <!-- EMAIL -->
+            <a href="mailto:support@yourdomain.com"
+               class="contact-method">
+
+                <div class="icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 7 9 6 9-6"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Email Support</h3>
+                    <p>support@yourdomain.com</p>
+                </div>
+
+            </a>
+
+            <!-- PHONE -->
+            <a href="tel:+91XXXXXXXXXX"
+               class="contact-method">
+
+                <div class="icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                        19.8 19.8 0 0 1-8.6-3.1
+                        19.4 19.4 0 0 1-6-6
+                        19.8 19.8 0 0 1-3.1-8.7
+                        A2 2 0 0 1 4.1 2h3
+                        a2 2 0 0 1 2 1.7
+                        c.1 1 .4 2 .7 2.9
+                        a2 2 0 0 1-.5 2.1L8 9.9
+                        a16 16 0 0 0 6 6l1.2-1.3
+                        a2 2 0 0 1 2.1-.5
+                        c.9.3 1.9.6 2.9.7
+                        a2 2 0 0 1 1.8 2.1Z"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h3>Phone Support</h3>
+                    <p>+91 XXXXX XXXXX</p>
+                </div>
+
+            </a>
+
+        </div>
+    </section>
+
+    <!-- BOTTOM INFORMATION -->
+    <section class="bottom">
+        <h2>Before You Contact Us</h2>
+
+        <p>
+            Include a clear description of your question and
+            relevant non-sensitive details. For payment-related
+            queries, retain your transaction reference.
+        </p>
+
+        <p>
+            Never share your password, OTP, or full payment
+            credentials in a support request.
+        </p>
+    </section>
+
+</div>
+</div>
+
+{% endblock %}

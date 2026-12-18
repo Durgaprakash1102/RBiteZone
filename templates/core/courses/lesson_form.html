@@ -1,0 +1,600 @@
+
+{% extends "core/base.html" %}
+{% block title %}{{ heading }} | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   RBITEZONE - LESSON EDITOR
+========================================== */
+
+.lesson-editor {
+    --le-navy: #123B78;
+    --le-blue: #0876C9;
+    --le-orange: #FF8500;
+    --le-text: #25344A;
+    --le-muted: #78869B;
+    --le-border: #E7ECF3;
+
+    max-width: 900px;
+    margin: 25px auto 55px;
+    padding: 0 18px;
+    color: var(--le-text);
+}
+
+.lesson-editor * {
+    box-sizing: border-box;
+}
+
+/* Navigation */
+
+.lesson-editor .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 18px;
+    color: var(--le-blue);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.lesson-editor .back-link:hover {
+    color: var(--le-navy);
+}
+
+/* Header */
+
+.lesson-editor .editor-heading {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    margin-bottom: 19px;
+    border-radius: 15px;
+    background: linear-gradient(115deg, #123B78, #0876C9);
+    color: white;
+}
+
+.lesson-editor .editor-heading::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    top: -85px;
+    right: -45px;
+    border: 24px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.lesson-editor .eyebrow {
+    position: relative;
+    z-index: 1;
+    color: #FFD18E;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+}
+
+.lesson-editor .editor-heading h1 {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 7px;
+    color: #fff;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 850;
+    letter-spacing: -.6px;
+}
+
+.lesson-editor .editor-heading p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(255,255,255,.82);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.lesson-editor .editor-heading strong {
+    color: #fff;
+}
+
+/* Editor card */
+
+.lesson-editor .editor-card {
+    padding: 25px;
+    border: 1px solid var(--le-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(18,59,120,.04);
+}
+
+.lesson-editor .card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--le-border);
+}
+
+.lesson-editor .heading-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EDF5FF;
+    color: var(--le-blue);
+    font-size: 19px;
+}
+
+.lesson-editor .card-heading h2 {
+    margin: 0;
+    color: var(--le-navy);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.lesson-editor .card-heading p {
+    margin: 4px 0 0;
+    color: var(--le-muted);
+    font-size: 11px;
+}
+
+/* Content type guidance */
+
+.lesson-editor .content-guide {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.lesson-editor .guide-item {
+    padding: 13px;
+    border: 1px solid var(--le-border);
+    border-radius: 10px;
+    background: #FAFBFE;
+}
+
+.lesson-editor .guide-item .guide-icon {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--le-blue);
+    font-size: 19px;
+}
+
+.lesson-editor .guide-item strong {
+    display: block;
+    color: var(--le-navy);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.lesson-editor .guide-item small {
+    display: block;
+    margin-top: 5px;
+    color: var(--le-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Form fields */
+
+.lesson-editor .form-field {
+    min-width: 0;
+    margin-bottom: 21px;
+    padding: 15px;
+    border: 1px solid #EDF1F6;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.lesson-editor .form-field[hidden] {
+    display: none !important;
+}
+
+.lesson-editor .form-field > label:not(.checkbox-label) {
+    display: block;
+    margin-bottom: 9px;
+    color: #34445C;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.lesson-editor .form-field input:not([type="checkbox"]):not([type="radio"]),
+.lesson-editor .form-field select,
+.lesson-editor .form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #DDE5EF;
+    border-radius: 9px;
+    outline: none;
+    background: #FAFBFD;
+    color: var(--le-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.lesson-editor .form-field textarea {
+    min-height: 135px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.lesson-editor .form-field input:focus,
+.lesson-editor .form-field select:focus,
+.lesson-editor .form-field textarea:focus {
+    border-color: var(--le-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.08);
+}
+
+.lesson-editor .form-field input[type="file"] {
+    padding: 9px;
+    font-size: 11px;
+}
+
+.lesson-editor .form-field input[type="file"]::file-selector-button {
+    padding: 7px 11px;
+    margin-right: 8px;
+    border: 0;
+    border-radius: 7px;
+    background: #EDF5FF;
+    color: var(--le-navy);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.lesson-editor .form-field input[type="checkbox"],
+.lesson-editor .form-field input[type="radio"] {
+    accent-color: var(--le-orange);
+}
+
+.lesson-editor .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--le-navy);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.lesson-editor .checkbox-label input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.lesson-editor .form-field > small {
+    display: block;
+    margin-top: 8px;
+    color: var(--le-muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.lesson-editor .form-field > small.field-error {
+    color: #D33D49;
+    font-weight: 750;
+}
+
+/* Validation */
+
+.lesson-editor .form-errors {
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #F2C7CB;
+    border-radius: 9px;
+    background: #FFF3F3;
+    color: #B4232D;
+    font-size: 12px;
+}
+
+/* Field information */
+
+.lesson-editor .field-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    margin-top: 18px;
+    border: 1px solid #DFEAF8;
+    border-radius: 10px;
+    background: #F5F9FF;
+    color: #536982;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.lesson-editor .field-tip span {
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+/* Actions */
+
+.lesson-editor .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 22px;
+    border-top: 1px solid var(--le-border);
+}
+
+.lesson-editor .save-button {
+    min-height: 43px;
+    padding: 11px 21px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #FF8500, #F16F00);
+    color: white;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.lesson-editor .save-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(255,133,0,.2);
+}
+
+.lesson-editor .cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 11px 18px;
+    border: 1px solid var(--le-border);
+    border-radius: 9px;
+    color: var(--le-muted);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.lesson-editor .cancel-button:hover {
+    border-color: var(--le-blue);
+    color: var(--le-blue);
+    background: #F5F9FF;
+}
+
+/* Responsive */
+
+@media(max-width:650px) {
+    .lesson-editor {
+        padding: 0 12px;
+        margin-top: 17px;
+    }
+
+    .lesson-editor .editor-heading {
+        padding: 21px;
+    }
+
+    .lesson-editor .editor-card {
+        padding: 16px;
+    }
+
+    .lesson-editor .content-guide {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-editor .form-field {
+        padding: 12px;
+    }
+}
+
+@media(max-width:420px) {
+    .lesson-editor .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lesson-editor .save-button,
+    .lesson-editor .cancel-button {
+        width: 100%;
+    }
+}
+</style>
+
+<section class="lesson-editor">
+
+    <!-- Back navigation -->
+    <a href="{% url 'core:trainer_course_edit' course.pk %}" class="back-link">
+        ← Back to course
+    </a>
+
+    <!-- Header -->
+    <header class="editor-heading">
+
+        <span class="eyebrow">✦ TRAINER STUDIO / LESSON EDITOR</span>
+
+        <h1>{{ heading }}</h1>
+
+        <p>
+            Course:
+            <strong>{{ course.title }}</strong>
+        </p>
+
+    </header>
+
+    <!-- Lesson form -->
+    <form
+        method="post"
+        enctype="multipart/form-data"
+        class="editor-card"
+        id="lessonForm"
+    >
+
+        {% csrf_token %}
+
+        <div class="card-heading">
+
+            <div class="heading-icon">▤</div>
+
+            <div>
+                <h2>Lesson Details</h2>
+                <p>Configure the lesson structure and learning material.</p>
+            </div>
+
+        </div>
+
+        <!-- Content type information -->
+        <div class="content-guide">
+
+            <div class="guide-item">
+                <span class="guide-icon">▶</span>
+                <strong>Video Lesson</strong>
+                <small>Upload recorded learning content.</small>
+            </div>
+
+            <div class="guide-item">
+                <span class="guide-icon">▤</span>
+                <strong>PDF Lesson</strong>
+                <small>Provide downloadable or viewable documents.</small>
+            </div>
+
+            <div class="guide-item">
+                <span class="guide-icon">≡</span>
+                <strong>Text Lesson</strong>
+                <small>Share written learning material.</small>
+            </div>
+
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+
+            <div class="form-field" data-field="{{ field.name }}">
+
+                {% if field.field.widget.input_type == "checkbox" %}
+
+                    <label class="checkbox-label">
+                        {{ field }}
+                        <span>{{ field.label }}</span>
+                    </label>
+
+                {% else %}
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                {% endif %}
+
+                {% if field.name == "allow_pdf_download" %}
+
+                    <small>
+                        When enabled, enrolled learners can download this PDF.
+                        When disabled, the download option is unavailable.
+                    </small>
+
+                {% elif field.name == "is_preview" %}
+
+                    <small>
+                        Preview lessons are accessible without enrollment.
+                        Only enable this for content you intend to share as a preview.
+                    </small>
+
+                {% elif field.name == "order" %}
+
+                    <small>
+                        Use 1 for the first lesson, 2 for the second, and so on.
+                        Each lesson must have a unique order within this course.
+                    </small>
+
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <div class="field-tip">
+            <span>ℹ️</span>
+            <span>
+                Choose the correct content type before uploading your lesson.
+                Only the relevant content field will be displayed.
+            </span>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+
+            <button type="submit" class="save-button">
+                Save Lesson →
+            </button>
+
+            <a
+                href="{% url 'core:trainer_course_edit' course.pk %}"
+                class="cancel-button"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+<script>
+(function () {
+    const typeField = document.getElementById("id_content_type");
+
+    const videoField = document.querySelector('[data-field="video_file"]');
+    const pdfField = document.querySelector('[data-field="pdf_file"]');
+    const textField = document.querySelector('[data-field="text_content"]');
+    const downloadField = document.querySelector('[data-field="allow_pdf_download"]');
+
+    if (!typeField) return;
+
+    function updateFields() {
+        const type = typeField.value;
+
+        if (videoField) {
+            videoField.hidden = type !== "VIDEO";
+        }
+
+        if (pdfField) {
+            pdfField.hidden = type !== "PDF";
+        }
+
+        if (textField) {
+            textField.hidden = type !== "TEXT";
+        }
+
+        if (downloadField) {
+            downloadField.hidden = type !== "PDF";
+        }
+    }
+
+    typeField.addEventListener("change", updateFields);
+
+    updateFields();
+})();
+</script>
+
+{% endblock %}

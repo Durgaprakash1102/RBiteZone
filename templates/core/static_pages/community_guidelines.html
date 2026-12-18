@@ -1,0 +1,150 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Community Guidelines | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-community{--navy:#123B78;--dark:#092B55;--orange:#FF8500;--muted:#778399;--border:#E8EDF4;font-family:"Segoe UI",Arial,sans-serif;padding:35px 0;background:#fff}
+.rb-community *{box-sizing:border-box}
+.rb-community .container{width:min(1050px,calc(100% - 40px));margin:auto}
+.rb-community .hero{padding:28px;border-radius:13px;background:linear-gradient(110deg,#092B55,#15538D);color:#fff;margin-bottom:20px}
+.rb-community .eyebrow{color:#FFB65F;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.rb-community h1{font-size:clamp(28px,4vw,39px);margin:10px 0}
+.rb-community .hero p{font-size:13px;line-height:1.8;color:#D8E7F7;margin:0}
+.rb-community .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rb-community .card{padding:20px;border:1px solid var(--border);border-radius:10px}
+.rb-community .card h2{font-size:16px;color:var(--navy);margin:0 0 10px}
+.rb-community p{font-size:12px;line-height:1.85;color:var(--muted);margin:0 0 9px}
+.rb-community .wide{grid-column:1/-1;background:#F5F8FC}
+.rb-community .note{padding:14px;border-radius:8px;background:#FFF4E7;border-left:3px solid var(--orange);margin-top:14px}
+@media(max-width:650px){
+.rb-community .container{width:calc(100% - 28px)}
+.rb-community .grid{grid-template-columns:1fr}
+.rb-community .wide{grid-column:auto}
+.rb-community .hero,.rb-community .card{padding:17px}
+.rb-community{padding:25px 0}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-community">
+<div class="container">
+
+<header class="hero">
+    <span class="eyebrow">A PROFESSIONAL COMMUNITY</span>
+    <h1>Community Guidelines</h1>
+    <p>
+        RBiteZone brings professionals, recruiters, trainers,
+        and organizations together. These guidelines help
+        keep interactions respectful, useful, and professional.
+    </p>
+</header>
+
+<div class="grid">
+
+<section class="card">
+    <h2>1. Be Genuine</h2>
+    <p>
+        Use accurate information when creating accounts,
+        professional profiles, company pages, and trainer
+        profiles. Do not impersonate another person or
+        organization.
+    </p>
+</section>
+
+<section class="card">
+    <h2>2. Keep Opportunities Authentic</h2>
+    <p>
+        Recruiters should publish genuine job opportunities
+        and provide clear, relevant information. Do not
+        post misleading vacancies, fake offers, or deceptive
+        recruitment requests.
+    </p>
+</section>
+
+<section class="card">
+    <h2>3. Respect Other Members</h2>
+    <p>
+        Communicate professionally in posts, comments,
+        connection requests, and messages. Harassment,
+        threats, hate, discrimination, and abusive conduct
+        are not acceptable.
+    </p>
+</section>
+
+<section class="card">
+    <h2>4. Protect Personal Information</h2>
+    <p>
+        Do not publish another person's private information
+        without permission. Be thoughtful about the personal
+        and professional information you share publicly.
+    </p>
+</section>
+
+<section class="card">
+    <h2>5. Share Appropriate Content</h2>
+    <p>
+        Posts and messages should contribute to a
+        professional environment. Avoid spam, scams,
+        misleading promotions, and irrelevant repetitive
+        content.
+    </p>
+</section>
+
+<section class="card">
+    <h2>6. Respect Content Ownership</h2>
+    <p>
+        Only upload resumes, images, documents, course
+        materials, and other content that you own or
+        have permission to use.
+    </p>
+</section>
+
+<section class="card">
+    <h2>7. Use Learning Features Responsibly</h2>
+    <p>
+        Trainers should provide appropriate course
+        information and materials. Learners should
+        engage respectfully and avoid sharing paid
+        or restricted course content without permission.
+    </p>
+</section>
+
+<section class="card">
+    <h2>8. Keep the Platform Secure</h2>
+    <p>
+        Do not attempt to access another user's account,
+        interfere with platform services, misuse platform
+        features, or distribute harmful content.
+    </p>
+</section>
+
+<section class="card wide">
+    <h2>9. Reporting and Moderation</h2>
+    <p>
+        If you encounter suspicious job postings,
+        impersonation, abusive behavior, or inappropriate
+        content, use the reporting or support options
+        made available by RBiteZone.
+    </p>
+    <p>
+        Reported content may be reviewed and handled
+        according to applicable platform policies and
+        moderation procedures.
+    </p>
+    <div class="note">
+        <p>
+            By participating in the RBiteZone community,
+            users are expected to follow these guidelines
+            along with the platform's Terms & Conditions.
+        </p>
+    </div>
+</section>
+
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,388 @@
+
+{% load static %}
+
+<style>
+/* =========================================
+   RBITEZONE COMMUNITY FEED
+========================================= */
+
+.dashboard-feed {
+    --feed-navy: #123B78;
+    --feed-blue: #0876C9;
+    --feed-orange: #FF8500;
+    --feed-bg: #F4F7FC;
+    --feed-text: #25344A;
+    --feed-muted: #78869B;
+    --feed-border: #E7ECF3;
+
+    width: 100%;
+    margin: 24px 0;
+    color: var(--feed-text);
+    font-family: inherit;
+}
+
+.dashboard-feed * {
+    box-sizing: border-box;
+}
+
+.dashboard-feed .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.dashboard-feed .section-heading h2 {
+    margin: 0;
+    color: var(--feed-navy);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-feed .section-heading p {
+    margin: 5px 0 0;
+    color: var(--feed-muted);
+    font-size: 13px;
+}
+
+.dashboard-feed .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    background: var(--feed-navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.dashboard-feed .btn:hover {
+    background: var(--feed-blue);
+    transform: translateY(-1px);
+}
+
+/* Composer */
+
+.dashboard-feed .social-card {
+    background: #fff;
+    border: 1px solid var(--feed-border);
+    border-radius: 15px;
+    padding: 17px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 12px rgba(18, 59, 120, .035);
+}
+
+.dashboard-feed .composer-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 13px;
+}
+
+.dashboard-feed .composer-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--feed-navy), var(--feed-blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.dashboard-feed .composer-user {
+    min-width: 0;
+}
+
+.dashboard-feed .composer-user strong {
+    display: block;
+    color: var(--feed-navy);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.dashboard-feed .composer-user span {
+    display: block;
+    color: var(--feed-muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.dashboard-feed textarea {
+    width: 100%;
+    min-height: 105px;
+    resize: vertical;
+    padding: 14px;
+    border: 1px solid var(--feed-border);
+    border-radius: 11px;
+    background: #F9FBFE;
+    color: var(--feed-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    outline: none;
+    transition: .2s ease;
+}
+
+.dashboard-feed textarea::placeholder {
+    color: #98A4B5;
+}
+
+.dashboard-feed textarea:focus {
+    border-color: var(--feed-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8, 118, 201, .08);
+}
+
+.dashboard-feed .composer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 13px;
+}
+
+.dashboard-feed .file-upload {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--feed-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-feed input[type="file"] {
+    max-width: 100%;
+    font-size: 11px;
+    color: var(--feed-muted);
+}
+
+.dashboard-feed input[type="file"]::file-selector-button {
+    padding: 8px 11px;
+    margin-right: 8px;
+    border: 1px solid #DCE5F0;
+    border-radius: 8px;
+    background: #F1F6FC;
+    color: var(--feed-navy);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard-feed .publish-btn {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--feed-orange), #F36F00);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.dashboard-feed .publish-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(255, 133, 0, .22);
+}
+
+/* Feed list */
+
+.dashboard-feed .social-post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dashboard-feed .feed-empty {
+    padding: 30px 18px;
+    text-align: center;
+}
+
+.dashboard-feed .empty-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EDF5FF;
+    color: var(--feed-blue);
+    font-size: 23px;
+}
+
+.dashboard-feed .feed-empty h3 {
+    margin: 0 0 6px;
+    color: var(--feed-navy);
+    font-size: 15px;
+}
+
+.dashboard-feed .feed-empty p {
+    margin: 0;
+    color: var(--feed-muted);
+    font-size: 12px;
+}
+
+/* Included post card wrapper */
+
+.dashboard-feed .social-post-list > * {
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .dashboard-feed {
+        margin: 18px 0;
+    }
+
+    .dashboard-feed .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-feed .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .dashboard-feed .social-card {
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .dashboard-feed .composer-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .dashboard-feed .publish-btn {
+        width: 100%;
+    }
+
+    .dashboard-feed .file-upload {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-feed .btn {
+        width: 100%;
+    }
+}
+</style>
+
+<section class="dashboard-feed">
+
+    <!-- Feed heading -->
+    <div class="section-heading">
+        <div>
+            <h2>Community Feed</h2>
+            <p class="muted">
+                Connect, share ideas and grow with the RBiteZone community.
+            </p>
+        </div>
+
+        <a class="btn" href="{% url 'core:feed_home' %}">
+            Explore Community <span>→</span>
+        </a>
+    </div>
+
+    <!-- Create post -->
+    <div class="social-card">
+
+        <div class="composer-top">
+            <div class="composer-avatar">
+                {{ request.user.first_name|default:request.user.username|first|upper }}
+            </div>
+
+            <div class="composer-user">
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+                <span>Share something with your professional network</span>
+            </div>
+        </div>
+
+        <form
+            method="post"
+            action="{% url 'core:feed_post_create' %}"
+            enctype="multipart/form-data"
+        >
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ request.get_full_path }}"
+            >
+
+            <textarea
+                name="content"
+                maxlength="5000"
+                rows="3"
+                placeholder="What's happening in your professional journey?"
+            ></textarea>
+
+            <div class="composer-actions">
+                <div class="file-upload">
+                    <span>📷 Add an image</span>
+                    <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                    >
+                </div>
+
+                <button type="submit" class="publish-btn">
+                    Publish Update →
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Community posts -->
+    <div class="social-post-list">
+
+        {% for post in dashboard_posts %}
+            {% include "core/feed/_post_card.html" with post=post %}
+        {% empty %}
+
+            <div class="social-card feed-empty">
+                <div class="empty-icon">✦</div>
+
+                <h3>Your community starts here!</h3>
+
+                <p>
+                    Be the first to share an update, an achievement
+                    or a professional insight.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{# Preserve existing live-feed configuration #}
+
+{% if not feed_live_config_included %}
+    <div
+        id="feed-live-config"
+        data-live-url="{% url 'core:feed_live_updates' %}"
+    ></div>
+
+    <script
+        src="{% static 'core/js/social-feed.js' %}"
+        defer
+    ></script>
+{% endif %}

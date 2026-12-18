@@ -1,0 +1,122 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Cookie Policy | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-cookie{--navy:#123B78;--dark:#092B55;--orange:#FF8500;--muted:#778399;--border:#E8EDF4;font-family:"Segoe UI",Arial,sans-serif;padding:35px 0;background:#fff}
+.rb-cookie *{box-sizing:border-box}
+.rb-cookie .container{width:min(1050px,calc(100% - 40px));margin:auto}
+.rb-cookie .hero{padding:28px;border-radius:13px;background:linear-gradient(110deg,#092B55,#15538D);margin-bottom:20px;color:#fff}
+.rb-cookie .eyebrow{color:#FFB65F;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.rb-cookie h1{font-size:clamp(28px,4vw,39px);margin:10px 0}
+.rb-cookie .hero p{font-size:13px;line-height:1.8;color:#D8E7F7;margin:0}
+.rb-cookie .intro{padding:20px;border:1px solid var(--border);border-radius:10px;margin-bottom:14px}
+.rb-cookie .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rb-cookie .card{padding:20px;border:1px solid var(--border);border-radius:10px}
+.rb-cookie h2{font-size:16px;color:var(--navy);margin:0 0 10px}
+.rb-cookie p{font-size:12px;line-height:1.85;color:var(--muted);margin:0 0 9px}
+.rb-cookie .highlight{background:#F0F7FF}
+.rb-cookie .note{margin-top:14px;padding:14px;border-radius:8px;background:#FFF4E7;border-left:3px solid var(--orange)}
+@media(max-width:650px){
+.rb-cookie .container{width:calc(100% - 28px)}
+.rb-cookie .grid{grid-template-columns:1fr}
+.rb-cookie .hero,.rb-cookie .card,.rb-cookie .intro{padding:17px}
+.rb-cookie{padding:25px 0}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-cookie">
+<div class="container">
+
+<header class="hero">
+    <span class="eyebrow">WEBSITE PREFERENCES</span>
+    <h1>Cookie Policy</h1>
+    <p>
+        Learn about cookies and similar technologies that may be
+        used to support your experience when accessing RBiteZone.
+    </p>
+</header>
+
+<section class="intro">
+    <h2>What Are Cookies?</h2>
+    <p>
+        Cookies are small text files that websites may store on
+        your device. They can help websites remember information
+        about a session, preferences, or activity between visits.
+    </p>
+</section>
+
+<div class="grid">
+
+<section class="card">
+    <h2>1. Why Cookies May Be Used</h2>
+    <p>
+        RBiteZone may use cookies or similar technologies
+        to support website functionality, account sessions,
+        security, and user preferences.
+    </p>
+</section>
+
+<section class="card">
+    <h2>2. Essential Website Cookies</h2>
+    <p>
+        Some cookies may be necessary for features such as
+        maintaining a login session, supporting form security,
+        and enabling core website functions.
+    </p>
+    <p>
+        Django-based websites commonly use session and
+        CSRF-related cookies for these purposes.
+    </p>
+</section>
+
+<section class="card">
+    <h2>3. Preference Cookies</h2>
+    <p>
+        If implemented, preference cookies may help remember
+        choices that improve your experience, such as
+        interface or display preferences.
+    </p>
+</section>
+
+<section class="card">
+    <h2>4. Analytics and Third-Party Cookies</h2>
+    <p>
+        Third-party services may use cookies if integrated
+        into RBiteZone. The actual services, purposes,
+        cookie names, and retention periods should be
+        disclosed based on the integrations in use.
+    </p>
+</section>
+
+<section class="card">
+    <h2>5. Managing Cookies</h2>
+    <p>
+        Most web browsers allow you to review, block, or
+        delete cookies through their settings. Blocking
+        certain cookies may affect login sessions or
+        other website functions.
+    </p>
+</section>
+
+<section class="card highlight">
+    <h2>6. Policy Updates</h2>
+    <p>
+        This policy may be updated when website functionality
+        or cookie practices change. Review this page periodically
+        for the latest information.
+    </p>
+</section>
+
+</div>
+
+
+
+</div>
+</div>
+{% endblock %}

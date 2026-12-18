@@ -1,0 +1,862 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}{{ heading }} | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   RBITEZONE - TRAINER COURSE STUDIO
+========================================== */
+
+.course-editor {
+    --ce-navy: #123B78;
+    --ce-blue: #0876C9;
+    --ce-orange: #FF8500;
+    --ce-orange-dark: #E87500;
+    --ce-bg: #F4F7FC;
+    --ce-text: #25344A;
+    --ce-muted: #78869B;
+    --ce-border: #E7ECF3;
+
+    max-width: 1050px;
+    margin: 24px auto 55px;
+    padding: 0 18px;
+    color: var(--ce-text);
+}
+
+.course-editor * {
+    box-sizing: border-box;
+}
+
+/* Navigation */
+
+.course-editor .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ce-blue);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-bottom: 18px;
+}
+
+.course-editor .back-link:hover {
+    color: var(--ce-navy);
+}
+
+/* Header */
+
+.course-editor .editor-heading {
+    position: relative;
+    overflow: hidden;
+    padding: 27px;
+    margin-bottom: 19px;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #123B78 0%, #0876C9 100%);
+    color: white;
+}
+
+.course-editor .editor-heading::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 30px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: -65px;
+    top: -100px;
+    pointer-events: none;
+}
+
+.course-editor .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #FFD18E;
+}
+
+.course-editor .editor-heading h1 {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 7px;
+    color: white;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+.course-editor .editor-heading > p {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin: 0;
+    color: rgba(255,255,255,.8);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Publishing notice */
+
+.course-editor .publish-notice {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 690px;
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    background: rgba(255,255,255,.11);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.course-editor .notice-icon {
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: rgba(255,255,255,.17);
+    font-size: 15px;
+}
+
+.course-editor .course-limit-note {
+    position: relative;
+    z-index: 1;
+    margin: 10px 0 0 !important;
+    color: #FFE2BD !important;
+    font-size: 11px !important;
+}
+
+/* Main card */
+
+.course-editor .editor-card {
+    padding: 24px;
+    border: 1px solid var(--ce-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(18,59,120,.035);
+}
+
+.course-editor .card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 21px;
+    border-bottom: 1px solid var(--ce-border);
+}
+
+.course-editor .heading-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EDF5FF;
+    color: var(--ce-blue);
+    font-size: 19px;
+}
+
+.course-editor .card-heading h2 {
+    margin: 0;
+    color: var(--ce-navy);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.course-editor .card-heading p {
+    margin: 4px 0 0;
+    color: var(--ce-muted);
+    font-size: 11px;
+}
+
+/* Form */
+
+.course-editor .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 19px;
+}
+
+.course-editor .form-field {
+    min-width: 0;
+}
+
+.course-editor .form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.course-editor .form-field > label:not(.checkbox-label) {
+    display: block;
+    margin-bottom: 8px;
+    color: #34445C;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.course-editor .form-field input:not([type="checkbox"]):not([type="radio"]),
+.course-editor .form-field select,
+.course-editor .form-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #DDE5EF;
+    border-radius: 9px;
+    outline: none;
+    background: #FAFBFD;
+    color: var(--ce-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: .2s ease;
+}
+
+.course-editor .form-field textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.65;
+}
+
+.course-editor .form-field input:focus,
+.course-editor .form-field select:focus,
+.course-editor .form-field textarea:focus {
+    border-color: var(--ce-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+}
+
+.course-editor .form-field input[type="file"] {
+    padding: 9px;
+    font-size: 11px;
+}
+
+.course-editor .form-field input[type="file"]::file-selector-button {
+    padding: 7px 10px;
+    margin-right: 8px;
+    border: 0;
+    border-radius: 7px;
+    background: #EDF5FF;
+    color: var(--ce-navy);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.course-editor .form-field input[type="checkbox"],
+.course-editor .form-field input[type="radio"] {
+    accent-color: var(--ce-blue);
+}
+
+.course-editor .form-field small {
+    display: block;
+    margin-top: 7px;
+    color: var(--ce-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.course-editor .form-field small.field-error {
+    color: #D33D49;
+    font-weight: 700;
+}
+
+.course-editor .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 46px;
+    padding: 11px 13px;
+    border: 1px solid #E4EAF2;
+    border-radius: 9px;
+    background: #F9FBFE;
+    color: var(--ce-navy);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.course-editor .checkbox-label input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--ce-orange);
+}
+
+.course-editor .form-errors {
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #F2C7CB;
+    border-radius: 9px;
+    background: #FFF3F3;
+    color: #B4232D;
+    font-size: 12px;
+}
+
+/* Form actions */
+
+.course-editor .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid var(--ce-border);
+}
+
+.course-editor .save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 43px;
+    padding: 11px 21px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #FF8500, #F16F00);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.course-editor .save-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 13px rgba(255,133,0,.2);
+}
+
+.course-editor .cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    padding: 11px 18px;
+    border: 1px solid var(--ce-border);
+    border-radius: 9px;
+    color: var(--ce-muted);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.course-editor .cancel-button:hover {
+    border-color: var(--ce-blue);
+    color: var(--ce-blue);
+    background: #F5F9FF;
+}
+
+/* Lesson manager */
+
+.course-editor .lessons-manager {
+    margin-top: 30px;
+}
+
+.course-editor .manager-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.course-editor .manager-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.course-editor .manager-title-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EDF5FF;
+    color: var(--ce-blue);
+    font-size: 19px;
+}
+
+.course-editor .eyebrow.dark {
+    color: var(--ce-orange-dark);
+}
+
+.course-editor .manager-heading h2 {
+    margin: 5px 0 3px;
+    color: var(--ce-navy);
+    font-size: 20px;
+    font-weight: 850;
+}
+
+.course-editor .manager-heading p {
+    margin: 0;
+    color: var(--ce-muted);
+    font-size: 11px;
+}
+
+.course-editor .add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 15px;
+    border-radius: 9px;
+    background: var(--ce-navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.course-editor .add-button:hover {
+    background: var(--ce-blue);
+    transform: translateY(-1px);
+}
+
+/* Lesson list */
+
+.course-editor .manager-list {
+    overflow: hidden;
+    border: 1px solid var(--ce-border);
+    border-radius: 13px;
+    background: #fff;
+}
+
+.course-editor .manager-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 15px 17px;
+    border-bottom: 1px solid #EDF1F6;
+    transition: .2s ease;
+}
+
+.course-editor .manager-row:last-child {
+    border-bottom: 0;
+}
+
+.course-editor .manager-row:hover {
+    background: #FAFCFF;
+}
+
+.course-editor .manager-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #EDF5FF;
+    color: var(--ce-blue);
+    font-size: 16px;
+}
+
+.course-editor .manager-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-editor .manager-info strong {
+    display: block;
+    color: var(--ce-navy);
+    font-size: 12px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.course-editor .manager-info small {
+    display: block;
+    margin-top: 5px;
+    color: var(--ce-muted);
+    font-size: 10px;
+}
+
+.course-editor .preview-badge {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #FFF3E4;
+    color: #C96A00;
+    font-size: 9px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.course-editor .edit-link,
+.course-editor .delete-link {
+    padding: 7px 10px;
+    border: 1px solid #E3EAF3;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ce-blue);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 850;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.course-editor .edit-link:hover {
+    border-color: var(--ce-blue);
+    background: #EDF5FF;
+}
+
+.course-editor .delete-link {
+    border-color: #F5D9DC;
+    color: #C43E49;
+}
+
+.course-editor .delete-link:hover {
+    background: #FFF1F2;
+    border-color: #E9AEB4;
+}
+
+.course-editor .manager-row form {
+    margin: 0;
+}
+
+.course-editor .manager-empty {
+    padding: 35px 18px;
+    text-align: center;
+    color: var(--ce-muted);
+    font-size: 12px;
+}
+
+.course-editor .empty-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 11px;
+    border-radius: 13px;
+    background: #EDF5FF;
+    color: var(--ce-blue);
+    font-size: 21px;
+}
+
+.course-editor .manager-empty strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--ce-navy);
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media(max-width:700px) {
+    .course-editor {
+        padding: 0 12px;
+        margin-top: 17px;
+    }
+
+    .course-editor .editor-heading {
+        padding: 21px;
+    }
+
+    .course-editor .editor-card {
+        padding: 17px;
+    }
+
+    .course-editor .form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .course-editor .form-field.full-width {
+        grid-column: auto;
+    }
+
+    .course-editor .manager-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .course-editor .manager-row {
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 13px;
+    }
+
+    .course-editor .manager-info {
+        flex-basis: calc(100% - 55px);
+    }
+
+    .course-editor .preview-badge {
+        margin-left: 48px;
+    }
+
+    .course-editor .manager-row form {
+        margin-left: auto;
+    }
+}
+
+@media(max-width:420px) {
+    .course-editor .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .course-editor .save-button,
+    .course-editor .cancel-button {
+        width: 100%;
+    }
+
+    .course-editor .add-button {
+        width: 100%;
+    }
+}
+</style>
+
+<section class="course-editor">
+
+    <!-- Back navigation -->
+    <a href="{% url 'core:trainer_course_list' %}" class="back-link">
+        ← Back to your courses
+    </a>
+
+    <!-- Header -->
+    <header class="editor-heading">
+
+        <span class="eyebrow">
+            ✦ TRAINER STUDIO
+        </span>
+
+        <h1>{{ heading }}</h1>
+
+        <p>
+            Build a valuable learning experience. Configure your course
+            information, pricing, lessons and publishing settings.
+        </p>
+
+        <div class="publish-notice">
+            <span class="notice-icon">✦</span>
+
+            <span>
+                {% if has_unlimited_access %}
+                    Premium course publishing is enabled for your account.
+                {% else %}
+                    Your free access includes one course. Upgrade to Premium
+                    for unlimited course publishing.
+                {% endif %}
+            </span>
+        </div>
+
+        {% if not has_unlimited_access and not course %}
+            <p class="course-limit-note">
+                Your free course entitlement counts toward your one-course limit.
+            </p>
+        {% endif %}
+
+    </header>
+
+    <!-- Course editor form -->
+    <form method="post" enctype="multipart/form-data" class="editor-card">
+
+        {% csrf_token %}
+
+        <div class="card-heading">
+            <div class="heading-icon">▤</div>
+
+            <div>
+                <h2>Course Information</h2>
+                <p>Enter the essential details of your learning program.</p>
+            </div>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-grid">
+
+            {% for field in form %}
+
+                <div class="form-field {% if field.name == 'description' or field.name == 'thumbnail' or field.name == 'is_free' %}full-width{% endif %}">
+
+                    {% if field.field.widget.input_type == "checkbox" %}
+
+                        <label class="checkbox-label">
+                            {{ field }}
+                            <span>{{ field.label }}</span>
+                        </label>
+
+                    {% else %}
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                    {% endif %}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="form-actions">
+
+            <button class="save-button" type="submit">
+                Save and publish course →
+            </button>
+
+            <a href="{% url 'core:trainer_course_list' %}" class="cancel-button">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Lesson management -->
+    {% if course %}
+
+        <section class="lessons-manager">
+
+            <div class="manager-heading">
+
+                <div class="manager-title">
+
+                    <div class="manager-title-icon">▤</div>
+
+                    <div>
+                        <span class="eyebrow dark">COURSE CONTENT</span>
+                        <h2>Manage Lessons</h2>
+                        <p>Organize videos, PDFs and text lessons.</p>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'core:trainer_lesson_create' course.pk %}" class="add-button">
+                    + Add New Lesson
+                </a>
+
+            </div>
+
+            <div class="manager-list">
+
+                {% for lesson in lessons %}
+
+                    <div class="manager-row">
+
+                        <div class="manager-icon">
+                            {% if lesson.content_type == "VIDEO" %}
+                                ▶
+                            {% elif lesson.content_type == "PDF" %}
+                                ▤
+                            {% else %}
+                                ≡
+                            {% endif %}
+                        </div>
+
+                        <div class="manager-info">
+
+                            <strong>
+                                {{ lesson.order }}. {{ lesson.title }}
+                            </strong>
+
+                            <small>
+                                {{ lesson.get_content_type_display }}
+                                {% if lesson.duration_minutes %}
+                                    · {{ lesson.duration_minutes }} minutes
+                                {% endif %}
+                            </small>
+
+                        </div>
+
+                        {% if lesson.is_preview %}
+                            <span class="preview-badge">FREE PREVIEW</span>
+                        {% endif %}
+
+                        <a href="{% url 'core:trainer_lesson_edit' lesson.pk %}" class="edit-link">
+                            Edit
+                        </a>
+
+                        <form
+                            method="post"
+                            action="{% url 'core:trainer_lesson_delete' lesson.pk %}"
+                            onsubmit="return confirm('Delete this lesson and its progress records?')"
+                        >
+                            {% csrf_token %}
+
+                            <button class="delete-link" type="submit">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="manager-empty">
+
+                        <div class="empty-icon">＋</div>
+
+                        <strong>No lessons added yet</strong>
+
+                        Start building your course by adding your first lesson.
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</section>
+
+<script>
+(function () {
+    const freeCheckbox = document.getElementById("id_is_free");
+    const priceInput = document.getElementById("id_price");
+
+    if (!freeCheckbox || !priceInput) return;
+
+    function updatePrice() {
+        priceInput.readOnly = freeCheckbox.checked;
+
+        if (freeCheckbox.checked) {
+            priceInput.value = "0.00";
+        }
+    }
+
+    freeCheckbox.addEventListener("change", updatePrice);
+    updatePrice();
+})();
+</script>
+
+{% endblock %}

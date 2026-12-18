@@ -1,0 +1,1779 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Analytics | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+/* =========================================================
+   RBITEZONE — PREMIUM ANALYTICS
+========================================================= */
+
+.analytics-page,
+.analytics-page * {
+    box-sizing: border-box;
+}
+
+.analytics-page {
+    --navy: #123B78;
+    --blue: #0876C9;
+    --orange: #FF8500;
+    --orange-dark: #E87500;
+    --bg: #F4F7FC;
+    --white: #FFFFFF;
+    --text: #25344A;
+    --muted: #78869B;
+    --border: #E7ECF3;
+    --green: #119968;
+    --red: #D94B4B;
+
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--text);
+    overflow: hidden;
+}
+
+.analytics-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.analytics-page h1,
+.analytics-page h2,
+.analytics-page h3,
+.analytics-page p {
+    overflow-wrap: anywhere;
+}
+
+/* HEADER */
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(120deg, #102F63, #15569A 65%, #0876C9);
+    box-shadow: 0 12px 30px rgba(18, 59, 120, .13);
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-header::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    border: 35px solid rgba(255,255,255,.07);
+    right: -65px;
+    top: -110px;
+    pointer-events: none;
+}
+
+.analytics-header-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.analytics-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+    color: #FFD27B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.analytics-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.analytics-header p {
+    max-width: 550px;
+    margin: 8px 0 0;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.analytics-date {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 155px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+}
+
+.analytics-date span {
+    color: rgba(255,255,255,.7);
+    font-size: 10px;
+}
+
+.analytics-date strong {
+    color: #fff;
+    font-size: 13px;
+}
+
+/* NAVIGATION */
+
+.analytics-tabs {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 24px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.analytics-tabs a {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.analytics-tabs a:hover {
+    color: var(--navy);
+    background: #EDF5FC;
+}
+
+.analytics-tabs a.active {
+    color: #fff;
+    background: var(--navy);
+}
+
+/* SECTIONS */
+
+.analytics-section {
+    min-width: 0;
+    margin-bottom: 32px;
+    scroll-margin-top: 25px;
+}
+
+.role-analytics-section {
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.analytics-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.analytics-section-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.4px;
+}
+
+.analytics-section-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.premium-indicator,
+.analytics-upgrade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.premium-indicator {
+    color: #946200;
+    background: #FFF4D5;
+    border: 1px solid #F5E3AE;
+}
+
+.analytics-upgrade {
+    color: #fff;
+    background: var(--orange);
+    box-shadow: 0 4px 12px rgba(255,133,0,.16);
+    transition: .2s ease;
+}
+
+.analytics-upgrade:hover {
+    background: var(--orange-dark);
+    transform: translateY(-1px);
+}
+
+/* KPI GRID */
+
+.analytics-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.analytics-kpi-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25, 45, 75, .035);
+    transition: .2s ease;
+}
+
+.analytics-kpi-card:hover {
+    border-color: #C8DDF1;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 22px rgba(25, 45, 75, .07);
+}
+
+.kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.kpi-top span {
+    min-width: 0;
+}
+
+.kpi-top i {
+    display: grid;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--blue);
+    background: #EAF4FC;
+    font-size: 13px;
+}
+
+.analytics-kpi-card h3 {
+    margin: 14px 0 5px;
+    color: var(--navy);
+    font-size: clamp(21px, 2vw, 28px);
+    font-weight: 850;
+    letter-spacing: -.6px;
+    overflow-wrap: anywhere;
+}
+
+.kpi-caption {
+    color: #9AA5B5;
+    font-size: 10px;
+}
+
+/* PROFILE COMPLETION */
+
+.profile-completion-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+}
+
+.profile-completion-card h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.profile-completion-card p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.completion-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(420px, 50%);
+    min-width: 0;
+}
+
+.completion-track {
+    flex: 1;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #EAF0F6;
+}
+
+.completion-track div {
+    height: 100%;
+    max-width: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+}
+
+.completion-progress strong {
+    min-width: 40px;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+/* CHARTS */
+
+.analytics-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.analytics-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25, 45, 75, .035);
+}
+
+.chart-heading {
+    min-height: 35px;
+    margin-bottom: 13px;
+}
+
+.chart-heading h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.chart-heading p {
+    margin: 5px 0 0;
+    color: #929DAE;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 255px;
+}
+
+.analytics-locked {
+    display: flex;
+    min-height: 255px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 10px;
+    background: #F6F9FD;
+    text-align: center;
+}
+
+.analytics-locked > i {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--orange-dark);
+    background: #FFF0DC;
+    font-size: 16px;
+}
+
+.analytics-locked h3 {
+    margin: 12px 0 5px;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.analytics-locked p {
+    max-width: 270px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.analytics-locked a {
+    margin-top: 11px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+/* TABLES */
+
+.analytics-table-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.analytics-table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #C7D5E5 transparent;
+}
+
+.analytics-table {
+    width: 100%;
+    min-width: 380px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.analytics-table th {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    color: #8A96A8;
+    font-size: 9px;
+    font-weight: 850;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.analytics-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #F0F3F7;
+    color: #526177;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.analytics-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.analytics-table td strong {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.analytics-table td small {
+    display: block;
+    margin-top: 4px;
+    color: #98A4B5;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    color: #596579;
+    background: #F0F3F7;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-pill.success {
+    color: #087A50;
+    background: #E5F7EF;
+}
+
+.status-pill.danger {
+    color: #BD3434;
+    background: #FFF0F0;
+}
+
+/* REVENUE */
+
+.revenue-heading {
+    margin-top: 26px;
+}
+
+.revenue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.revenue-grid .analytics-kpi-card {
+    border-top: 3px solid var(--orange);
+}
+
+.revenue-grid .analytics-kpi-card h3 {
+    color: var(--navy);
+}
+
+/* CHART CANVAS SAFETY */
+
+.analytics-page canvas {
+    max-width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .analytics-page {
+        padding: 20px;
+    }
+
+    .analytics-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 760px) {
+    .analytics-page {
+        padding: 15px;
+    }
+
+    .analytics-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .analytics-date {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .analytics-chart-grid,
+    .analytics-table-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analytics-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-completion-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .completion-progress {
+        width: 100%;
+    }
+
+    .revenue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .analytics-page {
+        padding: 10px;
+    }
+
+    .analytics-header {
+        gap: 16px;
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .analytics-header h1 {
+        font-size: 24px;
+    }
+
+    .analytics-header p {
+        font-size: 11px;
+    }
+
+    .analytics-tabs {
+        margin-bottom: 19px;
+    }
+
+    .analytics-tabs a {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .analytics-section {
+        margin-bottom: 25px;
+    }
+
+    .analytics-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .analytics-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .analytics-kpi-card {
+        padding: 12px;
+        border-radius: 11px;
+    }
+
+    .kpi-top {
+        align-items: flex-start;
+        font-size: 10px;
+    }
+
+    .kpi-top i {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .analytics-kpi-card h3 {
+        margin-top: 11px;
+        font-size: 21px;
+    }
+
+    .kpi-caption {
+        font-size: 9px;
+    }
+
+    .analytics-card {
+        padding: 14px;
+        border-radius: 11px;
+    }
+
+    .chart-container {
+        height: 225px;
+    }
+
+    .analytics-locked {
+        min-height: 225px;
+    }
+
+    .revenue-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analytics-upgrade,
+    .premium-indicator {
+        max-width: 100%;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .analytics-table {
+        min-width: 380px;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+    .analytics-page {
+        padding: 8px;
+    }
+
+    .analytics-header {
+        padding: 15px;
+    }
+
+    .analytics-header h1 {
+        font-size: 21px;
+    }
+
+    .analytics-kpi-card {
+        padding: 10px;
+    }
+
+    .analytics-kpi-card h3 {
+        font-size: 19px;
+    }
+
+    .analytics-card {
+        padding: 11px;
+    }
+
+    .analytics-section-heading h2 {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .analytics-page *,
+    .analytics-page *::before,
+    .analytics-page *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+
+<div class="analytics-page">
+
+    <!-- HEADER -->
+    <div class="analytics-header">
+        <div class="analytics-header-content">
+            <span class="analytics-eyebrow">
+                <i class="fa-solid fa-chart-line"></i>
+                RBITEZONE INSIGHTS
+            </span>
+
+            <h1>{{ page_title }}</h1>
+
+            <p>
+                Track your performance, engagement and growth
+                using real-time platform data.
+            </p>
+        </div>
+
+        <div class="analytics-date">
+            <span>Reporting period</span>
+            <strong>Last 6 months</strong>
+        </div>
+    </div>
+
+    <!-- ROLE NAVIGATION -->
+    <nav class="analytics-tabs">
+
+        {% if is_admin %}
+
+            <a href="#platform" class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                Platform Overview
+            </a>
+
+        {% else %}
+
+            <a href="#professional" class="active">
+                <i class="fa-solid fa-user"></i>
+                Professional Analytics
+            </a>
+
+            {% if is_recruiter %}
+                <a href="#recruiter">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Recruiter Analytics
+                </a>
+            {% endif %}
+
+            {% if is_trainer %}
+                <a href="#trainer">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Trainer Analytics
+                </a>
+            {% endif %}
+
+        {% endif %}
+
+    </nav>
+
+    <!-- SUPERUSER ANALYTICS -->
+    {% if is_admin %}
+
+    <section id="platform" class="analytics-section">
+
+        <div class="analytics-section-heading">
+            <div>
+                <h2>Platform Overview</h2>
+                <p>Monitor the complete RBiteZone ecosystem.</p>
+            </div>
+        </div>
+
+        <div class="analytics-kpi-grid">
+
+            {% for item in kpis %}
+            <div class="analytics-kpi-card">
+
+                <div class="kpi-top">
+                    <span>{{ item.label }}</span>
+                    <i class="fa-solid fa-chart-simple"></i>
+                </div>
+
+                <h3>{{ item.value|default:0 }}</h3>
+
+                <span class="kpi-caption">
+                    Platform-wide metric
+                </span>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="analytics-chart-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>User distribution</h3>
+                    <p>Users grouped by account role</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="platformRoleChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Registration growth</h3>
+                    <p>New registrations over six months</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="platformRegistrationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Application pipeline</h3>
+                    <p>Current job application statuses</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="platformApplicationChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="analytics-section-heading revenue-heading">
+            <div>
+                <h2>Revenue overview</h2>
+                <p>Values from the available subscription and payment records.</p>
+            </div>
+        </div>
+
+        <div class="analytics-kpi-grid revenue-grid">
+
+            <div class="analytics-kpi-card">
+                <span class="kpi-caption">Active company plan value</span>
+                <h3>₹{{ revenue_company|floatformat:2 }}</h3>
+            </div>
+
+            <div class="analytics-kpi-card">
+                <span class="kpi-caption">Paid course transactions</span>
+                <h3>₹{{ revenue_courses|floatformat:2 }}</h3>
+            </div>
+
+            <div class="analytics-kpi-card">
+                <span class="kpi-caption">Active Premium plan value</span>
+                <h3>₹{{ revenue_premium|floatformat:2 }}</h3>
+            </div>
+
+        </div>
+
+        <div class="analytics-table-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Recent registrations</h3>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in recent_users %}
+                            <tr>
+                                <td>
+                                    <strong>
+                                        {{ item.get_full_name|default:item.username }}
+                                    </strong>
+                                    <small>{{ item.email }}</small>
+                                </td>
+
+                                <td>{{ item.get_role_display }}</td>
+
+                                <td>{{ item.created_at|date:"d M Y" }}</td>
+
+                                <td>
+                                    {% if item.is_active %}
+                                        <span class="status-pill success">Active</span>
+                                    {% else %}
+                                        <span class="status-pill danger">Inactive</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4">No registrations found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Recent applications</h3>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Job</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for application in recent_applications %}
+                            <tr>
+                                <td>{{ application.applicant.username }}</td>
+
+                                <td>
+                                    {{ application.job.title }}
+                                    <small>{{ application.job.company.name }}</small>
+                                </td>
+
+                                <td>
+                                    <span class="status-pill">
+                                        {{ application.get_status_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3">No applications found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% else %}
+
+    <!-- SHARED PROFESSIONAL ANALYTICS -->
+    <section id="professional" class="analytics-section">
+
+        <div class="analytics-section-heading">
+            <div>
+                <h2>Professional Analytics</h2>
+                <p>
+                    Understand how your professional profile
+                    performs across RBiteZone.
+                </p>
+            </div>
+
+            {% if is_premium %}
+                <span class="premium-indicator">
+                    <i class="fa-solid fa-crown"></i>
+                    Premium Analytics
+                </span>
+            {% else %}
+                <a href="{% url 'core:premium_plans' %}"
+                   class="analytics-upgrade">
+                    <i class="fa-solid fa-crown"></i>
+                    Upgrade to Premium
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="analytics-kpi-grid">
+
+            {% for item in professional_kpis %}
+            <div class="analytics-kpi-card">
+
+                <div class="kpi-top">
+                    <span>{{ item.label }}</span>
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h3>{{ item.value }}</h3>
+
+                <span class="kpi-caption">
+                    Your professional profile
+                </span>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="profile-completion-card">
+
+            <div>
+                <h3>Profile completeness</h3>
+                <p>Complete your profile to improve visibility.</p>
+            </div>
+
+            <div class="completion-progress">
+                <div class="completion-track">
+                    <div style="width: {{ profile_completion }}%;"></div>
+                </div>
+
+                <strong>{{ profile_completion }}%</strong>
+            </div>
+
+        </div>
+
+        <div class="analytics-chart-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Profile views</h3>
+                    <p>Monthly profile visibility</p>
+                </div>
+
+                {% if is_premium %}
+                    <div class="chart-container">
+                        <canvas id="profileViewsChart"></canvas>
+                    </div>
+                {% else %}
+                    <div class="analytics-locked">
+                        <i class="fa-solid fa-lock"></i>
+                        <h3>Profile view trends</h3>
+                        <p>
+                            Upgrade to Premium to unlock historical
+                            profile-view trends.
+                        </p>
+                        <a href="{% url 'core:premium_plans' %}">
+                            Explore Premium
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Contact views</h3>
+                    <p>Monthly contact engagement</p>
+                </div>
+
+                {% if is_premium %}
+                    <div class="chart-container">
+                        <canvas id="contactViewsChart"></canvas>
+                    </div>
+                {% else %}
+                    <div class="analytics-locked">
+                        <i class="fa-solid fa-lock"></i>
+                        <h3>Contact view trends</h3>
+                        <p>
+                            Upgrade to Premium to unlock detailed
+                            contact-view trends.
+                        </p>
+                        <a href="{% url 'core:premium_plans' %}">
+                            Explore Premium
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>My job applications</h3>
+                    <p>Application status distribution</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="myApplicationsChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="analytics-table-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Recent profile visitors</h3>
+                    <p>
+                        {% if is_premium %}
+                            Full viewer history
+                        {% else %}
+                            Free preview — latest three records
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Visitor</th>
+                                <th>Viewed on</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in profile_view_records %}
+                            <tr>
+                                <td>
+                                    {% if item.viewer %}
+                                        {{ item.viewer.get_full_name|default:item.viewer.username }}
+                                    {% else %}
+                                        Anonymous visitor
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.viewed_at|date:"d M Y, h:i A" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2">No profile views yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Recent contact viewers</h3>
+                    <p>
+                        {% if is_premium %}
+                            Full contact-view history
+                        {% else %}
+                            Free preview — latest three records
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Visitor</th>
+                                <th>Viewed on</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for item in contact_view_records %}
+                            <tr>
+                                <td>
+                                    {% if item.viewer %}
+                                        {{ item.viewer.get_full_name|default:item.viewer.username }}
+                                    {% else %}
+                                        Anonymous visitor
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.viewed_at|date:"d M Y, h:i A" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2">No contact views yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RECRUITER ANALYTICS -->
+    {% if is_recruiter %}
+
+    <section id="recruiter" class="analytics-section role-analytics-section">
+
+        <div class="analytics-section-heading">
+            <div>
+                <span class="analytics-eyebrow" style="color:var(--orange-dark)">
+                    RECRUITER INSIGHTS
+                </span>
+                <h2>Recruiter Analytics</h2>
+                <p>
+                    Monitor your hiring activity, jobs and candidate pipeline.
+                </p>
+            </div>
+        </div>
+
+        <div class="analytics-kpi-grid">
+
+            {% for item in recruiter_kpis %}
+            <div class="analytics-kpi-card">
+                <div class="kpi-top">
+                    <span>{{ item.label }}</span>
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3>{{ item.value }}</h3>
+                <span class="kpi-caption">Recruiter performance</span>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="analytics-chart-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Job status distribution</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="recruiterJobStatusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Hiring pipeline</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="recruiterHiringChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Application trends</h3>
+                    <p>Applications received over six months</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="recruiterTrendChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="analytics-table-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Top performing jobs</h3>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Job title</th>
+                                <th>Company</th>
+                                <th>Applications</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for job in top_recruiter_jobs %}
+                            <tr>
+                                <td>{{ job.title }}</td>
+                                <td>{{ job.company.name }}</td>
+                                <td>{{ job.application_count }}</td>
+                                <td>{{ job.get_status_display }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4">No jobs found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Recent candidate applications</h3>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Candidate</th>
+                                <th>Job</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for application in recent_recruiter_applications %}
+                            <tr>
+                                <td>{{ application.applicant.username }}</td>
+                                <td>{{ application.job.title }}</td>
+                                <td>{{ application.get_status_display }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3">No applications received.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <!-- TRAINER ANALYTICS -->
+    {% if is_trainer %}
+
+    <section id="trainer" class="analytics-section role-analytics-section">
+
+        <div class="analytics-section-heading">
+            <div>
+                <span class="analytics-eyebrow" style="color:var(--orange-dark)">
+                    TRAINER INSIGHTS
+                </span>
+                <h2>Trainer Analytics</h2>
+                <p>
+                    Understand course performance, learner activity
+                    and course revenue.
+                </p>
+            </div>
+        </div>
+
+        <div class="analytics-kpi-grid">
+
+            {% for item in trainer_kpis %}
+            <div class="analytics-kpi-card">
+                <div class="kpi-top">
+                    <span>{{ item.label }}</span>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3>{{ item.value }}</h3>
+                <span class="kpi-caption">Trainer performance</span>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="analytics-chart-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Course-wise enrollments</h3>
+                    <p>Compare learner enrollment by course</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trainerCourseChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Course completion</h3>
+                    <p>Completed enrollments by course</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trainerCompletionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Enrollment growth</h3>
+                    <p>New course enrollments over six months</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trainerTrendChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="analytics-table-grid">
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Top courses</h3>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Enrollments</th>
+                                <th>Published</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for course in top_trainer_courses %}
+                            <tr>
+                                <td>{{ course.title }}</td>
+                                <td>{{ course.enrollment_count }}</td>
+                                <td>
+                                    {% if course.is_published %}
+                                        <span class="status-pill success">Published</span>
+                                    {% else %}
+                                        <span class="status-pill danger">Unpublished</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3">No courses created yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="chart-heading">
+                    <h3>Recent enrollments</h3>
+                </div>
+
+                <div class="analytics-table-wrap">
+                    <table class="analytics-table">
+                        <thead>
+                            <tr>
+                                <th>Learner</th>
+                                <th>Course</th>
+                                <th>Enrolled</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for enrollment in recent_enrollments %}
+                            <tr>
+                                <td>{{ enrollment.learner.username }}</td>
+                                <td>{{ enrollment.course.title }}</td>
+                                <td>{{ enrollment.enrolled_at|date:"d M Y" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3">No enrollments yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    {% endif %}
+
+</div>
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartFont = {
+        family: "Inter, Arial, sans-serif"
+    };
+
+    const gridColor = "rgba(148, 163, 184, 0.15)";
+
+    function makeChart(id, type, labels, datasets, options = {}) {
+        const canvas = document.getElementById(id);
+
+        if (!canvas || typeof Chart === "undefined") return;
+
+        new Chart(canvas, {
+            type: type,
+
+            data: {
+                labels: labels,
+                datasets: datasets
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                resizeDelay: 100,
+
+                plugins: {
+                    legend: {
+                        display: type === "doughnut" || type === "pie",
+                        position: "bottom",
+                        labels: {
+                            boxWidth: 10,
+                            boxHeight: 10,
+                            padding: 14,
+                            font: {
+                                size: 10,
+                                family: chartFont.family
+                            }
+                        }
+                    }
+                },
+
+                scales: (
+                    type === "doughnut" || type === "pie"
+                ) ? {} : {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 0,
+                            autoSkip: true,
+                            font: {
+                                size: 10
+                            }
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: gridColor
+                        },
+                        ticks: {
+                            precision: 0,
+                            font: {
+                                size: 10
+                            }
+                        }
+                    }
+                },
+
+                ...options
+            }
+        });
+    }
+
+    // SUPERUSER CHARTS
+
+    makeChart(
+        "platformRoleChart",
+        "doughnut",
+        {{ role_chart_labels|default:"[]"|safe }},
+        [{
+            data: {{ role_chart_values|default:"[]"|safe }},
+            backgroundColor: [
+                "#123B78",
+                "#0876C9",
+                "#FF8500",
+                "#19A477"
+            ],
+            borderWidth: 0
+        }]
+    );
+
+    makeChart(
+        "platformRegistrationChart",
+        "line",
+        {{ trend_labels|default:"[]"|safe }},
+        [{
+            label: "Registrations",
+            data: {{ trend_values|default:"[]"|safe }},
+            borderColor: "#0876C9",
+            backgroundColor: "rgba(8, 118, 201, 0.12)",
+            fill: true,
+            tension: 0.4
+        }]
+    );
+
+    makeChart(
+        "platformApplicationChart",
+        "doughnut",
+        {{ application_labels|default:"[]"|safe }},
+        [{
+            data: {{ application_values|default:"[]"|safe }},
+            backgroundColor: [
+                "#123B78",
+                "#0876C9",
+                "#8B5CF6",
+                "#FF8500",
+                "#19A477",
+                "#EF4444"
+            ],
+            borderWidth: 0
+        }]
+    );
+
+    // PROFESSIONAL CHARTS
+
+    makeChart(
+        "profileViewsChart",
+        "line",
+        {{ view_chart_labels|default:"[]"|safe }},
+        [{
+            label: "Profile views",
+            data: {{ view_chart_values|default:"[]"|safe }},
+            borderColor: "#0876C9",
+            backgroundColor: "rgba(8, 118, 201, 0.12)",
+            fill: true,
+            tension: 0.4
+        }]
+    );
+
+    makeChart(
+        "contactViewsChart",
+        "bar",
+        {{ contact_chart_labels|default:"[]"|safe }},
+        [{
+            label: "Contact views",
+            data: {{ contact_chart_values|default:"[]"|safe }},
+            backgroundColor: "#FF8500",
+            borderRadius: 7
+        }]
+    );
+
+    makeChart(
+        "myApplicationsChart",
+        "doughnut",
+        {{ application_status_labels|default:"[]"|safe }},
+        [{
+            data: {{ application_status_values|default:"[]"|safe }},
+            backgroundColor: [
+                "#64748B",
+                "#0876C9",
+                "#8B5CF6",
+                "#FF8500",
+                "#19A477",
+                "#EF4444"
+            ],
+            borderWidth: 0
+        }]
+    );
+
+    // RECRUITER CHARTS
+
+    makeChart(
+        "recruiterJobStatusChart",
+        "doughnut",
+        {{ job_status_labels|default:"[]"|safe }},
+        [{
+            data: {{ job_status_values|default:"[]"|safe }},
+            backgroundColor: [
+                "#94A3B8",
+                "#19A477",
+                "#EF4444"
+            ],
+            borderWidth: 0
+        }]
+    );
+
+    makeChart(
+        "recruiterHiringChart",
+        "bar",
+        {{ hiring_status_labels|default:"[]"|safe }},
+        [{
+            label: "Candidates",
+            data: {{ hiring_status_values|default:"[]"|safe }},
+            backgroundColor: "#0876C9",
+            borderRadius: 7
+        }]
+    );
+
+    makeChart(
+        "recruiterTrendChart",
+        "line",
+        {{ recruiter_trend_labels|default:"[]"|safe }},
+        [{
+            label: "Applications",
+            data: {{ recruiter_trend_values|default:"[]"|safe }},
+            borderColor: "#FF8500",
+            backgroundColor: "rgba(255, 133, 0, 0.12)",
+            fill: true,
+            tension: 0.4
+        }]
+    );
+
+    // TRAINER CHARTS
+
+    makeChart(
+        "trainerCourseChart",
+        "bar",
+        {{ course_chart_labels|default:"[]"|safe }},
+        [{
+            label: "Enrollments",
+            data: {{ course_enrollment_values|default:"[]"|safe }},
+            backgroundColor: "#0876C9",
+            borderRadius: 7
+        }]
+    );
+
+    makeChart(
+        "trainerCompletionChart",
+        "bar",
+        {{ course_chart_labels|default:"[]"|safe }},
+        [{
+            label: "Completed enrollments",
+            data: {{ course_completion_values|default:"[]"|safe }},
+            backgroundColor: "#19A477",
+            borderRadius: 7
+        }]
+    );
+
+    makeChart(
+        "trainerTrendChart",
+        "line",
+        {{ trainer_trend_labels|default:"[]"|safe }},
+        [{
+            label: "Enrollments",
+            data: {{ trainer_trend_values|default:"[]"|safe }},
+            borderColor: "#FF8500",
+            backgroundColor: "rgba(255, 133, 0, 0.12)",
+            fill: true,
+            tension: 0.4
+        }]
+    );
+
+});
+</script>
+
+{% endblock %}

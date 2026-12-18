@@ -1,0 +1,1173 @@
+
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="rb-premium-page">
+
+    <!-- HERO -->
+    <section class="rb-premium-hero">
+        <div class="premium-hero-content">
+            <span class="premium-eyebrow">
+                <span class="crown-icon">♛</span> RBITEZONE PREMIUM
+            </span>
+
+            <h1>Unlock more insights.<br>
+                <span>Accelerate your growth.</span>
+            </h1>
+
+            <p>
+                Make your professional presence more powerful.
+                Discover who's viewing your profile, understand engagement,
+                and unlock exclusive benefits with RBiteZone Premium.
+            </p>
+
+            <div class="hero-actions">
+                <a class="premium-primary-btn"
+                   href="{% url 'core:premium_dashboard' %}">
+                    View Premium Dashboard <span>→</span>
+                </a>
+                <a class="premium-secondary-btn" href="#premium-plans">
+                    Explore Plans
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <span>✓ Profile insights</span>
+                <span>✓ Contact analytics</span>
+                <span>✓ Premium recognition</span>
+            </div>
+        </div>
+
+        <div class="premium-hero-visual">
+            <div class="visual-glow"></div>
+            <div class="premium-visual-card">
+                <div class="visual-card-top">
+                    <div class="visual-crown">♛</div>
+                    <span>PREMIUM MEMBER</span>
+                </div>
+
+                <div class="visual-profile">
+                    <div class="visual-avatar">RB</div>
+                    <div>
+                        <strong>Your Professional Profile</strong>
+                        <small>Growing your visibility</small>
+                    </div>
+                </div>
+
+                <div class="visual-divider"></div>
+
+                <div class="visual-insights">
+                    <div>
+                        <span class="visual-stat-icon">◉</span>
+                        <span>Profile insights</span>
+                        <strong>Unlocked</strong>
+                    </div>
+                    <div>
+                        <span class="visual-stat-icon orange">⌕</span>
+                        <span>Contact insights</span>
+                        <strong>Unlocked</strong>
+                    </div>
+                    <div>
+                        <span class="visual-stat-icon gold">♛</span>
+                        <span>Premium badge</span>
+                        <strong>Active</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-premium-badge">
+                <span>♛</span>
+                Premium Access
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBERSHIP STATUS -->
+    {% if subscription %}
+        <section class="membership-status active-membership">
+            <div class="membership-icon">♛</div>
+            <div class="membership-content">
+                <span class="status-eyebrow">YOUR MEMBERSHIP</span>
+                <h2>You're a Premium member!</h2>
+                <p>
+                    Current plan:
+                    <strong>{{ subscription.plan.name }}</strong>
+                </p>
+                {% if subscription.ends_at %}
+                    <p>
+                        Valid until:
+                        <strong>{{ subscription.ends_at|date:"M d, Y" }}</strong>
+                    </p>
+                {% endif %}
+                <p>
+                    Your shared profile Premium benefits apply to your
+                    Professional, Recruiter, or Trainer profile.
+                </p>
+            </div>
+            <span class="membership-status-pill">ACTIVE</span>
+        </section>
+    {% else %}
+        <section class="membership-status no-membership">
+            <div class="membership-icon">✦</div>
+            <div class="membership-content">
+                <span class="status-eyebrow">YOUR NEXT STEP</span>
+                <h2>Choose Premium access</h2>
+                <p>
+                    Premium unlocks full profile and contact-view analytics.
+                    Trainer accounts also receive unlimited course publishing
+                    while the subscription is active.
+                </p>
+            </div>
+            <span class="membership-status-pill">FREE PLAN</span>
+        </section>
+    {% endif %}
+
+    <!-- BENEFITS -->
+    <section class="premium-benefits">
+        <div class="premium-section-heading">
+            <span class="section-eyebrow">MORE THAN A MEMBERSHIP</span>
+            <h2>Everything you need to grow professionally.</h2>
+            <p>
+                Turn profile activity into meaningful insights
+                and make the most of your RBiteZone presence.
+            </p>
+        </div>
+
+        <div class="premium-benefit-grid">
+
+            <article class="benefit-card">
+                <div class="benefit-icon blue">♛</div>
+                <span class="benefit-number">01</span>
+                <h3>Premium Profile Badge</h3>
+                <p>
+                    Show your active Premium status on your
+                    professional profile and stand out.
+                </p>
+                <div class="benefit-footer">Premium recognition <span>→</span></div>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon orange">◉</div>
+                <span class="benefit-number">02</span>
+                <h3>Profile View Analytics</h3>
+                <p>
+                    See all recorded profile viewers instead
+                    of a limited preview.
+                </p>
+                <div class="benefit-footer">Discover your audience <span>→</span></div>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon purple">⌕</div>
+                <span class="benefit-number">03</span>
+                <h3>Contact View Analytics</h3>
+                <p>
+                    See who opened your contact details,
+                    where that information is available.
+                </p>
+                <div class="benefit-footer">Understand interest <span>→</span></div>
+            </article>
+
+            <article class="benefit-card">
+                <div class="benefit-icon gold">↗</div>
+                <span class="benefit-number">04</span>
+                <h3>Engagement Insights</h3>
+                <p>
+                    Review your profile and contact-view totals
+                    from one convenient dashboard.
+                </p>
+                <div class="benefit-footer">Track your presence <span>→</span></div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="premium-plans-section" id="premium-plans">
+        <div class="premium-section-heading">
+            <span class="section-eyebrow">INVEST IN YOUR GROWTH</span>
+            <h2>Choose the right Premium plan.</h2>
+            <p>
+                Select a plan that fits your professional goals
+                and unlock your RBiteZone benefits.
+            </p>
+        </div>
+
+        <div class="premium-plan-grid">
+            {% for plan in plans %}
+                <article class="premium-plan-card
+                    {% if subscription and subscription.plan_id == plan.id %}
+                        current-plan
+                    {% endif %}">
+
+                    {% if subscription and subscription.plan_id == plan.id %}
+                        <div class="current-plan-label">YOUR CURRENT PLAN</div>
+                    {% endif %}
+
+                    <div class="plan-card-top">
+                        <div class="plan-crown">♛</div>
+                        <span class="plan-type">RBITEZONE PREMIUM</span>
+                    </div>
+
+                    <h3>{{ plan.name }}</h3>
+                    <p class="plan-description">{{ plan.description }}</p>
+
+                    <div class="plan-price">
+                        <span class="plan-currency">{{ plan.currency }}</span>
+                        <strong>{{ plan.price }}</strong>
+                    </div>
+
+                    <div class="plan-duration">
+                        Subscription period · {{ plan.duration_days }} days
+                    </div>
+
+                    <div class="plan-divider"></div>
+
+                    <div class="plan-includes">
+                        <span><i>✓</i> Premium profile badge</span>
+                        <span><i>✓</i> Full profile-view analytics</span>
+                        <span><i>✓</i> Contact-view analytics</span>
+                        <span><i>✓</i> Engagement insights dashboard</span>
+                    </div>
+
+                    {% if subscription and subscription.plan_id == plan.id %}
+                        <button class="plan-button current-plan-button"
+                                type="button" disabled>
+                            ✓ Current Plan
+                        </button>
+                    {% else %}
+                        <form method="post"
+                              action="{% url 'core:premium_checkout' plan.id %}">
+                            {% csrf_token %}
+                            <button class="plan-button" type="submit">
+                                {% if subscription %}
+                                    Change / Upgrade Plan
+                                {% else %}
+                                    Choose This Plan
+                                {% endif %}
+                                <span>→</span>
+                            </button>
+                        </form>
+                    {% endif %}
+
+                    <div class="plan-secure">
+                        <span>♢</span> Secure subscription checkout
+                    </div>
+                </article>
+            {% empty %}
+                <div class="no-plans">
+                    <div class="no-plans-icon">♛</div>
+                    <h3>No Premium plans available</h3>
+                    <p>
+                        No Premium plans are currently available.
+                        Please check back later.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="premium-final-cta">
+        <div>
+            <span>YOUR PROFESSIONAL JOURNEY STARTS HERE</span>
+            <h2>Be visible. Stay informed. Grow further.</h2>
+            <p>
+                Make your RBiteZone profile work harder for your career.
+            </p>
+        </div>
+        <div class="cta-crown">♛</div>
+    </section>
+
+</div>
+
+<style>
+.rb-premium-page {
+    --rp-navy: #123B78;
+    --rp-blue: #0876C9;
+    --rp-orange: #FF8500;
+    --rp-bg: #F4F7FC;
+    --rp-text: #25344A;
+    --rp-muted: #78869B;
+    --rp-border: #E7ECF3;
+
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 26px 20px 42px;
+    color: var(--rp-text);
+}
+
+/* HERO */
+
+.rb-premium-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 25px;
+    overflow: hidden;
+    padding: 38px 35px;
+    border-radius: 20px;
+    background: linear-gradient(115deg, #102F65 0%, #124A91 55%, #0876C9 100%);
+    color: #fff;
+}
+
+.rb-premium-hero::before,
+.rb-premium-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.rb-premium-hero::before {
+    width: 340px;
+    height: 340px;
+    top: -230px;
+    right: 80px;
+}
+
+.rb-premium-hero::after {
+    width: 250px;
+    height: 250px;
+    bottom: -200px;
+    left: 35%;
+}
+
+.premium-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.premium-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #FFD17A;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+}
+
+.crown-icon {
+    font-size: 19px;
+}
+
+.rb-premium-hero h1 {
+    margin: 17px 0 13px;
+    color: #fff;
+    font-size: clamp(29px, 4vw, 43px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1.3px;
+}
+
+.rb-premium-hero h1 span {
+    color: #FFD17A;
+}
+
+.rb-premium-hero p {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px;
+    margin-top: 22px;
+}
+
+.premium-primary-btn,
+.premium-secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none !important;
+    transition: .2s;
+}
+
+.premium-primary-btn {
+    background: var(--rp-orange);
+    color: #fff !important;
+}
+
+.premium-primary-btn:hover {
+    background: #E87500;
+    transform: translateY(-2px);
+}
+
+.premium-secondary-btn {
+    border: 1px solid rgba(255,255,255,.35);
+    color: #fff !important;
+}
+
+.premium-secondary-btn:hover {
+    background: rgba(255,255,255,.1);
+}
+
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 23px;
+    color: rgba(255,255,255,.75);
+    font-size: 10px;
+}
+
+.hero-trust span::first-letter {
+    color: #FFD17A;
+}
+
+/* HERO VISUAL */
+
+.premium-hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 270px;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    filter: blur(45px);
+}
+
+.premium-visual-card {
+    position: relative;
+    width: min(100%, 330px);
+    padding: 21px;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 17px;
+    background: linear-gradient(145deg, rgba(255,255,255,.97), #F1F5FC);
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    color: var(--rp-text);
+    transform: rotate(2deg);
+}
+
+.visual-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.visual-crown {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #FFF0C9;
+    color: #A76D00;
+    font-size: 23px;
+}
+
+.visual-card-top > span {
+    color: #B17A16;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.visual-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 22px;
+}
+
+.visual-avatar {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.visual-profile strong {
+    display: block;
+    color: var(--rp-navy);
+    font-size: 11px;
+}
+
+.visual-profile small {
+    display: block;
+    margin-top: 4px;
+    color: var(--rp-muted);
+    font-size: 9px;
+}
+
+.visual-divider {
+    height: 1px;
+    margin: 18px 0 12px;
+    background: #E8EDF4;
+}
+
+.visual-insights {
+    display: grid;
+    gap: 11px;
+}
+
+.visual-insights > div {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.visual-stat-icon {
+    color: var(--rp-blue);
+    font-size: 17px;
+}
+
+.visual-stat-icon.orange {
+    color: var(--rp-orange);
+}
+
+.visual-stat-icon.gold {
+    color: #C18A1E;
+}
+
+.visual-insights > div > span:nth-child(2) {
+    color: #5F6E82;
+    font-size: 10px;
+}
+
+.visual-insights strong {
+    color: #16865A;
+    font-size: 9px;
+}
+
+.floating-premium-badge {
+    position: absolute;
+    right: -4px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid #F2DCA9;
+    border-radius: 9px;
+    background: #FFFAED;
+    color: #805A13;
+    box-shadow: 0 8px 20px rgba(0,0,0,.1);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.floating-premium-badge span {
+    font-size: 18px;
+}
+
+/* MEMBERSHIP STATUS */
+
+.membership-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 19px 21px;
+    border: 1px solid var(--rp-border);
+    border-radius: 14px;
+    background: #fff;
+}
+
+.active-membership {
+    border-color: #EAD9AB;
+    background: linear-gradient(100deg, #FFFBF0, #FFF8E5);
+}
+
+.no-membership {
+    border-color: #D9E8F8;
+    background: linear-gradient(100deg, #F3F8FF, #F9FBFF);
+}
+
+.membership-icon {
+    width: 47px;
+    height: 47px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #FFECC2;
+    color: #A66C00;
+    font-size: 25px;
+}
+
+.no-membership .membership-icon {
+    background: #E3F0FF;
+    color: var(--rp-blue);
+}
+
+.membership-content {
+    flex: 1;
+}
+
+.status-eyebrow {
+    color: #A77A22;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.no-membership .status-eyebrow {
+    color: var(--rp-blue);
+}
+
+.membership-content h2 {
+    margin: 4px 0 6px;
+    color: var(--rp-navy);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.membership-content p {
+    margin: 3px 0;
+    color: #7C8797;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.membership-content strong {
+    color: var(--rp-text);
+}
+
+.membership-status-pill {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #E5F6EC;
+    color: #18804D;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+
+.no-membership .membership-status-pill {
+    background: #E5F0FC;
+    color: var(--rp-blue);
+}
+
+/* SECTION HEADINGS */
+
+.premium-benefits,
+.premium-plans-section {
+    margin-top: 35px;
+}
+
+.premium-section-heading {
+    max-width: 650px;
+    margin-bottom: 20px;
+}
+
+.section-eyebrow {
+    color: var(--rp-orange);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.premium-section-heading h2 {
+    margin: 7px 0 8px;
+    color: var(--rp-navy);
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 900;
+    letter-spacing: -.7px;
+}
+
+.premium-section-heading p {
+    margin: 0;
+    color: var(--rp-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* BENEFIT CARDS */
+
+.premium-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.benefit-card {
+    position: relative;
+    overflow: hidden;
+    padding: 19px 17px;
+    border: 1px solid var(--rp-border);
+    border-radius: 13px;
+    background: #fff;
+    transition: .22s;
+}
+
+.benefit-card:hover {
+    transform: translateY(-4px);
+    border-color: #C9DAF0;
+    box-shadow: 0 12px 25px rgba(18,59,120,.07);
+}
+
+.benefit-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.benefit-icon.blue {
+    background: #E9F2FF;
+    color: var(--rp-blue);
+}
+
+.benefit-icon.orange {
+    background: #FFF0E2;
+    color: var(--rp-orange);
+}
+
+.benefit-icon.purple {
+    background: #F1ECFF;
+    color: #7652C8;
+}
+
+.benefit-icon.gold {
+    background: #FFF5D9;
+    color: #B78312;
+}
+
+.benefit-number {
+    position: absolute;
+    top: 19px;
+    right: 16px;
+    color: #E8EDF4;
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.benefit-card h3 {
+    margin: 18px 0 7px;
+    color: var(--rp-navy);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.benefit-card p {
+    min-height: 55px;
+    margin: 0;
+    color: var(--rp-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.benefit-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 11px;
+    border-top: 1px solid #EDF1F6;
+    color: #687A92;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.benefit-footer span {
+    color: var(--rp-orange);
+    font-size: 15px;
+}
+
+/* PLAN CARDS */
+
+.premium-plans-section {
+    padding: 27px;
+    border: 1px solid var(--rp-border);
+    border-radius: 17px;
+    background: #F8FAFD;
+}
+
+.premium-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 17px;
+}
+
+.premium-plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid #E1E8F1;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(20,54,95,.035);
+    transition: .2s;
+}
+
+.premium-plan-card:hover {
+    transform: translateY(-4px);
+    border-color: #B9D2EE;
+    box-shadow: 0 12px 24px rgba(20,54,95,.08);
+}
+
+.premium-plan-card.current-plan {
+    border: 2px solid #D6A63D;
+    background: linear-gradient(160deg, #FFFCF3, #fff 45%);
+}
+
+.current-plan-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 7px 11px;
+    border-radius: 0 12px 0 10px;
+    background: #F5E3B6;
+    color: #79540D;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.plan-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.plan-crown {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #FFF2D1;
+    color: #A87812;
+    font-size: 22px;
+}
+
+.plan-type {
+    color: #A1ADBD;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.premium-plan-card h3 {
+    margin: 16px 0 5px;
+    color: var(--rp-navy);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.plan-description {
+    min-height: 39px;
+    margin: 0;
+    color: var(--rp-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 17px;
+    color: var(--rp-navy);
+}
+
+.plan-currency {
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.plan-price strong {
+    font-size: 31px;
+    font-weight: 950;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.plan-duration {
+    margin-top: 5px;
+    color: #8C99AA;
+    font-size: 10px;
+}
+
+.plan-divider {
+    height: 1px;
+    margin: 18px 0;
+    background: #EAF0F6;
+}
+
+.plan-includes {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.plan-includes span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #52647A;
+    font-size: 10px;
+}
+
+.plan-includes i {
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #E7F6EC;
+    color: #19844E;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 900;
+}
+
+.premium-plan-card form {
+    margin-top: auto;
+}
+
+.plan-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.plan-button:hover:not(:disabled) {
+    background: linear-gradient(110deg, #0D2E62, #0563A8);
+    transform: translateY(-2px);
+}
+
+.current-plan-button,
+.current-plan-button:disabled {
+    background: #E8F5EC;
+    color: #18804D;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.plan-secure {
+    margin-top: 13px;
+    color: #A0ACBA;
+    font-size: 9px;
+    text-align: center;
+}
+
+.plan-secure span {
+    color: #18804D;
+}
+
+.no-plans {
+    grid-column: 1 / -1;
+    padding: 35px 20px;
+    border: 1px dashed #D5DFEB;
+    border-radius: 13px;
+    background: #fff;
+    text-align: center;
+}
+
+.no-plans-icon {
+    color: #C08B24;
+    font-size: 35px;
+}
+
+.no-plans h3 {
+    margin: 10px 0 5px;
+    color: var(--rp-navy);
+    font-size: 16px;
+}
+
+.no-plans p {
+    margin: 0;
+    color: var(--rp-muted);
+    font-size: 11px;
+}
+
+/* FINAL CTA */
+
+.premium-final-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    margin-top: 25px;
+    padding: 25px 28px;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    color: #fff;
+}
+
+.premium-final-cta > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.premium-final-cta span {
+    color: #FFD17A;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+}
+
+.premium-final-cta h2 {
+    margin: 7px 0 5px;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.premium-final-cta p {
+    margin: 0;
+    color: rgba(255,255,255,.75);
+    font-size: 11px;
+}
+
+.cta-crown {
+    color: rgba(255,255,255,.17);
+    font-size: 75px;
+    font-weight: 900;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .premium-benefit-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rb-premium-hero {
+        grid-template-columns: 1fr .8fr;
+        padding: 29px 25px;
+    }
+
+    .premium-visual-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 680px) {
+    .rb-premium-page {
+        padding: 16px 13px 30px;
+    }
+
+    .rb-premium-hero {
+        grid-template-columns: 1fr;
+        padding: 27px 21px;
+    }
+
+    .premium-hero-visual {
+        min-height: 235px;
+        margin-top: 5px;
+    }
+
+    .premium-visual-card {
+        max-width: 330px;
+    }
+
+    .floating-premium-badge {
+        right: 0;
+        bottom: 5px;
+    }
+
+    .membership-status {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .membership-content {
+        min-width: 180px;
+    }
+
+    .membership-status-pill {
+        margin-left: 63px;
+    }
+
+    .premium-plans-section {
+        padding: 19px 14px;
+    }
+
+    .premium-plan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .rb-premium-hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-trust {
+        gap: 9px 13px;
+    }
+
+    .premium-benefit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .benefit-card p {
+        min-height: auto;
+    }
+
+    .premium-final-cta {
+        padding: 21px;
+    }
+
+    .premium-final-cta h2 {
+        font-size: 16px;
+    }
+
+    .cta-crown {
+        font-size: 48px;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .premium-primary-btn,
+    .premium-secondary-btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}

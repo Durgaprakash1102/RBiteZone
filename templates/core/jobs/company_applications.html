@@ -1,0 +1,654 @@
+
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Applicants</h1>
+            <p class="page-subtitle">
+                Review applicants and their compatibility with your job openings.
+            </p>
+        </div>
+
+        <div class="applicant-count">
+            {{ applications|length }} Applicant{{ applications|length|pluralize }}
+        </div>
+    </div>
+
+    {% for application in applications %}
+    <article class="applicant-card">
+
+        <!-- Applicant and job information -->
+        <div class="applicant-header">
+
+            <div class="applicant-info">
+                <h2>{{ application.applicant.get_full_name|default:application.applicant.username }}</h2>
+
+                <p class="applicant-email">
+                    {{ application.applicant.email }}
+                </p>
+
+                <p class="applied-job">
+                    Applied for:
+                    <strong>{{ application.job.title }}</strong>
+                </p>
+
+                <p class="applied-date">
+                    Applied on: {{ application.applied_at|date:"d M Y, h:i A" }}
+                </p>
+            </div>
+
+            <div class="application-status">
+                <span class="status-label">Application status</span>
+                <span class="status-badge status-{{ application.status|lower }}">
+                    {{ application.get_status_display }}
+                </span>
+            </div>
+
+        </div>
+
+        <!-- Job match score -->
+        <section class="candidate-match">
+
+            <div class="candidate-match-header">
+
+                <div class="match-information">
+                    <span class="match-label">JOB MATCH SCORE</span>
+
+                    {% if application.match_score != None %}
+                        <h3>{{ application.match_score }}%</h3>
+
+                        <span class="match-level
+                            {% if application.match_score >= 85 %}
+                                match-excellent
+                            {% elif application.match_score >= 70 %}
+                                match-strong
+                            {% elif application.match_score >= 50 %}
+                                match-moderate
+                            {% else %}
+                                match-low
+                            {% endif %}">
+                            {{ application.match_level }} Match
+                        </span>
+                    {% else %}
+                        <h3>--</h3>
+                        <span class="match-unavailable">
+                            Match score unavailable
+                        </span>
+                    {% endif %}
+                </div>
+
+                {% if application.match_score != None %}
+                    <div class="match-circle
+                        {% if application.match_score >= 85 %}
+                            circle-excellent
+                        {% elif application.match_score >= 70 %}
+                            circle-strong
+                        {% elif application.match_score >= 50 %}
+                            circle-moderate
+                        {% else %}
+                            circle-low
+                        {% endif %}">
+                        {{ application.match_score }}%
+                    </div>
+                {% else %}
+                    <div class="match-circle circle-unavailable">
+                        N/A
+                    </div>
+                {% endif %}
+
+            </div>
+
+            {% if application.match_score != None %}
+
+                <div class="match-progress">
+                    <div class="match-progress-fill
+                        {% if application.match_score >= 85 %}
+                            progress-excellent
+                        {% elif application.match_score >= 70 %}
+                            progress-strong
+                        {% elif application.match_score >= 50 %}
+                            progress-moderate
+                        {% else %}
+                            progress-low
+                        {% endif %}"
+                        style="width: {{ application.match_score }}%;">
+                    </div>
+                </div>
+
+                {% if application.matched_skills %}
+                    <div class="match-skills">
+                        <strong>
+                            <span class="skill-icon">✓</span>
+                            Matching skills
+                        </strong>
+
+                        <div class="match-tags">
+                            {% for skill in application.matched_skills %}
+                                <span class="skill-match-tag">
+                                    {{ skill }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if application.missing_skills %}
+                    <div class="match-skills">
+                        <strong>
+                            <span class="skill-icon missing-icon">!</span>
+                            Skills not found in profile
+                        </strong>
+
+                        <div class="match-tags">
+                            {% for skill in application.missing_skills %}
+                                <span class="skill-missing-tag">
+                                    {{ skill }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+            {% endif %}
+
+            <p class="match-disclaimer">
+                Match score is calculated using the applicant's RBiteZone
+                profile information. Skills not found in the profile are
+                not necessarily skills the applicant lacks.
+            </p>
+
+        </section>
+
+        <!-- Resume -->
+        <div class="applicant-section">
+            <h3>Resume</h3>
+
+            {% if application.resume %}
+                <a class="resume-button"
+                   href="{% url 'core:application_resume_download' company.slug application.id %}">
+                    <span>↓</span> Download resume
+                </a>
+            {% else %}
+                <p class="empty-message">No resume uploaded.</p>
+            {% endif %}
+        </div>
+
+        <!-- Cover letter -->
+        {% if application.cover_letter %}
+            <div class="applicant-section cover-letter-section">
+                <h3>Cover letter</h3>
+
+                <div class="cover-letter-content">
+                    {{ application.cover_letter|linebreaks }}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Update application status -->
+        <div class="application-actions">
+            <form method="post"
+                  action="{% url 'core:application_update_status' company.slug application.id %}"
+                  class="status-form">
+
+                {% csrf_token %}
+
+                <div class="status-select-wrapper">
+                    <label for="status-{{ application.id }}">
+                        Update application status
+                    </label>
+
+                    <select name="status" id="status-{{ application.id }}">
+                        {% for value, label in application_status_choices %}
+                            {% if value != "WITHDRAWN" %}
+                                <option value="{{ value }}"
+                                    {% if application.status == value %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="update-status-button">
+                    Update status
+                </button>
+
+            </form>
+        </div>
+
+    </article>
+
+    {% empty %}
+
+        <div class="empty-applications">
+            <div class="empty-icon">📄</div>
+            <h2>No applications yet</h2>
+            <p>
+                Applications received for your company's job postings
+                will appear here.
+            </p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<style>
+/* Main container */
+.page-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    color: #242c43;
+    box-sizing: border-box;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.page-subtitle {
+    margin: 7px 0 0;
+    color: #7d879d;
+    font-size: 13px;
+}
+
+.applicant-count {
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #f0f2ff;
+    color: #5146c8;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Applicant card */
+.applicant-card {
+    margin-bottom: 22px;
+    padding: 24px;
+    border: 1px solid #e9ebf2;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(30, 40, 80, 0.04);
+}
+
+.applicant-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.applicant-info h2 {
+    margin: 0 0 7px;
+    color: #242c43;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.applicant-email,
+.applied-job,
+.applied-date {
+    margin: 5px 0;
+    color: #7c8599;
+    font-size: 12px;
+}
+
+.applied-job strong {
+    color: #414b64;
+}
+
+.application-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+}
+
+.status-label {
+    color: #939bad;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.status-badge {
+    padding: 7px 11px;
+    border-radius: 7px;
+    background: #eef2ff;
+    color: #4b55bd;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Job match section */
+.candidate-match {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid #e8eaf2;
+    border-radius: 13px;
+    background: #fafaff;
+}
+
+.candidate-match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.match-label {
+    color: #858da2;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.match-information h3 {
+    margin: 7px 0 4px;
+    color: #242c43;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.match-level,
+.match-unavailable {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.match-excellent { color: #078354; }
+.match-strong { color: #2563eb; }
+.match-moderate { color: #b7791f; }
+.match-low { color: #dc4444; }
+.match-unavailable { color: #858da2; }
+
+.match-circle {
+    display: grid;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 5px solid #e7e9f2;
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.circle-excellent { border-color: #10b981; color: #078354; }
+.circle-strong { border-color: #3b82f6; color: #2563eb; }
+.circle-moderate { border-color: #f59e0b; color: #b7791f; }
+.circle-low { border-color: #ef4444; color: #dc4444; }
+.circle-unavailable { color: #858da2; }
+
+/* Progress bar */
+.match-progress {
+    width: 100%;
+    height: 7px;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e9eaf2;
+}
+
+.match-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.progress-excellent { background: #10b981; }
+.progress-strong { background: #3b82f6; }
+.progress-moderate { background: #f59e0b; }
+.progress-low { background: #ef4444; }
+
+/* Skills */
+.match-skills {
+    margin-top: 17px;
+}
+
+.match-skills strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #59647b;
+    font-size: 11px;
+}
+
+.skill-icon {
+    display: inline-grid;
+    width: 17px;
+    height: 17px;
+    margin-right: 5px;
+    place-items: center;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #078354;
+}
+
+.missing-icon {
+    background: #fee2e2;
+    color: #dc4444;
+}
+
+.match-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-match-tag,
+.skill-missing-tag {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.skill-match-tag {
+    background: #e4f7ed;
+    color: #087a50;
+}
+
+.skill-missing-tag {
+    background: #fff0f0;
+    color: #b54747;
+}
+
+.match-disclaimer {
+    margin: 16px 0 0;
+    color: #929bad;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* Resume and cover letter */
+.applicant-section {
+    margin-top: 22px;
+}
+
+.applicant-section h3 {
+    margin: 0 0 11px;
+    color: #39435b;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.resume-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #f0efff;
+    color: #5146c8;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.resume-button:hover {
+    background: #e3e0ff;
+}
+
+.resume-button span {
+    font-size: 16px;
+}
+
+.empty-message {
+    color: #929bad;
+    font-size: 12px;
+}
+
+.cover-letter-content {
+    padding: 15px;
+    border: 1px solid #eceef4;
+    border-radius: 9px;
+    background: #fafbfe;
+    color: #68738a;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Status update */
+.application-actions {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f5;
+}
+
+.status-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.status-select-wrapper {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.status-select-wrapper label {
+    color: #737e95;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-select-wrapper select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #dfe3ed;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #414b64;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.status-select-wrapper select:focus {
+    border-color: #7770df;
+}
+
+.update-status-button {
+    min-height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    background: #5146c8;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.update-status-button:hover {
+    background: #4035ae;
+}
+
+/* Empty state */
+.empty-applications {
+    padding: 65px 20px;
+    border: 1px dashed #dfe3ed;
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.empty-icon {
+    margin-bottom: 12px;
+    font-size: 36px;
+}
+
+.empty-applications h2 {
+    margin: 0 0 8px;
+    color: #39435b;
+    font-size: 18px;
+}
+
+.empty-applications p {
+    margin: 0;
+    color: #8b95a9;
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .page-container {
+        padding: 22px 12px 40px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .applicant-card {
+        padding: 17px;
+    }
+
+    .applicant-header {
+        flex-direction: column;
+    }
+
+    .application-status {
+        align-items: flex-start;
+    }
+
+    .status-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .update-status-button {
+        width: 100%;
+    }
+
+    .candidate-match {
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}

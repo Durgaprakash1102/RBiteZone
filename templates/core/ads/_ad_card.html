@@ -1,0 +1,40 @@
+
+<div class="feed-ad-card" data-ad-id="{{ ad.id }}">
+
+    <div class="feed-ad-label">
+        <span>Sponsored</span>
+        <span>Ad</span>
+    </div>
+
+    <a href="{% url 'core:advertisement_click' ad.id %}"
+       class="feed-ad-image-link"
+       target="_blank"
+       rel="sponsored noopener noreferrer">
+
+        <img src="{{ ad.image.url }}"
+             alt="{{ ad.title }}"
+             class="feed-ad-image"
+             loading="lazy">
+    </a>
+
+    <h3>{{ ad.title }}</h3>
+
+    {% if ad.description %}
+        <p>{{ ad.description }}</p>
+    {% endif %}
+
+    <a href="{% url 'core:advertisement_click' ad.id %}"
+       class="feed-ad-link"
+       target="_blank"
+       rel="sponsored noopener noreferrer">
+        Learn more →
+    </a>
+
+    <form method="post"
+          action="{% url 'core:advertisement_impression' ad.id %}"
+          class="ad-impression-form"
+          data-ad-impression>
+        {% csrf_token %}
+    </form>
+
+</div>

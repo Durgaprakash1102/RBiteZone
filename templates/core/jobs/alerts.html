@@ -1,0 +1,768 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Job Alerts | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    .alerts-page {
+        min-height: calc(100vh - 70px);
+        padding: 30px 22px 45px;
+        background: #F5F7FB;
+    }
+
+    .alerts-container {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .alerts-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .alerts-header h1 {
+        margin: 0 0 7px;
+        color: #123B78;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .alerts-header p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .alerts-header-badge {
+        padding: 9px 14px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* LAYOUT */
+
+    .alerts-layout {
+        display: grid;
+        grid-template-columns: minmax(290px, .85fr) minmax(0, 1.5fr);
+        align-items: start;
+        gap: 20px;
+    }
+
+    /* COMMON CARD */
+
+    .alert-panel {
+        padding: 23px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 15px;
+        box-shadow: 0 3px 14px rgba(15, 35, 70, .045);
+    }
+
+    .alert-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 17px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #EEF1F5;
+    }
+
+    .alert-panel-header h2 {
+        margin: 0;
+        color: #123B78;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .alert-panel-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 27px;
+        height: 27px;
+        padding: 0 7px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    /* FORM */
+
+    .alert-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .alert-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .alert-form-group label {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .alert-form-group input,
+    .alert-form-group select {
+        width: 100%;
+        height: 43px;
+        padding: 0 12px;
+        color: #1E293B;
+        background: #FFFFFF;
+        border: 1px solid #DCE4EF;
+        border-radius: 8px;
+        outline: none;
+        font-family: inherit;
+        font-size: 12px;
+        box-sizing: border-box;
+        transition: .2s ease;
+    }
+
+    .alert-form-group input::placeholder {
+        color: #A0AEC0;
+    }
+
+    .alert-form-group input:focus,
+    .alert-form-group select:focus {
+        border-color: #0876C9;
+        box-shadow: 0 0 0 3px rgba(8, 118, 201, .08);
+    }
+
+    .alert-form-help {
+        color: #94A3B8;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* BUTTONS */
+
+    .alert-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 9px 14px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        transition: .2s ease;
+        white-space: nowrap;
+    }
+
+    .alert-btn-primary {
+        color: #FFFFFF;
+        background: #123B78;
+        border-color: #123B78;
+    }
+
+    .alert-btn-primary:hover {
+        color: #FFFFFF;
+        background: #0876C9;
+        border-color: #0876C9;
+    }
+
+    .alert-btn-light {
+        color: #475569;
+        background: #FFFFFF;
+        border-color: #DCE4EF;
+    }
+
+    .alert-btn-light:hover {
+        color: #0876C9;
+        background: #EAF4FF;
+        border-color: #C6DDF5;
+    }
+
+    .alert-btn-danger {
+        color: #B42318;
+        background: #FFF5F4;
+        border-color: #F4C7C3;
+    }
+
+    .alert-btn-danger:hover {
+        color: #FFFFFF;
+        background: #B42318;
+        border-color: #B42318;
+    }
+
+    .alert-submit {
+        width: 100%;
+        min-height: 44px;
+        margin-top: 5px;
+        font-size: 12px;
+    }
+
+    /* ALERT LIST */
+
+    .alerts-list {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .alert-item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 17px;
+        background: #FFFFFF;
+        border: 1px solid #E5EAF2;
+        border-radius: 12px;
+        transition: .2s ease;
+    }
+
+    .alert-item:hover {
+        border-color: #C9DDF3;
+        box-shadow: 0 5px 15px rgba(18, 59, 120, .05);
+    }
+
+    .alert-item-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .alert-item-title {
+        margin: 0 0 10px;
+        color: #123B78;
+        font-size: 15px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .alert-detail {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin: 6px 0;
+        color: #64748B;
+        font-size: 11px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .alert-detail-label {
+        min-width: 65px;
+        color: #334155;
+        font-weight: 700;
+    }
+
+    /* STATUS */
+
+    .alert-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .alert-status::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+    }
+
+    .status-active {
+        color: #16834A;
+        background: #E9F8EF;
+    }
+
+    .status-active::before {
+        background: #16A36A;
+    }
+
+    .status-inactive {
+        color: #A16207;
+        background: #FFF7E6;
+    }
+
+    .status-inactive::before {
+        background: #E5A000;
+    }
+
+    /* ACTIONS */
+
+    .alert-actions {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        gap: 8px;
+    }
+
+    .alert-actions form {
+        margin: 0;
+    }
+
+    .alert-actions button {
+        width: 100%;
+    }
+
+    /* EMPTY STATE */
+
+    .alerts-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 250px;
+        padding: 25px;
+        background: #F8FAFD;
+        border: 1px dashed #CBD5E1;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .alerts-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        margin-bottom: 13px;
+        color: #0876C9;
+        background: #EAF4FF;
+        border-radius: 50%;
+        font-size: 25px;
+    }
+
+    .alerts-empty h3 {
+        margin: 0 0 7px;
+        color: #123B78;
+        font-size: 15px;
+    }
+
+    .alerts-empty p {
+        max-width: 320px;
+        margin: 0;
+        color: #718096;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    /* INFO */
+
+    .alert-info {
+        display: flex;
+        gap: 10px;
+        padding: 13px;
+        margin-top: 19px;
+        color: #52647B;
+        background: #F1F7FD;
+        border: 1px solid #DCEAF8;
+        border-radius: 9px;
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .alert-info-icon {
+        color: #0876C9;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 900px) {
+        .alerts-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .alerts-page {
+            padding: 20px 12px 35px;
+        }
+
+        .alerts-header {
+            align-items: flex-start;
+        }
+
+        .alerts-header h1 {
+            font-size: 23px;
+        }
+
+        .alerts-header-badge {
+            display: none;
+        }
+
+        .alert-panel {
+            padding: 17px;
+        }
+
+        .alert-item {
+            flex-direction: column;
+        }
+
+        .alert-actions {
+            flex-direction: row;
+            width: 100%;
+        }
+
+        .alert-actions form {
+            flex: 1;
+        }
+
+        .alert-actions button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="alerts-page">
+
+    <div class="alerts-container">
+
+        <!-- PAGE HEADER -->
+
+        <div class="alerts-header">
+
+            <div>
+                <h1>Job Alerts</h1>
+                <p>Discover opportunities that match your career goals.</p>
+            </div>
+
+            <div class="alerts-header-badge">
+                Email Notifications
+            </div>
+
+        </div>
+
+
+        <!-- TWO COLUMN LAYOUT -->
+
+        <div class="alerts-layout">
+
+
+            <!-- ================================= -->
+            <!-- CREATE JOB ALERT -->
+            <!-- ================================= -->
+
+            <section class="alert-panel">
+
+                <div class="alert-panel-header">
+                    <h2>Create Job Alert</h2>
+                    <span class="alert-panel-count">+</span>
+                </div>
+
+
+                <form method="post" class="alert-form">
+
+                    {% csrf_token %}
+
+
+                    <div class="alert-form-group">
+
+                        <label for="alert-name">
+                            Alert Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alert-name"
+                            name="name"
+                            placeholder="Python Developer Jobs"
+                            required
+                        >
+
+                        <span class="alert-form-help">
+                            Give your job alert a name so you can identify it easily.
+                        </span>
+
+                    </div>
+
+
+                    <div class="alert-form-group">
+
+                        <label for="alert-keywords">
+                            Keywords
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alert-keywords"
+                            name="keywords"
+                            placeholder="Python, Django, Developer"
+                        >
+
+                        <span class="alert-form-help">
+                            Enter skills, technologies, job titles or keywords.
+                        </span>
+
+                    </div>
+
+
+                    <div class="alert-form-group">
+
+                        <label for="alert-location">
+                            Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="alert-location"
+                            name="location"
+                            placeholder="Hyderabad"
+                        >
+
+                        <span class="alert-form-help">
+                            Leave empty if you want opportunities from all locations.
+                        </span>
+
+                    </div>
+
+
+                    <div class="alert-form-group">
+
+                        <label for="alert-source">
+                            Job Board
+                        </label>
+
+                        <select id="alert-source" name="source">
+
+                            <option value="">
+                                All job boards
+                            </option>
+
+                            <option value="RBiteZone">
+                                RBiteZone
+                            </option>
+
+                            {% for source in available_sources %}
+
+                                <option value="{{ source }}">
+                                    {{ source }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="alert-btn alert-btn-primary alert-submit">
+                        + Create Job Alert
+                    </button>
+
+                </form>
+
+
+                <div class="alert-info">
+                    <span class="alert-info-icon">ⓘ</span>
+
+                    <span>
+                        Create alerts using your preferred keywords and location.
+                        Notifications depend on your existing job-alert processing
+                        and email configuration.
+                    </span>
+                </div>
+
+            </section>
+
+
+
+            <!-- ================================= -->
+            <!-- YOUR JOB ALERTS -->
+            <!-- ================================= -->
+
+            <section class="alert-panel">
+
+                <div class="alert-panel-header">
+
+                    <h2>Your Alerts</h2>
+
+                    <span class="alert-panel-count">
+                        {{ alerts|length }}
+                    </span>
+
+                </div>
+
+
+                <div class="alerts-list">
+
+                    {% for alert in alerts %}
+
+                        <article class="alert-item">
+
+                            <div class="alert-item-content">
+
+                                <h3 class="alert-item-title">
+                                    {{ alert.name }}
+                                </h3>
+
+
+                                <p class="alert-detail">
+                                    <span class="alert-detail-label">
+                                        Keywords
+                                    </span>
+
+                                    <span>
+                                        {{ alert.keywords|default:"Any keywords" }}
+                                    </span>
+                                </p>
+
+
+                                <p class="alert-detail">
+                                    <span class="alert-detail-label">
+                                        Location
+                                    </span>
+
+                                    <span>
+                                        {{ alert.location|default:"Any location" }}
+                                    </span>
+                                </p>
+
+
+                                <p class="alert-detail">
+                                    <span class="alert-detail-label">
+                                        Job Board
+                                    </span>
+
+                                    <span>
+                                        {{ alert.source|default:"All job boards" }}
+                                    </span>
+                                </p>
+
+
+                                {% if alert.is_active %}
+
+                                    <span class="alert-status status-active">
+                                        Active
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="alert-status status-inactive">
+                                        Paused
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- ALERT ACTIONS -->
+
+                            <div class="alert-actions">
+
+
+                                <!-- PAUSE / ACTIVATE -->
+
+                                <form method="post">
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="alert_id"
+                                        value="{{ alert.id }}"
+                                    >
+
+                                    <button type="submit"
+                                            class="alert-btn alert-btn-light">
+
+                                        {% if alert.is_active %}
+                                            Pause
+                                        {% else %}
+                                            Activate
+                                        {% endif %}
+
+                                    </button>
+
+                                </form>
+
+
+                                <!-- DELETE -->
+
+                                <form method="post"
+                                      onsubmit="return confirm('Are you sure you want to delete this job alert?');">
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="alert_id"
+                                        value="{{ alert.id }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        name="delete"
+                                        value="1"
+                                        class="alert-btn alert-btn-danger">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+
+                        <!-- EMPTY STATE -->
+
+                        <div class="alerts-empty">
+
+                            <div class="alerts-empty-icon">
+                                ♧
+                            </div>
+
+                            <h3>No job alerts created</h3>
+
+                            <p>
+                                You haven't created any job alerts yet.
+                                Create your first alert to find opportunities
+                                matching your skills and preferred location.
+                            </p>
+
+                        </div>
+
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,847 @@
+
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="rb-checkout-page">
+
+    <!-- HEADER -->
+    <div class="checkout-heading">
+        <a href="{% url 'core:premium_plans' %}" class="checkout-back">
+            <span>←</span> Back to Premium Plans
+        </a>
+
+        <div class="checkout-heading-content">
+            <span class="checkout-eyebrow">RBITEZONE MEMBERSHIP</span>
+            <h1>Complete your upgrade.</h1>
+            <p>
+                You're just one step away from unlocking your
+                Premium professional benefits.
+            </p>
+        </div>
+    </div>
+
+    <!-- CHECKOUT LAYOUT -->
+    <div class="checkout-layout">
+
+        <!-- PLAN DETAILS -->
+        <section class="checkout-plan-panel">
+            <div class="plan-panel-top">
+                <div class="plan-crown">♛</div>
+                <span>PREMIUM MEMBERSHIP</span>
+            </div>
+
+            <div class="plan-intro">
+                <span class="plan-selected-label">YOUR SELECTED PLAN</span>
+                <h2>{{ plan.name }}</h2>
+                <p>{{ plan.description }}</p>
+            </div>
+
+            <div class="plan-price-panel">
+                <span class="price-label">TOTAL AMOUNT</span>
+                <div class="checkout-price">
+                    <span>{{ currency }}</span>
+                    <strong>{{ plan.price }}</strong>
+                </div>
+                <span class="price-duration">
+                    Subscription duration · {{ plan.duration_days }} days
+                </span>
+            </div>
+
+            <div class="checkout-benefits">
+                <h3>Your Premium benefits</h3>
+
+                <div class="checkout-benefit">
+                    <span class="benefit-check">✓</span>
+                    <div>
+                        <strong>Premium Profile Badge</strong>
+                        <p>Show your active Premium membership.</p>
+                    </div>
+                </div>
+
+                <div class="checkout-benefit">
+                    <span class="benefit-check">✓</span>
+                    <div>
+                        <strong>Full Profile View Analytics</strong>
+                        <p>Explore your recorded profile viewers.</p>
+                    </div>
+                </div>
+
+                <div class="checkout-benefit">
+                    <span class="benefit-check">✓</span>
+                    <div>
+                        <strong>Contact View Analytics</strong>
+                        <p>Understand interest in your contact details.</p>
+                    </div>
+                </div>
+
+                <div class="checkout-benefit">
+                    <span class="benefit-check">✓</span>
+                    <div>
+                        <strong>Engagement Insights</strong>
+                        <p>Review your profile and contact-view totals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="plan-note">
+                <span>✦</span>
+                Your Premium benefits apply to your eligible
+                RBiteZone profile while the subscription is active.
+            </div>
+        </section>
+
+        <!-- PAYMENT PANEL -->
+        <section class="checkout-payment-panel">
+
+            <div class="payment-panel-heading">
+                <div>
+                    <span class="payment-eyebrow">SECURE CHECKOUT</span>
+                    <h2>Payment details</h2>
+                </div>
+                <div class="secure-indicator">
+                    <span>♢</span> SECURE
+                </div>
+            </div>
+
+            <div class="payment-summary">
+                <div>
+                    <span>Selected plan</span>
+                    <strong>{{ plan.name }}</strong>
+                </div>
+                <div>
+                    <span>Duration</span>
+                    <strong>{{ plan.duration_days }} days</strong>
+                </div>
+                <div class="payment-total">
+                    <span>Amount payable</span>
+                    <strong>{{ currency }} {{ plan.price }}</strong>
+                </div>
+            </div>
+
+            <div class="payment-method-heading">
+                <span>PAYMENT METHOD</span>
+            </div>
+
+            <div class="razorpay-method">
+                <div class="razorpay-logo">
+                    <span>R</span>
+                </div>
+                <div class="razorpay-info">
+                    <strong>Razorpay Secure Payments</strong>
+                    <p>Cards, UPI, net banking and supported wallets</p>
+                </div>
+                <span class="method-selected">✓</span>
+            </div>
+
+            <div class="payment-security">
+                <span class="security-icon">♢</span>
+                <div>
+                    <strong>Secure payment processing</strong>
+                    <p>
+                        Your payment is processed through Razorpay.
+                        RBiteZone does not collect your card credentials.
+                    </p>
+                </div>
+            </div>
+
+            <button id="premium-pay-button" type="button"
+                    class="checkout-pay-button">
+                <span class="pay-button-content">
+                    <span>Pay securely with Razorpay</span>
+                    <span class="pay-arrow">→</span>
+                </span>
+                <span class="pay-loading" hidden>
+                    Opening secure checkout...
+                </span>
+            </button>
+
+            <p id="premium-payment-message"
+               class="payment-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <div class="payment-footer">
+                <span>♢ Secure checkout</span>
+                <span>✓ Payment verification</span>
+            </div>
+
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="checkout-footer">
+        <div class="checkout-footer-icon">♛</div>
+        <div>
+            <strong>Invest in your professional growth.</strong>
+            <p>Thank you for choosing RBiteZone Premium.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- PAYMENT VERIFICATION FORM -->
+<form id="premium-verify-form"
+      method="post"
+      action="{% url 'core:premium_verify_payment' %}"
+      hidden>
+    {% csrf_token %}
+    <input type="hidden" name="razorpay_order_id"
+           value="{{ razorpay_order_id }}">
+    <input type="hidden" name="razorpay_payment_id"
+           id="premium-payment-id">
+    <input type="hidden" name="razorpay_signature"
+           id="premium-signature">
+</form>
+
+<style>
+.rb-checkout-page {
+    --rc-navy: #123B78;
+    --rc-blue: #0876C9;
+    --rc-orange: #FF8500;
+    --rc-text: #25344A;
+    --rc-muted: #78869B;
+    --rc-border: #E7ECF3;
+
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 25px 20px 40px;
+    color: var(--rc-text);
+}
+
+/* HEADING */
+
+.checkout-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--rc-muted);
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.checkout-back span {
+    color: var(--rc-blue);
+    font-size: 18px;
+}
+
+.checkout-back:hover {
+    color: var(--rc-orange);
+}
+
+.checkout-heading-content {
+    margin: 21px 0 23px;
+}
+
+.checkout-eyebrow,
+.payment-eyebrow {
+    color: var(--rc-orange);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.checkout-heading-content h1 {
+    margin: 7px 0 8px;
+    color: var(--rc-navy);
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.checkout-heading-content p {
+    margin: 0;
+    color: var(--rc-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MAIN LAYOUT */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr .92fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* PLAN PANEL */
+
+.checkout-plan-panel,
+.checkout-payment-panel {
+    overflow: hidden;
+    border: 1px solid var(--rc-border);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 7px 25px rgba(20,54,95,.045);
+}
+
+.checkout-plan-panel {
+    padding: 24px;
+}
+
+.plan-panel-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.plan-crown {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #FFF1D0;
+    color: #A7750F;
+    font-size: 25px;
+}
+
+.plan-panel-top > span {
+    color: #A77B26;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.1px;
+}
+
+.plan-intro {
+    margin-top: 23px;
+}
+
+.plan-selected-label {
+    color: #93A0B1;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.plan-intro h2 {
+    margin: 7px 0;
+    color: var(--rc-navy);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.plan-intro p {
+    margin: 0;
+    color: var(--rc-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.plan-price-panel {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid #DCE9F7;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #F0F6FF, #F8FBFF);
+}
+
+.price-label {
+    color: #7086A3;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.checkout-price {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 7px;
+    color: var(--rc-navy);
+}
+
+.checkout-price span {
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.checkout-price strong {
+    font-size: 34px;
+    font-weight: 950;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.price-duration {
+    display: block;
+    margin-top: 4px;
+    color: var(--rc-muted);
+    font-size: 10px;
+}
+
+/* BENEFITS */
+
+.checkout-benefits {
+    margin-top: 25px;
+}
+
+.checkout-benefits h3 {
+    margin: 0 0 15px;
+    color: var(--rc-navy);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.checkout-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 11px 0;
+    border-bottom: 1px solid #F0F2F6;
+}
+
+.checkout-benefit:last-child {
+    border-bottom: 0;
+}
+
+.benefit-check {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E8F6ED;
+    color: #18834E;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.checkout-benefit strong {
+    color: var(--rc-text);
+    font-size: 11px;
+}
+
+.checkout-benefit p {
+    margin: 4px 0 0;
+    color: var(--rc-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.plan-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 17px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #FFFAF0;
+    color: #8B754C;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.plan-note span {
+    color: var(--rc-orange);
+    font-size: 16px;
+}
+
+/* PAYMENT PANEL */
+
+.checkout-payment-panel {
+    padding: 23px;
+}
+
+.payment-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.payment-panel-heading h2 {
+    margin: 5px 0 0;
+    color: var(--rc-navy);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.secure-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    background: #E9F7EF;
+    color: #18804D;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.secure-indicator span {
+    font-size: 14px;
+}
+
+.payment-summary {
+    display: grid;
+    gap: 13px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.payment-summary > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.payment-summary span {
+    color: var(--rc-muted);
+    font-size: 11px;
+}
+
+.payment-summary strong {
+    color: var(--rc-text);
+    font-size: 11px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.payment-summary .payment-total {
+    margin-top: 4px;
+    padding-top: 13px;
+    border-top: 1px dashed #DFE6EF;
+}
+
+.payment-total span {
+    color: var(--rc-navy);
+    font-weight: 800;
+}
+
+.payment-total strong {
+    color: var(--rc-navy);
+    font-size: 18px;
+    font-weight: 950;
+}
+
+/* PAYMENT METHOD */
+
+.payment-method-heading {
+    margin: 21px 0 11px;
+    color: #8B99AB;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.razorpay-method {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+    border: 1px solid #C9DCF2;
+    border-radius: 10px;
+    background: #F7FAFF;
+}
+
+.razorpay-logo {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #0876C9;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 950;
+}
+
+.razorpay-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.razorpay-info strong {
+    color: var(--rc-navy);
+    font-size: 11px;
+}
+
+.razorpay-info p {
+    margin: 4px 0 0;
+    color: var(--rc-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.method-selected {
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #E4F5EA;
+    color: #18804D;
+    font-size: 11px;
+    font-weight: 900;
+}
+
+/* SECURITY */
+
+.payment-security {
+    display: flex;
+    gap: 10px;
+    margin: 19px 0;
+    padding: 12px;
+    border-radius: 9px;
+    background: #F4F8FC;
+}
+
+.security-icon {
+    color: #16845B;
+    font-size: 20px;
+}
+
+.payment-security strong {
+    color: var(--rc-navy);
+    font-size: 10px;
+}
+
+.payment-security p {
+    margin: 4px 0 0;
+    color: var(--rc-muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* PAY BUTTON */
+
+.checkout-pay-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 17px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(105deg, #FF8500, #EF7000);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,133,0,.2);
+    transition: .2s;
+}
+
+.checkout-pay-button:hover:not(:disabled) {
+    background: linear-gradient(105deg, #EB7800, #D96200);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 19px rgba(255,133,0,.25);
+}
+
+.checkout-pay-button:disabled {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
+}
+
+.pay-button-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.pay-arrow {
+    font-size: 17px;
+}
+
+.pay-loading {
+    display: none;
+}
+
+.payment-message {
+    min-height: 17px;
+    margin: 11px 0 0;
+    color: #A45B00;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.payment-message:empty {
+    display: none;
+}
+
+.payment-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 13px;
+    color: #91A0B1;
+    font-size: 9px;
+}
+
+.payment-footer span:first-child {
+    color: #18804D;
+}
+
+/* FOOTER */
+
+.checkout-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 19px;
+    border: 1px solid var(--rc-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.checkout-footer-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #FFF2D3;
+    color: #A7750F;
+    font-size: 22px;
+}
+
+.checkout-footer strong {
+    color: var(--rc-navy);
+    font-size: 11px;
+}
+
+.checkout-footer p {
+    margin: 4px 0 0;
+    color: var(--rc-muted);
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    .rb-checkout-page {
+        padding: 18px 13px 30px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-plan-panel,
+    .checkout-payment-panel {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 420px) {
+    .checkout-heading-content h1 {
+        font-size: 26px;
+    }
+
+    .checkout-price strong {
+        font-size: 29px;
+    }
+
+    .payment-panel-heading h2 {
+        font-size: 18px;
+    }
+}
+</style>
+
+<!-- RAZORPAY CHECKOUT -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+(function () {
+    const button = document.getElementById("premium-pay-button");
+    const message = document.getElementById("premium-payment-message");
+    const verifyForm = document.getElementById("premium-verify-form");
+
+    if (!button || !message || !verifyForm) return;
+
+    const buttonContent = button.querySelector(".pay-button-content");
+    const loadingContent = button.querySelector(".pay-loading");
+
+    function setLoading(loading) {
+        button.disabled = loading;
+        buttonContent.hidden = loading;
+        loadingContent.hidden = !loading;
+    }
+
+    button.addEventListener("click", function () {
+
+        if (typeof Razorpay === "undefined") {
+            message.textContent =
+                "Payment checkout could not load. Please try again.";
+            return;
+        }
+
+        setLoading(true);
+        message.textContent = "";
+
+        const options = {
+            key: "{{ razorpay_key_id|escapejs }}",
+            amount: "{{ amount_paise }}",
+            currency: "{{ currency|escapejs }}",
+            name: "RBiteZone",
+            description: "{{ plan.name|escapejs }}",
+            order_id: "{{ razorpay_order_id|escapejs }}",
+
+            prefill: {
+                name: "{{ user.get_full_name|escapejs }}",
+                email: "{{ user.email|escapejs }}"
+            },
+
+            theme: {
+                color: "#123B78"
+            },
+
+            handler: function (response) {
+                document.getElementById("premium-payment-id").value =
+                    response.razorpay_payment_id;
+
+                document.getElementById("premium-signature").value =
+                    response.razorpay_signature;
+
+                message.textContent =
+                    "Verifying payment securely. Please wait...";
+
+                verifyForm.submit();
+            },
+
+            modal: {
+                ondismiss: function () {
+                    setLoading(false);
+                    message.textContent =
+                        "Checkout closed. If you completed payment, check your subscription before trying again.";
+                }
+            }
+        };
+
+        try {
+            const checkout = new Razorpay(options);
+
+            checkout.on("payment.failed", function () {
+                setLoading(false);
+                message.textContent =
+                    "Payment failed or could not be confirmed. Check your payment status before retrying.";
+            });
+
+            checkout.open();
+
+        } catch (error) {
+            setLoading(false);
+            message.textContent =
+                "Unable to open payment checkout. Please try again.";
+        }
+    });
+})();
+</script>
+
+{% endblock %}

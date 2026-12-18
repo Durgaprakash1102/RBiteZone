@@ -1,0 +1,631 @@
+
+{% load static %}
+
+<aside class="app-sidebar" id="appSidebar">
+
+    <div class="sidebar-inner">
+
+
+        <!-- =====================================
+             TOP USER PROFILE
+        ====================================== -->
+
+        <div class="sidebar-profile">
+
+            {% if user.professionalprofile.profile_photo %}
+
+                <img
+                    src="{{ user.professionalprofile.profile_photo.url }}"
+                    alt="{{ user.get_full_name|default:user.username }}"
+                    class="sidebar-profile-photo"
+                >
+
+            {% else %}
+
+                <div class="sidebar-profile-placeholder">
+                    {{ user.get_full_name|default:user.username|first|upper }}
+                </div>
+
+            {% endif %}
+
+
+            <div class="sidebar-profile-name">
+                {{ user.get_full_name|default:user.username }}
+            </div>
+
+
+            <span class="sidebar-profile-role">
+                {{ user.get_role_display|default:user.role }}
+            </span>
+
+
+
+        </div>
+
+
+        <!-- =====================================
+             ROLE BASED NAVIGATION
+        ====================================== -->
+
+        <div class="sidebar-navigation">
+
+
+            <!-- SUPERUSER -->
+
+            {% if user.role == "SUPERUSER" or user.is_superuser %}
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        PLATFORM MANAGEMENT
+                    </div>
+
+                    <a href="{% url 'core:platform_admin_dashboard' %}"
+                       class="sidebar-link {% if request.resolver_match.url_name == 'platform_admin_dashboard' %}active{% endif %}">
+                        <span class="sidebar-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'core:platform_users' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        User Management
+                    </a>
+
+                    <a href="{% url 'core:company_moderation' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▣</span>
+                        Company Moderation
+                    </a>
+
+                    <a href="{% url 'core:platform_jobs' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Job Moderation
+                    </a>
+
+                    <a href="{% url 'core:external_jobs_management' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">↗</span>
+                        External Jobs
+                    </a>
+
+                    <a href="{% url 'core:platform_courses' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▧</span>
+                        Course Moderation
+                    </a>
+
+                    <a href="{% url 'core:admin_create_trainer' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        Create Trainer
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        FINANCE & SUBSCRIPTIONS
+                    </div>
+
+                    <a href="{% url 'core:platform_payments' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">₹</span>
+                        Payments
+                    </a>
+
+                    <a href="{% url 'core:platform_subscriptions' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▣</span>
+                        Subscriptions
+                    </a>
+
+                    <a href="{% url 'core:platform_plans' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">◇</span>
+                        Plan Management
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        SYSTEM & ANALYTICS
+                    </div>
+
+                    <a href="{% url 'core:analytics' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▥</span>
+                        Platform Analytics
+                    </a>
+
+                    <a href="{% url 'core:platform_audit_logs' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">≡</span>
+                        Audit Logs
+                    </a>
+
+                    <a href="{% url 'core:certificate_settings' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♧</span>
+                        Certificate Settings
+                    </a>
+                    <a href="{% url 'core:advertisement_dashboard' %}">
+    <span>📢</span>
+    <span>Advertisements</span>
+</a>
+
+                </div>
+
+
+            <!-- PROFESSIONAL -->
+
+            {% elif user.role == "PROFESSIONAL" %}
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        MY CAREER
+                    </div>
+
+                    <a href="{% url 'core:dashboard' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'core:my_profile' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        My Profile
+                    </a>
+
+                    <a href="{% url 'core:job_list' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Find Jobs
+                    </a>
+
+                    <a href="{% url 'core:my_applications' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▧</span>
+                        My Applications
+                    </a>
+
+                    <a href="{% url 'core:company_directory' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▣</span>
+                        Companies
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        LEARNING & DEVELOPMENT
+                    </div>
+
+                    <a href="{% url 'core:course_catalog' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▧</span>
+                        Explore Courses
+                    </a>
+
+                    <a href="{% url 'core:my_learning' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        My Learning
+                    </a>
+
+                    <a href="{% url 'core:my_certificates' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♧</span>
+                        My Certificates
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        NETWORKING
+                    </div>
+
+                    <a href="{% url 'core:people_directory' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        People
+                    </a>
+
+                    <a href="{% url 'core:feed_home' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Feed
+                    </a>
+
+                    <a href="{% url 'core:network_home' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♧</span>
+                        My Network
+                    </a>
+
+                                
+            <!-- MY CAREER - ADDITIONAL LINKS -->
+
+            <a href="{% url 'core:saved_jobs' %}" class="sidebar-link">
+                <span class="sidebar-icon">♡</span>
+                Saved Jobs
+            </a>
+
+            <a href="{% url 'core:job_alerts' %}" class="sidebar-link">
+                <span class="sidebar-icon">♧</span>
+                Job Alerts
+            </a>
+
+
+                    <!-- CAREER TOOLS -->
+
+                    <div class="sidebar-section">
+
+                        <div class="sidebar-heading">
+                            CAREER TOOLS
+                        </div>
+
+                        {% if is_premium %}
+
+                            
+ <a href="{% url 'core:resume_list' %}" class="sidebar-link">
+            <span class="sidebar-icon">▧</span>
+            My Resumes
+        </a>
+                        {% else %}
+
+                            <a href="{% url 'core:premium_plans' %}" class="sidebar-link">
+                                <span class="sidebar-icon">▤</span>
+                                Resume Builder
+                                <span class="sidebar-badge">PRO</span>
+                            </a>
+
+                        {% endif %}
+
+                        <a href="{% url 'core:premium_plans' %}" class="sidebar-link">
+                            <span class="sidebar-icon">★</span>
+                            Premium Membership
+                        </a>
+                </div>
+
+
+
+            <!-- RECRUITER -->
+
+            {% elif user.role == "RECRUITER" %}
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        RECRUITMENT
+                    </div>
+
+                    <a href="{% url 'core:dashboard' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'core:my_companies' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▣</span>
+                        My Companies
+                    </a>
+
+                    <a href="{% url 'core:job_list' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Browse Jobs
+                    </a>
+
+                    <a href="{% url 'core:company_directory' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▧</span>
+                        Companies
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        TALENT DISCOVERY
+                    </div>
+
+                    <a href="{% url 'core:people_directory' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        Find Professionals
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        NETWORKING
+                    </div>
+
+                    <a href="{% url 'core:feed_home' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Feed
+                    </a>
+
+                    <a href="{% url 'core:network_home' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♧</span>
+                        My Network
+                    </a>
+
+                    <a href="{% url 'core:course_catalog' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▧</span>
+                        Courses
+                    </a>
+                                                
+            <!-- MY CAREER - ADDITIONAL LINKS -->
+
+            <a href="{% url 'core:saved_jobs' %}" class="sidebar-link">
+                <span class="sidebar-icon">♡</span>
+                Saved Jobs
+            </a>
+
+            <a href="{% url 'core:job_alerts' %}" class="sidebar-link">
+                <span class="sidebar-icon">♧</span>
+                Job Alerts
+            </a>
+
+
+                    <!-- CAREER TOOLS -->
+
+                    <div class="sidebar-section">
+
+                        <div class="sidebar-heading">
+                            CAREER TOOLS
+                        </div>
+
+                        {% if is_premium %}
+
+                           
+                             <a href="{% url 'core:resume_list' %}" class="sidebar-link">
+            <span class="sidebar-icon">▧</span>
+            My Resumes
+        </a>
+
+                        {% else %}
+
+                            <a href="{% url 'core:premium_plans' %}" class="sidebar-link">
+                                <span class="sidebar-icon">▤</span>
+                                Resume Builder
+                                <span class="sidebar-badge">PRO</span>
+                            </a>
+
+                        {% endif %}
+
+                        <a href="{% url 'core:premium_plans' %}" class="sidebar-link">
+                            <span class="sidebar-icon">★</span>
+                            Premium Membership
+                        </a>
+
+                </div>
+
+
+            <!-- TRAINER -->
+
+            {% elif user.role == "TRAINER" %}
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        TRAINER DASHBOARD
+                    </div>
+
+                    <a href="{% url 'core:dashboard' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▦</span>
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'core:role_profile_edit' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        My Profile
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        COURSE MANAGEMENT
+                    </div>
+
+                    <a href="{% url 'core:trainer_course_list' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▧</span>
+                        My Courses
+                    </a>
+
+                    <a href="{% url 'core:trainer_course_create' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">＋</span>
+                        Create Course
+                    </a>
+
+                    <a href="{% url 'core:course_catalog' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Course Catalog
+                    </a>
+
+                    <a href="{% url 'core:my_certificates' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♧</span>
+                        My Certificates
+                    </a>
+
+                </div>
+
+
+                <div class="sidebar-section">
+
+                    <div class="sidebar-heading">
+                        NETWORKING
+                    </div>
+
+                    <a href="{% url 'core:people_directory' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♙</span>
+                        People
+                    </a>
+
+                    <a href="{% url 'core:feed_home' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">▤</span>
+                        Feed
+                    </a>
+
+                    <a href="{% url 'core:network_home' %}"
+                       class="sidebar-link">
+                        <span class="sidebar-icon">♧</span>
+                        My Network
+                    </a>
+                                                
+            <!-- MY CAREER - ADDITIONAL LINKS -->
+
+            <a href="{% url 'core:saved_jobs' %}" class="sidebar-link">
+                <span class="sidebar-icon">♡</span>
+                Saved Jobs
+            </a>
+
+            <a href="{% url 'core:job_alerts' %}" class="sidebar-link">
+                <span class="sidebar-icon">♧</span>
+                Job Alerts
+            </a>
+
+
+                    <!-- CAREER TOOLS -->
+
+                    <div class="sidebar-section">
+
+                        <div class="sidebar-heading">
+                            CAREER TOOLS
+                        </div>
+
+                        {% if is_premium %}
+
+                             <a href="{% url 'core:resume_list' %}" class="sidebar-link">
+            <span class="sidebar-icon">▧</span>
+            My Resumes
+        </a>
+
+                        {% else %}
+
+                            <a href="{% url 'core:premium_plans' %}" class="sidebar-link">
+                                <span class="sidebar-icon">▤</span>
+                                Resume Builder
+                                <span class="sidebar-badge">PRO</span>
+                            </a>
+
+                        {% endif %}
+
+                        <a href="{% url 'core:premium_plans' %}" class="sidebar-link">
+                            <span class="sidebar-icon">★</span>
+                            Premium Membership
+                        </a>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- COMMON COMMUNICATION -->
+
+            <div class="sidebar-section">
+
+                <div class="sidebar-heading">
+                    COMMUNICATION
+                </div>
+
+                <a href="{% url 'core:feed_notifications' %}"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">♧</span>
+                    Notifications
+
+                    <span data-unread-notifications
+                          class="sidebar-badge"
+                          {% if not unread_notification_count %}hidden{% endif %}>
+                        {{ unread_notification_count|default:0 }}
+                    </span>
+
+                </a>
+
+
+                <a href="{% url 'core:chat_home' %}"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">✉</span>
+                    Messages
+
+                    <span id="global-chat-unread-badge"
+                          class="chat-unread-badge"
+                          {% if not chat_unread_count %}hidden{% endif %}>
+                        {{ chat_unread_count|default:0 }}
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             BOTTOM ACCOUNT SECTION
+        ====================================== -->
+
+        <div class="sidebar-bottom">
+
+        
+
+
+            <form method="post"
+                  action="{% url 'core:logout' %}"
+                  class="sidebar-logout-form">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="sidebar-logout-button">
+
+                    <span>↪</span>
+                    Logout From RBiteZone
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</aside>

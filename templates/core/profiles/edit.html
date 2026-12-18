@@ -1,0 +1,1825 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Edit Profile | RBiteZone{% endblock %}
+
+{% block extra_css %}
+
+<style>
+:root {
+    --rb-navy: #123B78;
+    --rb-blue: #0876C9;
+    --rb-orange: #FF8500;
+    --rb-orange-dark: #E87500;
+    --rb-bg: #F4F7FC;
+    --rb-white: #FFFFFF;
+    --rb-text: #25344A;
+    --rb-muted: #78869B;
+    --rb-border: #E7ECF3;
+    --rb-shadow: 0 5px 22px rgba(18,59,120,.055);
+    --rb-shadow-hover: 0 10px 25px rgba(18,59,120,.10);
+    --rb-radius: 14px;
+}
+
+.profile-edit-page,
+.profile-edit-page * {
+    box-sizing: border-box;
+}
+
+.profile-edit-page {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 8px 0 40px;
+    color: var(--rb-text);
+    min-width: 0;
+}
+
+.profile-edit-page a {
+    text-decoration: none;
+}
+
+/* PAGE HEADER */
+
+.profile-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.profile-page-title h1 {
+    margin: 0;
+    color: var(--rb-navy);
+    font-size: 27px;
+    font-weight: 850;
+}
+
+.profile-page-title p {
+    margin: 7px 0 0;
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    transition: .2s ease;
+}
+
+.profile-header-btn.primary {
+    background: var(--rb-orange);
+    color: white;
+}
+
+.profile-header-btn.primary:hover {
+    background: var(--rb-orange-dark);
+    transform: translateY(-2px);
+}
+
+.profile-header-btn.secondary {
+    background: white;
+    border: 1px solid var(--rb-border);
+    color: var(--rb-navy);
+}
+
+.profile-header-btn.secondary:hover {
+    border-color: var(--rb-blue);
+    color: var(--rb-blue);
+}
+
+/* COMPLETION SECTION */
+
+.profile-completion-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px 21px;
+    margin-bottom: 23px;
+    background: linear-gradient(110deg,#EDF5FF,#FFFFFF);
+    border: 1px solid #DCEAFB;
+    border-radius: var(--rb-radius);
+    box-shadow: var(--rb-shadow);
+}
+
+.profile-completion-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-completion-heading h3 {
+    margin: 0;
+    color: var(--rb-navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.profile-completion-heading span {
+    color: var(--rb-blue);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.profile-completion-banner .panel,
+.profile-completion-banner .profile-completion-card {
+    box-shadow: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+/* MAIN LAYOUT */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0,1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+
+.profile-sidebar {
+    position: sticky;
+    top: 90px;
+    min-width: 0;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--rb-border);
+    border-radius: var(--rb-radius);
+    box-shadow: var(--rb-shadow);
+}
+
+.profile-sidebar-user {
+    text-align: center;
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--rb-border);
+    margin-bottom: 18px;
+}
+
+.profile-sidebar-avatar {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--rb-navy),var(--rb-blue));
+    color: white;
+    font-size: 24px;
+    font-weight: 850;
+    border: 4px solid #EAF3FD;
+}
+
+.profile-sidebar-user h3 {
+    margin: 0;
+    color: var(--rb-navy);
+    font-size: 14px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.profile-sidebar-user p {
+    margin: 6px 0 0;
+    color: var(--rb-muted);
+    font-size: 11px;
+}
+
+.profile-sidebar-label {
+    display: block;
+    margin: 0 0 10px;
+    color: #A0AABB;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.profile-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.profile-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    color: #53647A;
+    font-size: 12px;
+    font-weight: 650;
+    transition: .2s ease;
+}
+
+.profile-navigation a:hover {
+    color: var(--rb-blue);
+    background: #EFF6FF;
+}
+
+.profile-navigation a.active {
+    color: white;
+    background: var(--rb-navy);
+    box-shadow: 0 4px 10px rgba(18,59,120,.15);
+}
+
+.profile-nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.profile-sidebar-divider {
+    height: 1px;
+    background: var(--rb-border);
+    margin: 15px 0;
+}
+
+.profile-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #53647A;
+    font-size: 12px;
+    font-weight: 650;
+    transition: .2s ease;
+}
+
+.profile-sidebar-link:hover {
+    background: #FFF4E8;
+    color: var(--rb-orange-dark);
+}
+
+.profile-sidebar-link.highlight {
+    color: var(--rb-blue);
+}
+
+/* MAIN CONTENT */
+
+.profile-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.profile-section-card {
+    min-width: 0;
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--rb-border);
+    border-radius: var(--rb-radius);
+    box-shadow: var(--rb-shadow);
+    scroll-margin-top: 100px;
+}
+
+.profile-section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--rb-border);
+}
+
+.profile-section-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.profile-section-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #EAF4FF;
+    color: var(--rb-navy);
+    font-size: 19px;
+}
+
+.profile-section-heading h2 {
+    margin: 0;
+    color: var(--rb-navy);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.profile-section-heading p {
+    margin: 5px 0 0;
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* FORMS */
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 17px;
+}
+
+.profile-edit-page .field {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.profile-edit-page .field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344760;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.profile-edit-page .field input,
+.profile-edit-page .field select,
+.profile-edit-page .field textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #E0E7F0;
+    border-radius: 8px;
+    outline: none;
+    background: #FAFBFD;
+    color: var(--rb-text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.profile-edit-page .field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.profile-edit-page .field input:focus,
+.profile-edit-page .field select:focus,
+.profile-edit-page .field textarea:focus {
+    border-color: var(--rb-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+}
+
+.profile-edit-page .field input[type="checkbox"],
+.profile-edit-page .field input[type="radio"] {
+    width: auto;
+    min-height: auto;
+    accent-color: var(--rb-blue);
+}
+
+.profile-edit-page .field input[type="file"] {
+    min-height: auto;
+    padding: 10px;
+}
+
+.profile-edit-page .field small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.profile-edit-page .muted {
+    color: var(--rb-muted);
+}
+
+.profile-edit-page .error {
+    display: block;
+    margin-top: 5px;
+    color: #D83B45;
+    font-size: 11px;
+}
+
+.profile-form-errors {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    background: #FFF1F1;
+    border: 1px solid #FFD4D4;
+    border-radius: 8px;
+    color: #C52B36;
+    font-size: 12px;
+}
+
+/* FORM ACTIONS */
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 21px;
+    margin-top: 22px;
+    border-top: 1px solid var(--rb-border);
+}
+
+.profile-save-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 23px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--rb-orange);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.profile-save-btn:hover {
+    background: var(--rb-orange-dark);
+    transform: translateY(-2px);
+}
+
+/* ADD BUTTON */
+
+.profile-add-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border: 1px solid #FFD6AD;
+    border-radius: 8px;
+    background: #FFF5EA;
+    color: #D66C00;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.profile-add-btn:hover {
+    background: var(--rb-orange);
+    border-color: var(--rb-orange);
+    color: white;
+}
+
+/* PROFILE ENTRIES */
+
+.profile-entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-entry {
+    position: relative;
+    padding: 17px 18px;
+    border: 1px solid var(--rb-border);
+    border-radius: 11px;
+    background: #FCFDFE;
+    transition: .2s ease;
+}
+
+.profile-entry:hover {
+    border-color: #D7E5F6;
+    background: white;
+    box-shadow: 0 5px 15px rgba(18,59,120,.05);
+}
+
+.profile-entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.profile-entry-title {
+    color: var(--rb-navy);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.profile-entry-subtitle {
+    margin-top: 4px;
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.profile-entry-description {
+    margin: 12px 0 0;
+    color: #53647A;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.profile-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 11px;
+}
+
+.profile-entry-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #EDF4FC;
+    color: var(--rb-blue);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ENTRY ACTIONS */
+
+.profile-entry-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.profile-edit-link,
+.profile-delete-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.profile-edit-link {
+    background: #EAF4FF;
+    color: var(--rb-blue);
+}
+
+.profile-edit-link:hover {
+    background: var(--rb-blue);
+    color: white;
+}
+
+.profile-delete-btn {
+    background: #FFF0F0;
+    color: #D64545;
+    border: 0;
+}
+
+.profile-delete-btn:hover {
+    background: #D64545;
+    color: white;
+}
+
+.profile-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* SKILLS */
+
+.profile-skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-skill-chip {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #DDEAF8;
+    border-radius: 8px;
+    background: #F0F6FD;
+    color: var(--rb-navy);
+    font-size: 11px;
+    font-weight: 750;
+    transition: .2s ease;
+}
+
+.profile-skill-chip:hover {
+    border-color: #B8D6F3;
+    background: #E6F2FF;
+}
+
+.profile-skill-level {
+    color: var(--rb-blue);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.profile-skill-edit {
+    color: var(--rb-blue);
+    font-size: 11px;
+}
+
+.profile-skill-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border: 0;
+    border-radius: 50%;
+    background: #FFE3E3;
+    color: #D64545;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.profile-skill-delete:hover {
+    background: #D64545;
+    color: white;
+}
+
+/* EMPTY STATES */
+
+.profile-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    text-align: center;
+    border: 1px dashed #DCE5EF;
+    border-radius: 10px;
+    background: #FBFCFE;
+}
+
+.profile-empty-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: #EAF4FF;
+    color: var(--rb-blue);
+    font-size: 20px;
+}
+
+.profile-empty-state h4 {
+    margin: 0;
+    color: var(--rb-navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.profile-empty-state p {
+    margin: 6px 0 0;
+    color: var(--rb-muted);
+    font-size: 11px;
+}
+
+/* DIVIDER */
+
+.profile-divider {
+    height: 1px;
+    background: var(--rb-border);
+    margin: 20px 0;
+}
+
+/* ROLE PROFILE */
+
+.profile-role-card {
+    padding: 17px;
+    margin-top: 18px;
+    border: 1px solid #DCEAFB;
+    border-radius: 10px;
+    background: #F1F7FF;
+}
+
+.profile-role-card p {
+    margin: 0 0 10px;
+    color: var(--rb-navy);
+    font-size: 11px;
+    line-height: 1.6;
+    font-weight: 650;
+}
+
+.profile-role-card a {
+    color: var(--rb-blue);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .profile-layout {
+        grid-template-columns: 220px minmax(0,1fr);
+        gap: 15px;
+    }
+
+    .profile-section-card {
+        padding: 20px;
+    }
+
+    .profile-sidebar {
+        padding: 15px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .profile-edit-page {
+        padding-top: 5px;
+    }
+
+    .profile-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-page-title h1 {
+        font-size: 23px;
+    }
+
+    .profile-header-actions {
+        width: 100%;
+    }
+
+    .profile-header-btn {
+        flex: 1;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .profile-sidebar {
+        position: static;
+        padding: 15px;
+    }
+
+    .profile-sidebar-user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        padding-bottom: 13px;
+        margin-bottom: 13px;
+    }
+
+    .profile-sidebar-avatar {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        margin: 0;
+        font-size: 17px;
+    }
+
+    .profile-navigation {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 7px;
+    }
+
+    .profile-navigation a {
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 5px;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .profile-nav-icon {
+        font-size: 16px;
+    }
+
+    .profile-sidebar-label {
+        margin-bottom: 9px;
+    }
+
+    .profile-sidebar-divider {
+        margin: 12px 0;
+    }
+
+    .profile-sidebar-link {
+        display: inline-flex;
+        width: 49%;
+        padding: 9px 6px;
+        font-size: 10px;
+    }
+
+    .profile-role-card {
+        margin-top: 10px;
+    }
+
+    .profile-section-card {
+        padding: 17px;
+        scroll-margin-top: 20px;
+    }
+
+    .profile-section-heading h2 {
+        font-size: 15px;
+    }
+
+    .profile-section-heading p {
+        font-size: 10px;
+    }
+
+    .profile-section-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .profile-entry-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .profile-entry-actions {
+        width: 100%;
+    }
+
+    .profile-entry-actions a,
+    .profile-entry-actions button {
+        flex: 1;
+    }
+
+    .profile-completion-banner {
+        padding: 15px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+    .profile-navigation {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .profile-section-card {
+        padding: 14px;
+    }
+
+    .profile-section-heading {
+        gap: 8px;
+    }
+
+    .profile-add-btn {
+        padding: 8px 9px;
+        font-size: 10px;
+    }
+
+    .profile-entry {
+        padding: 13px;
+    }
+
+    .profile-entry-actions {
+        flex-wrap: wrap;
+    }
+
+    .profile-form-actions {
+        flex-direction: column;
+    }
+
+    .profile-save-btn {
+        width: 100%;
+    }
+
+    .profile-page-title h1 {
+        font-size: 21px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-edit-page *,
+    .profile-edit-page *::before,
+    .profile-edit-page *::after {
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="profile-edit-page">
+
+    <!-- PAGE HEADER -->
+
+    <header class="profile-page-header">
+
+        <div class="profile-page-title">
+
+            <h1>Edit Your Profile</h1>
+
+            <p>
+                Manage your professional identity, experience,
+                skills and career achievements.
+            </p>
+
+        </div>
+
+        <div class="profile-header-actions">
+
+            <a href="{% url 'core:public_profile' request.user.username %}"
+               class="profile-header-btn secondary">
+
+                ↗ View Public Profile
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- PROFILE COMPLETION -->
+
+    <section class="profile-completion-banner">
+
+        <div class="profile-completion-heading">
+
+            <h3>✦ Profile Strength</h3>
+
+            <span>Complete your professional profile</span>
+
+        </div>
+
+        {% include "core/includes/profile_completion.html" %}
+
+    </section>
+
+
+    <!-- MAIN PROFILE LAYOUT -->
+
+    <div class="profile-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="profile-sidebar">
+
+            <div class="profile-sidebar-user">
+
+                <div class="profile-sidebar-avatar">
+
+                    {{ request.user.get_full_name|default:request.user.username|first|upper }}
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </h3>
+
+                    <p>
+                        {{ request.user.get_role_display }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <span class="profile-sidebar-label">
+                Profile Sections
+            </span>
+
+
+            <nav class="profile-navigation">
+
+                <a href="#basic" class="active">
+                    <span class="profile-nav-icon">♙</span>
+                    Basic Info
+                </a>
+
+                <a href="#experience">
+                    <span class="profile-nav-icon">▤</span>
+                    Experience
+                </a>
+
+                <a href="#education">
+                    <span class="profile-nav-icon">🎓</span>
+                    Education
+                </a>
+
+                <a href="#skills">
+                    <span class="profile-nav-icon">✧</span>
+                    Skills
+                </a>
+
+                <a href="#certifications">
+                    <span class="profile-nav-icon">🏅</span>
+                    Certifications
+                </a>
+
+                <a href="#projects">
+                    <span class="profile-nav-icon">▣</span>
+                    Projects
+                </a>
+
+            </nav>
+
+
+            <div class="profile-sidebar-divider"></div>
+
+
+            <span class="profile-sidebar-label">
+                Account Settings
+            </span>
+
+
+            <a href="{% url 'core:change_password' %}"
+               class="profile-sidebar-link">
+
+                🔒 Change Password
+
+            </a>
+
+
+            {% if request.user.role == "RECRUITER" or request.user.role == "TRAINER" %}
+
+                <div class="profile-role-card">
+
+                    <p>
+                        Manage your additional
+                        {{ request.user.get_role_display }} information.
+                    </p>
+
+                    <a href="{% url 'core:role_profile_edit' %}">
+                        Edit Role Profile →
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+            <div class="profile-sidebar-divider"></div>
+
+
+            <a href="{% url 'core:public_profile' request.user.username %}"
+               class="profile-sidebar-link highlight">
+
+                ↗ View Public Profile
+
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="profile-main-content">
+
+
+            <!-- BASIC INFORMATION -->
+
+            <section class="profile-section-card" id="basic">
+
+                <div class="profile-section-heading">
+
+                    <div class="profile-section-heading-left">
+
+                        <span class="profile-section-icon">
+                            ♙
+                        </span>
+
+                        <div>
+
+                            <h2>Basic Information</h2>
+
+                            <p>
+                                Update your personal and professional details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <form method="post" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+
+
+                    {% if form.non_field_errors %}
+
+                        <div class="profile-form-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="profile-form-grid">
+
+                        {% for field in form %}
+
+                            <div class="field">
+
+                                <label for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span style="color:#E87500;">*</span>
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+
+                                {% if field.help_text %}
+
+                                    <small class="muted">
+                                        {{ field.help_text }}
+                                    </small>
+
+                                {% endif %}
+
+
+                                {% for error in field.errors %}
+
+                                    <small class="error">
+                                        {{ error }}
+                                    </small>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="profile-form-actions">
+
+                        <button class="profile-save-btn" type="submit">
+
+                            ✓ Save Profile
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- EXPERIENCE -->
+
+            <section class="profile-section-card" id="experience">
+
+                <div class="profile-section-heading">
+
+                    <div class="profile-section-heading-left">
+
+                        <span class="profile-section-icon">
+                            ▤
+                        </span>
+
+                        <div>
+
+                            <h2>Work Experience</h2>
+
+                            <p>
+                                Showcase your professional journey and achievements.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'core:add_section' 'experience' %}"
+                       class="profile-add-btn">
+
+                        + Add Experience
+
+                    </a>
+
+                </div>
+
+
+                <div class="profile-entry-list">
+
+                    {% for item in profile.experiences.all %}
+
+                        <article class="profile-entry">
+
+                            <div class="profile-entry-top">
+
+                                <div>
+
+                                    <div class="profile-entry-title">
+                                        {{ item.title }}
+                                    </div>
+
+                                    <div class="profile-entry-subtitle">
+                                        {{ item.company }}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="profile-entry-actions">
+
+                                    <a href="{% url 'core:edit_section' 'experience' item.pk %}"
+                                       class="profile-edit-link">
+
+                                        ✎ Edit
+
+                                    </a>
+
+
+                                    <form class="profile-delete-form"
+                                          method="post"
+                                          action="{% url 'core:delete_section' 'experience' item.pk %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this experience?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="profile-delete-btn">
+
+                                            🗑 Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="profile-entry-meta">
+
+                                <span class="profile-entry-date">
+
+                                    {{ item.start_date|date:"M Y" }}
+
+                                    –
+
+                                    {% if item.is_current %}
+
+                                        Present
+
+                                    {% elif item.end_date %}
+
+                                        {{ item.end_date|date:"M Y" }}
+
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            {% if item.description %}
+
+                                <p class="profile-entry-description">
+                                    {{ item.description|linebreaksbr }}
+                                </p>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="profile-empty-state">
+
+                            <span class="profile-empty-icon">▤</span>
+
+                            <h4>No experience added yet</h4>
+
+                            <p>
+                                Add your work experience to strengthen your profile.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- EDUCATION -->
+
+            <section class="profile-section-card" id="education">
+
+                <div class="profile-section-heading">
+
+                    <div class="profile-section-heading-left">
+
+                        <span class="profile-section-icon">
+                            🎓
+                        </span>
+
+                        <div>
+
+                            <h2>Education</h2>
+
+                            <p>
+                                Add your academic qualifications and education history.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'core:add_section' 'education' %}"
+                       class="profile-add-btn">
+
+                        + Add Education
+
+                    </a>
+
+                </div>
+
+
+                <div class="profile-entry-list">
+
+                    {% for item in profile.education.all %}
+
+                        <article class="profile-entry">
+
+                            <div class="profile-entry-top">
+
+                                <div>
+
+                                    <div class="profile-entry-title">
+                                        {{ item.qualification }}
+                                    </div>
+
+                                    <div class="profile-entry-subtitle">
+                                        {{ item.institution }}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="profile-entry-actions">
+
+                                    <a href="{% url 'core:edit_section' 'education' item.pk %}"
+                                       class="profile-edit-link">
+
+                                        ✎ Edit
+
+                                    </a>
+
+
+                                    <form class="profile-delete-form"
+                                          method="post"
+                                          action="{% url 'core:delete_section' 'education' item.pk %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this education entry?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="profile-delete-btn">
+
+                                            🗑 Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+
+                            {% if item.field_of_study %}
+
+                                <p class="profile-entry-description">
+                                    {{ item.field_of_study }}
+                                </p>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="profile-empty-state">
+
+                            <span class="profile-empty-icon">🎓</span>
+
+                            <h4>No education added yet</h4>
+
+                            <p>
+                                Add your qualifications and institutions.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- SKILLS -->
+
+            <section class="profile-section-card" id="skills">
+
+                <div class="profile-section-heading">
+
+                    <div class="profile-section-heading-left">
+
+                        <span class="profile-section-icon">
+                            ✧
+                        </span>
+
+                        <div>
+
+                            <h2>Professional Skills</h2>
+
+                            <p>
+                                Highlight your technical and professional capabilities.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'core:add_section' 'skill' %}"
+                       class="profile-add-btn">
+
+                        + Add Skill
+
+                    </a>
+
+                </div>
+
+
+                <div class="profile-skills-list">
+
+                    {% for item in profile.profile_skills.all %}
+
+                        <span class="profile-skill-chip">
+
+                            {{ item.skill.name }}
+
+                            <span class="profile-skill-level">
+                                · {{ item.get_proficiency_display }}
+                            </span>
+
+
+                            <a href="{% url 'core:edit_section' 'skill' item.pk %}"
+                               class="profile-skill-edit"
+                               aria-label="Edit {{ item.skill.name }}">
+
+                                ✎
+
+                            </a>
+
+
+                            <form class="profile-delete-form"
+                                  method="post"
+                                  action="{% url 'core:delete_section' 'skill' item.pk %}"
+                                  onsubmit="return confirm('Delete this skill?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="profile-skill-delete"
+                                        aria-label="Delete {{ item.skill.name }}">
+
+                                    ×
+
+                                </button>
+
+                            </form>
+
+                        </span>
+
+                    {% empty %}
+
+                        <div class="profile-empty-state" style="width:100%;">
+
+                            <span class="profile-empty-icon">✧</span>
+
+                            <h4>No skills added yet</h4>
+
+                            <p>
+                                Add skills to improve your professional visibility.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- CERTIFICATIONS -->
+
+            <section class="profile-section-card" id="certifications">
+
+                <div class="profile-section-heading">
+
+                    <div class="profile-section-heading-left">
+
+                        <span class="profile-section-icon">
+                            🏅
+                        </span>
+
+                        <div>
+
+                            <h2>Certifications</h2>
+
+                            <p>
+                                Display your professional certifications and credentials.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'core:add_section' 'certification' %}"
+                       class="profile-add-btn">
+
+                        + Add Certification
+
+                    </a>
+
+                </div>
+
+
+                <div class="profile-entry-list">
+
+                    {% for item in profile.certifications.all %}
+
+                        <article class="profile-entry">
+
+                            <div class="profile-entry-top">
+
+                                <div>
+
+                                    <div class="profile-entry-title">
+                                        {{ item.name }}
+                                    </div>
+
+                                    <div class="profile-entry-subtitle">
+                                        {{ item.issuing_organization }}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="profile-entry-actions">
+
+                                    <a href="{% url 'core:edit_section' 'certification' item.pk %}"
+                                       class="profile-edit-link">
+
+                                        ✎ Edit
+
+                                    </a>
+
+
+                                    <form class="profile-delete-form"
+                                          method="post"
+                                          action="{% url 'core:delete_section' 'certification' item.pk %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this certification?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="profile-delete-btn">
+
+                                            🗑 Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="profile-empty-state">
+
+                            <span class="profile-empty-icon">🏅</span>
+
+                            <h4>No certifications added yet</h4>
+
+                            <p>
+                                Showcase your professional achievements.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- PROJECTS -->
+
+            <section class="profile-section-card" id="projects">
+
+                <div class="profile-section-heading">
+
+                    <div class="profile-section-heading-left">
+
+                        <span class="profile-section-icon">
+                            ▣
+                        </span>
+
+                        <div>
+
+                            <h2>Projects</h2>
+
+                            <p>
+                                Showcase the projects you have worked on.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <a href="{% url 'core:add_section' 'project' %}"
+                       class="profile-add-btn">
+
+                        + Add Project
+
+                    </a>
+
+                </div>
+
+
+                <div class="profile-entry-list">
+
+                    {% for item in profile.projects.all %}
+
+                        <article class="profile-entry">
+
+                            <div class="profile-entry-top">
+
+                                <div>
+
+                                    <div class="profile-entry-title">
+                                        {{ item.name }}
+                                    </div>
+
+                                </div>
+
+
+                                <div class="profile-entry-actions">
+
+                                    <a href="{% url 'core:edit_section' 'project' item.pk %}"
+                                       class="profile-edit-link">
+
+                                        ✎ Edit
+
+                                    </a>
+
+
+                                    <form class="profile-delete-form"
+                                          method="post"
+                                          action="{% url 'core:delete_section' 'project' item.pk %}"
+                                          onsubmit="return confirm('Are you sure you want to delete this project?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="profile-delete-btn">
+
+                                            🗑 Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+
+                            {% if item.description %}
+
+                                <p class="profile-entry-description">
+                                    {{ item.description|linebreaksbr }}
+                                </p>
+
+                            {% endif %}
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="profile-empty-state">
+
+                            <span class="profile-empty-icon">▣</span>
+
+                            <h4>No projects added yet</h4>
+
+                            <p>
+                                Add projects to demonstrate your practical experience.
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- SIDEBAR ACTIVE NAVIGATION -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navigationLinks = document.querySelectorAll(
+        ".profile-navigation a"
+    );
+
+    navigationLinks.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navigationLinks.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}
+

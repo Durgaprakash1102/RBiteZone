@@ -1,0 +1,293 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}{{ section }} | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    .rb-section-page {
+        max-width: 820px;
+        margin: 35px auto;
+        padding: 0 18px 40px;
+    }
+
+    .rb-section-breadcrumb {
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: #78869b;
+    }
+
+    .rb-section-breadcrumb a {
+        color: #0876c9;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .rb-section-card {
+        background: #fff;
+        border: 1px solid #e7ecf3;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 28px rgba(18, 59, 120, 0.06);
+    }
+
+    .rb-section-header {
+        padding: 27px 32px;
+        background: linear-gradient(120deg, #123b78, #0876c9);
+        color: #fff;
+    }
+
+    .rb-section-header h1 {
+        margin: 0 0 8px;
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        text-transform: capitalize;
+    }
+
+    .rb-section-header p {
+        margin: 0;
+        color: rgba(255,255,255,.85);
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .rb-section-form {
+        padding: 30px 32px;
+    }
+
+    .rb-form-error {
+        padding: 13px 16px;
+        margin-bottom: 22px;
+        border: 1px solid #f5c6cb;
+        background: #fff1f2;
+        color: #b42332;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .rb-form-field {
+        margin-bottom: 22px;
+    }
+
+    .rb-form-field label {
+        display: block;
+        margin-bottom: 9px;
+        color: #25344a;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .rb-form-field input:not([type="checkbox"]):not([type="radio"]),
+    .rb-form-field select,
+    .rb-form-field textarea {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 14px;
+        border: 1px solid #dce4ef;
+        border-radius: 10px;
+        outline: none;
+        background: #fff;
+        color: #25344a;
+        font-family: inherit;
+        font-size: 14px;
+        transition: border-color .2s, box-shadow .2s;
+        box-sizing: border-box;
+    }
+
+    .rb-form-field textarea {
+        min-height: 125px;
+        resize: vertical;
+    }
+
+    .rb-form-field input:focus,
+    .rb-form-field select:focus,
+    .rb-form-field textarea:focus {
+        border-color: #0876c9;
+        box-shadow: 0 0 0 3px rgba(8, 118, 201, .10);
+    }
+
+    .rb-form-field input[type="checkbox"],
+    .rb-form-field input[type="radio"] {
+        accent-color: #0876c9;
+        margin-right: 7px;
+    }
+
+    .rb-form-field .helptext,
+    .rb-form-field small.muted {
+        display: block;
+        margin-top: 7px;
+        color: #78869b;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .rb-field-error {
+        display: block;
+        margin-top: 7px;
+        color: #d92d20;
+        font-size: 12px;
+    }
+
+    .rb-section-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 30px;
+        padding-top: 23px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .rb-save-btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 25px;
+        border: none;
+        border-radius: 9px;
+        background: #ff8500;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background .2s, transform .2s;
+    }
+
+    .rb-save-btn:hover {
+        background: #e87500;
+        transform: translateY(-1px);
+    }
+
+    .rb-cancel-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid #dce4ef;
+        border-radius: 9px;
+        color: #52637a;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all .2s;
+    }
+
+    .rb-cancel-btn:hover {
+        background: #f4f7fc;
+        border-color: #c7d2e2;
+        color: #123b78;
+    }
+
+    @media (max-width: 600px) {
+        .rb-section-page {
+            margin: 20px auto;
+            padding: 0 12px 25px;
+        }
+
+        .rb-section-header {
+            padding: 23px 20px;
+        }
+
+        .rb-section-header h1 {
+            font-size: 21px;
+        }
+
+        .rb-section-form {
+            padding: 23px 19px;
+        }
+
+        .rb-section-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .rb-save-btn,
+        .rb-cancel-btn {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+    .rb-section-page {
+    max-width: 820px;
+    margin: 35px auto;
+    padding: 0 18px 40px;
+    height: auto;
+    overflow: visible;
+}
+
+.rb-section-card {
+    overflow: visible;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-section-page">
+
+    <div class="rb-section-breadcrumb">
+        <a href="{% url 'core:my_profile' %}">My Profile</a>
+        <span> / </span>
+        <span>{{ section }}</span>
+    </div>
+
+    <section class="rb-section-card">
+
+        <div class="rb-section-header">
+            <h1>{{ section }}</h1>
+            <p>Add or update information in your professional profile.</p>
+        </div>
+
+        <div class="rb-section-form">
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="rb-form-error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="rb-form-field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                                <span style="color:#e87500;">*</span>
+                            {% endif %}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small class="muted">{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="rb-field-error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+                <div class="rb-section-actions">
+                    <button class="rb-save-btn" type="submit">
+                        Save {{ section }}
+                    </button>
+
+                    <a href="{% url 'core:my_profile' %}"
+                       class="rb-cancel-btn">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </section>
+</div>
+{% endblock %}

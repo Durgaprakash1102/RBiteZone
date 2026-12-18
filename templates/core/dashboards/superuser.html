@@ -1,0 +1,516 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Platform Dashboard | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* ==========================================
+   RBITEZONE - PLATFORM ADMIN DASHBOARD
+========================================== */
+
+.platform-dashboard,
+.platform-dashboard * {
+    box-sizing: border-box;
+}
+
+.platform-dashboard {
+    --pd-navy: #123B78;
+    --pd-blue: #0876C9;
+    --pd-orange: #FF8500;
+    --pd-text: #25344A;
+    --pd-muted: #78869B;
+    --pd-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 24px auto 50px;
+    padding: 0 20px;
+    color: var(--pd-text);
+}
+
+/* Header */
+
+.platform-dashboard .pd-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 29px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    background: linear-gradient(115deg, #123B78 0%, #0876C9 100%);
+    color: #fff;
+}
+
+.platform-dashboard .pd-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    top: -110px;
+    right: -65px;
+    border: 28px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.platform-dashboard .pd-hero-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.platform-dashboard .pd-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #FFD18E;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+}
+
+.platform-dashboard .pd-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+.platform-dashboard .pd-hero p {
+    max-width: 550px;
+    margin: 9px 0 0;
+    color: rgba(255,255,255,.82);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.platform-dashboard .pd-hero-icon {
+    position: relative;
+    z-index: 1;
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 17px;
+    background: rgba(255,255,255,.12);
+    font-size: 29px;
+}
+
+/* Section headings */
+
+.platform-dashboard .pd-section {
+    margin-bottom: 20px;
+}
+
+.platform-dashboard .pd-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.platform-dashboard .pd-section-heading h2 {
+    margin: 0;
+    color: var(--pd-navy);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.platform-dashboard .pd-section-heading p {
+    margin: 5px 0 0;
+    color: var(--pd-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Workspace information */
+
+.platform-dashboard .pd-info-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--pd-border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(18,59,120,.035);
+}
+
+.platform-dashboard .pd-info-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EDF5FF;
+    color: var(--pd-blue);
+    font-size: 19px;
+}
+
+.platform-dashboard .pd-info-card h3 {
+    margin: 0 0 7px;
+    color: var(--pd-navy);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.platform-dashboard .pd-info-card p {
+    margin: 0;
+    color: var(--pd-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Management grid */
+
+.platform-dashboard .pd-management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.platform-dashboard .pd-management-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--pd-border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--pd-text);
+    text-decoration: none;
+    box-shadow: 0 3px 12px rgba(18,59,120,.025);
+    transition: .2s ease;
+}
+
+.platform-dashboard .pd-management-card:hover {
+    transform: translateY(-3px);
+    border-color: #C9DCF2;
+    box-shadow: 0 8px 20px rgba(18,59,120,.07);
+}
+
+.platform-dashboard .pd-card-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EDF5FF;
+    color: var(--pd-blue);
+    font-size: 20px;
+}
+
+.platform-dashboard .pd-card-icon.orange {
+    background: #FFF3E5;
+    color: #E87500;
+}
+
+.platform-dashboard .pd-card-icon.purple {
+    background: #F2EEFF;
+    color: #7250C8;
+}
+
+.platform-dashboard .pd-card-icon.green {
+    background: #EAF8EF;
+    color: #22834D;
+}
+
+.platform-dashboard .pd-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.platform-dashboard .pd-card-content h3 {
+    margin: 0;
+    color: var(--pd-navy);
+    font-size: 13px;
+    font-weight: 850;
+    line-height: 1.4;
+}
+
+.platform-dashboard .pd-card-content p {
+    margin: 5px 0 0;
+    color: var(--pd-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.platform-dashboard .pd-card-arrow {
+    flex-shrink: 0;
+    color: #A0ACBC;
+    font-size: 17px;
+    transition: .2s ease;
+}
+
+.platform-dashboard .pd-management-card:hover .pd-card-arrow {
+    color: var(--pd-orange);
+    transform: translateX(3px);
+}
+
+/* Admin note */
+
+.platform-dashboard .pd-admin-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-top: 15px;
+    border: 1px solid #E4EAF3;
+    border-radius: 10px;
+    background: #F8FAFD;
+    color: var(--pd-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.platform-dashboard .pd-admin-note span {
+    flex-shrink: 0;
+}
+
+/* Community feed spacing */
+
+.platform-dashboard .pd-community {
+    margin-top: 28px;
+}
+
+/* Responsive */
+
+@media(max-width:768px) {
+    .platform-dashboard {
+        padding: 0 15px;
+        margin-top: 18px;
+    }
+
+    .platform-dashboard .pd-hero {
+        padding: 23px;
+    }
+
+    .platform-dashboard .pd-management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:560px) {
+    .platform-dashboard {
+        padding: 0 12px;
+    }
+
+    .platform-dashboard .pd-hero {
+        padding: 20px;
+        border-radius: 13px;
+    }
+
+    .platform-dashboard .pd-hero h1 {
+        font-size: 24px;
+    }
+
+    .platform-dashboard .pd-hero p {
+        font-size: 11px;
+    }
+
+    .platform-dashboard .pd-hero-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 11px;
+        font-size: 21px;
+    }
+
+    .platform-dashboard .pd-management-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .platform-dashboard .pd-management-card {
+        padding: 14px;
+    }
+
+    .platform-dashboard .pd-info-card {
+        padding: 16px;
+    }
+
+    .platform-dashboard .pd-community {
+        margin-top: 22px;
+    }
+}
+
+@media(max-width:340px) {
+    .platform-dashboard {
+        padding: 0 9px;
+    }
+
+    .platform-dashboard .pd-hero {
+        padding: 16px;
+    }
+
+    .platform-dashboard .pd-hero-icon {
+        display: none;
+    }
+
+    .platform-dashboard .pd-card-icon {
+        width: 39px;
+        height: 39px;
+    }
+}
+</style>
+
+<section class="platform-dashboard">
+
+    <!-- Platform header -->
+    <header class="pd-hero">
+
+        <div class="pd-hero-content">
+            <span class="pd-eyebrow">✦ PLATFORM OPERATIONS</span>
+
+            <h1>Platform Dashboard</h1>
+
+            <p>
+                Your central workspace to manage, monitor and maintain
+                the RBiteZone professional ecosystem.
+            </p>
+        </div>
+
+        <div class="pd-hero-icon">⚙️</div>
+
+    </header>
+
+    <!-- Administrator workspace -->
+    <section class="pd-section">
+
+        <div class="pd-section-heading">
+            <div>
+                <h2>Administrator Workspace</h2>
+                <p>Manage the essential operations of your platform.</p>
+            </div>
+        </div>
+
+        <div class="pd-info-card">
+
+            <div class="pd-info-icon">🛡️</div>
+
+            <div>
+                <h3>Platform Administration</h3>
+
+                <p>
+                    Use this workspace for account approvals, subscription
+                    configuration, company verification and platform reporting.
+                    Keep your platform operations organized through the
+                    management tools below.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Platform management -->
+    <section class="pd-section">
+
+        <div class="pd-section-heading">
+            <div>
+                <h2>Platform Management</h2>
+                <p>Quick access to administrative tools and platform resources.</p>
+            </div>
+        </div>
+
+        <div class="pd-management-grid">
+
+            <a href="{% url 'core:premium_plans' %}" class="pd-management-card">
+
+                <div class="pd-card-icon orange">✦</div>
+
+                <div class="pd-card-content">
+                    <h3>Premium Plans</h3>
+                    <p>View subscription plans and premium offerings.</p>
+                </div>
+
+                <span class="pd-card-arrow">→</span>
+
+            </a>
+
+            <a href="{% url 'core:admin_create_trainer' %}" class="pd-management-card">
+
+                <div class="pd-card-icon purple">♙</div>
+
+                <div class="pd-card-content">
+                    <h3>Create Trainer Account</h3>
+                    <p>Create and configure trainer accounts.</p>
+                </div>
+
+                <span class="pd-card-arrow">→</span>
+
+            </a>
+
+            <a href="{% url 'core:external_jobs_management' %}" class="pd-management-card">
+
+                <div class="pd-card-icon green">▤</div>
+
+                <div class="pd-card-content">
+                    <h3>External Jobs</h3>
+                    <p>Manage external job sources and listings.</p>
+                </div>
+
+                <span class="pd-card-arrow">→</span>
+
+            </a>
+
+            <a href="{% url 'core:company_directory' %}" class="pd-management-card">
+
+                <div class="pd-card-icon">🏢</div>
+
+                <div class="pd-card-content">
+                    <h3>Company Directory</h3>
+                    <p>Browse registered companies on RBiteZone.</p>
+                </div>
+
+                <span class="pd-card-arrow">→</span>
+
+            </a>
+
+            <a href="{% url 'core:company_moderation' %}" class="pd-management-card">
+
+                <div class="pd-card-icon orange">✓</div>
+
+                <div class="pd-card-content">
+                    <h3>Company Verification</h3>
+                    <p>Review and moderate company registrations.</p>
+                </div>
+
+                <span class="pd-card-arrow">→</span>
+
+            </a>
+
+        </div>
+
+        <div class="pd-admin-note">
+            <span>ℹ️</span>
+
+            <span>
+                Use the available platform tools to create trainer accounts,
+                review companies and manage external job sources.
+                Premium plan configuration remains subject to the
+                administrator functionality implemented in the backend.
+            </span>
+        </div>
+
+    </section>
+
+    <!-- Community feed -->
+    <section class="pd-community">
+        {% include "core/feed/_dashboard_feed.html" %}
+    </section>
+
+</section>
+
+{% endblock %}

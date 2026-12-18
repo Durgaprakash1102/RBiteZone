@@ -1,0 +1,930 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Explore Courses | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --learn-primary: #123B78;
+    --learn-dark: #092B59;
+    --learn-blue: #0876C9;
+    --learn-orange: #FF8500;
+    --learn-bg: #F3F6FB;
+    --learn-light: #EAF2FC;
+    --learn-text: #26364A;
+    --learn-muted: #718096;
+    --learn-border: #E3EAF2;
+    --learn-green: #078451;
+}
+
+.catalog-page,
+.catalog-page * {
+    box-sizing: border-box;
+}
+
+.catalog-page {
+    min-height: 100vh;
+    padding-bottom: 55px;
+    background: var(--learn-bg);
+    color: var(--learn-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.catalog-page a {
+    text-decoration: none;
+}
+
+/* HERO */
+
+.catalog-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 22px 75px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,.15), transparent 25%),
+        radial-gradient(circle at 10% 100%, rgba(255,133,0,.19), transparent 30%),
+        linear-gradient(120deg, #092B59 0%, #123B78 52%, #0876C9 100%);
+    color: #fff;
+}
+
+.catalog-hero::before {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -100px;
+    bottom: -220px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 75px rgba(255,255,255,.025);
+}
+
+.catalog-hero::after {
+    content: "RB";
+    position: absolute;
+    top: -25px;
+    right: 6%;
+    color: rgba(255,255,255,.045);
+    font-size: clamp(130px, 24vw, 260px);
+    font-weight: 950;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(1080px, 100%);
+    margin: auto;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 30px;
+    background: rgba(255,255,255,.09);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--learn-orange);
+}
+
+.catalog-hero h1 {
+    max-width: 750px;
+    margin: 19px 0 12px;
+    color: #fff;
+    font-size: clamp(32px, 5vw, 49px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -1.3px;
+}
+
+.catalog-hero h1 span {
+    color: #FFB65E;
+}
+
+.catalog-hero p {
+    max-width: 620px;
+    margin: 0;
+    color: rgba(255,255,255,.83);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* SEARCH */
+
+.catalog-search {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(130px, 1fr) minmax(130px, 1fr) auto;
+    gap: 9px;
+    max-width: 1000px;
+    padding: 9px;
+    margin-top: 27px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 13px 35px rgba(0,0,0,.15);
+}
+
+.catalog-search input,
+.catalog-search select {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 10px 12px;
+    border: 1px solid #E2E9F1;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--learn-text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.catalog-search input:focus,
+.catalog-search select:focus {
+    border-color: var(--learn-blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.08);
+}
+
+.catalog-search button {
+    min-width: 135px;
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--learn-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.catalog-search button:hover {
+    background: #E87500;
+    transform: translateY(-1px);
+}
+
+/* MAIN CONTENT */
+
+.catalog-content {
+    width: min(1180px, calc(100% - 36px));
+    margin: -28px auto 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* SECTION HEADER */
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 21px 23px;
+    margin-bottom: 20px;
+    border: 1px solid var(--learn-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(18,59,120,.045);
+}
+
+.eyebrow.dark {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--learn-blue);
+    font-size: 10px;
+}
+
+.section-heading h2 {
+    margin: 7px 0 0;
+    color: var(--learn-primary);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+
+.section-description {
+    margin: 6px 0 0;
+    color: var(--learn-muted);
+    font-size: 12px;
+}
+
+.result-count {
+    padding: 9px 13px;
+    border: 1px solid #DCE9F8;
+    border-radius: 8px;
+    background: var(--learn-light);
+    color: var(--learn-primary);
+    font-size: 11px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+/* COURSE GRID */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 19px;
+}
+
+/* COURSE CARD */
+
+.course-card {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--learn-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(18,59,120,.04);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    border-color: #B8D1ED;
+    box-shadow: 0 14px 32px rgba(18,59,120,.11);
+}
+
+/* THUMBNAIL */
+
+.course-cover {
+    position: relative;
+    display: block;
+    height: 190px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #EAF2FC, #DCEBFA);
+}
+
+.course-cover::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(8,31,65,.12));
+    pointer-events: none;
+}
+
+.course-cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.course-card:hover .course-cover img {
+    transform: scale(1.05);
+}
+
+.cover-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255,133,0,.17), transparent 25%),
+        linear-gradient(135deg, #EAF2FC, #DCEBFA);
+    color: var(--learn-primary);
+    font-size: 48px;
+    font-weight: 950;
+}
+
+.price-badge {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 1;
+    padding: 7px 11px;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--learn-primary);
+    font-size: 10px;
+    font-weight: 900;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.price-badge.free {
+    border-color: #CDEDDD;
+    background: #E8F7F0;
+    color: var(--learn-green);
+}
+
+.price-badge.sale {
+    border-color: #FFE0BE;
+    background: #FFF0E1;
+    color: #B95A08;
+}
+
+/* COURSE BODY */
+
+.course-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-tag,
+.level-tag {
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.category-tag {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--learn-light);
+    color: var(--learn-primary);
+}
+
+.level-tag {
+    color: var(--learn-muted);
+}
+
+.course-body h3 {
+    margin: 13px 0 8px;
+    color: var(--learn-primary);
+    font-size: 16px;
+    font-weight: 850;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.course-body h3 a {
+    color: inherit;
+}
+
+.course-body h3 a:hover {
+    color: var(--learn-blue);
+}
+
+.course-description {
+    min-height: 43px;
+    margin: 0;
+    color: #6B7A8E;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* STATS */
+
+.course-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 14px;
+    color: var(--learn-muted);
+    font-size: 10px;
+}
+
+.course-stats span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-icon {
+    color: var(--learn-blue);
+    font-weight: 900;
+}
+
+/* PRICING */
+
+.course-pricing {
+    min-height: 66px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding-top: 13px;
+    margin-top: 14px;
+    border-top: 1px solid #EDF0F5;
+}
+
+.price-row,
+.price-details,
+.free-offer-note {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.price-current {
+    color: var(--learn-primary);
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.free-price {
+    color: var(--learn-green);
+}
+
+.original-price {
+    color: #929EAD;
+    font-size: 11px;
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #FFF1E5;
+    color: #B95A08;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.savings-text {
+    color: var(--learn-green);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* FOOTER */
+
+.course-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 14px;
+    margin-top: auto;
+    border-top: 1px solid #EDF0F5;
+}
+
+.access-label {
+    color: var(--learn-muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.view-course-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--learn-blue);
+    font-size: 11px;
+    font-weight: 850;
+    transition: .2s ease;
+}
+
+.view-course-link:hover {
+    color: var(--learn-orange);
+}
+
+.view-course-link span {
+    transition: transform .2s ease;
+}
+
+.view-course-link:hover span {
+    transform: translateX(4px);
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    border: 1px dashed #C9D8E9;
+    border-radius: 15px;
+    background: #fff;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: var(--learn-light);
+    color: var(--learn-primary);
+    font-size: 29px;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    color: var(--learn-primary);
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.empty-state p {
+    max-width: 420px;
+    margin: 0 auto 18px;
+    color: var(--learn-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.empty-state a {
+    color: var(--learn-blue);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.empty-state a:hover {
+    color: var(--learn-orange);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-search {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .catalog-search input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 580px) {
+    .catalog-hero {
+        padding: 42px 17px 60px;
+    }
+
+    .catalog-content {
+        width: calc(100% - 26px);
+    }
+
+    .catalog-search {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-search input {
+        grid-column: auto;
+    }
+
+    .catalog-search button {
+        min-height: 45px;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .course-cover {
+        height: 205px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="catalog-page">
+
+    <!-- HERO -->
+    <header class="catalog-hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                RBITEZONE LEARNING
+            </span>
+
+            <h1>
+                Learn today.<br>
+                <span>Lead tomorrow.</span>
+            </h1>
+
+            <p>
+                Build in-demand skills, learn from practical courses,
+                and prepare yourself for your next career opportunity.
+            </p>
+
+            <!-- SEARCH AND FILTERS -->
+            <form method="get"
+                  class="catalog-search"
+                  role="search">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search courses, skills or technologies"
+                    aria-label="Search courses"
+                >
+
+                <select name="category" aria-label="Filter by category">
+                    <option value="">All categories</option>
+
+                    {% for item in categories %}
+                        <option value="{{ item }}"
+                            {% if category == item %}selected{% endif %}>
+                            {{ item }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select name="level" aria-label="Filter by course level">
+                    <option value="">All levels</option>
+
+                    <option value="BEGINNER"
+                        {% if level == "BEGINNER" %}selected{% endif %}>
+                        Beginner
+                    </option>
+
+                    <option value="INTERMEDIATE"
+                        {% if level == "INTERMEDIATE" %}selected{% endif %}>
+                        Intermediate
+                    </option>
+
+                    <option value="ADVANCED"
+                        {% if level == "ADVANCED" %}selected{% endif %}>
+                        Advanced
+                    </option>
+                </select>
+
+                <button type="submit">
+                    Search Courses →
+                </button>
+
+            </form>
+
+        </div>
+    </header>
+
+    <!-- COURSE CATALOG -->
+    <div class="catalog-content">
+
+        <!-- SECTION HEADER -->
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow dark">
+                    YOUR NEXT SKILL STARTS HERE
+                </span>
+
+                <h2>Explore Courses</h2>
+
+                <p class="section-description">
+                    Discover practical courses designed to help you grow.
+                </p>
+            </div>
+
+            <span class="result-count">
+                {{ courses|length }}
+                course{{ courses|length|pluralize }}
+            </span>
+
+        </div>
+
+        <!-- COURSE GRID -->
+        <div class="course-grid">
+
+            {% for course in courses %}
+
+                <article class="course-card">
+
+                    <!-- COURSE THUMBNAIL -->
+                    <a class="course-cover"
+                       href="{% url 'core:course_detail' course.slug %}"
+                       aria-label="View {{ course.title }}">
+
+                        {% if course.thumbnail %}
+                            <img
+                                src="{{ course.thumbnail.url }}"
+                                alt="{{ course.title }}"
+                                loading="lazy"
+                            >
+                        {% else %}
+                            <div class="cover-placeholder">
+                                RB
+                            </div>
+                        {% endif %}
+
+                        <!-- PRICE BADGE -->
+                        {% if course.is_free or course.effective_price <= 0 %}
+
+                            <span class="price-badge free">
+                                FREE
+                            </span>
+
+                        {% elif course.has_discount %}
+
+                            <span class="price-badge sale">
+                                {{ course.discount_label|default:"SPECIAL OFFER" }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="price-badge">
+                                PAID COURSE
+                            </span>
+
+                        {% endif %}
+
+                    </a>
+
+                    <!-- COURSE BODY -->
+                    <div class="course-body">
+
+                        <div class="course-meta">
+                            <span class="category-tag">
+                                {{ course.category|default:"General" }}
+                            </span>
+
+                            <span class="level-tag">
+                                {{ course.get_level_display }}
+                            </span>
+                        </div>
+
+                        <h3>
+                            <a href="{% url 'core:course_detail' course.slug %}">
+                                {{ course.title }}
+                            </a>
+                        </h3>
+
+                        <p class="course-description">
+                            {{ course.subtitle|default:course.description|truncatechars:115 }}
+                        </p>
+
+                        <!-- COURSE STATS -->
+                        <div class="course-stats">
+                            <span>
+                                <span class="stat-icon">▤</span>
+                                {{ course.lesson_count }}
+                                lesson{{ course.lesson_count|pluralize }}
+                            </span>
+
+                            <span>
+                                <span class="stat-icon">◉</span>
+                                {{ course.get_level_display }}
+                            </span>
+                        </div>
+
+                        <!-- PRICING -->
+                        <div class="course-pricing">
+
+                            {% if course.is_free or course.effective_price <= 0 %}
+
+                                <div class="price-current free-price">
+                                    Free
+                                </div>
+
+                                {% if course.has_discount and course.original_price > 0 %}
+                                    <div class="free-offer-note">
+
+                                        <span class="original-price">
+                                            ₹{{ course.original_price|floatformat:2 }}
+                                        </span>
+
+                                        <span class="discount-badge">
+                                            100% OFF
+                                        </span>
+
+                                    </div>
+                                {% endif %}
+
+                            {% elif course.has_discount %}
+
+                                <div class="price-row">
+
+                                    <span class="price-current">
+                                        ₹{{ course.effective_price|floatformat:2 }}
+                                    </span>
+
+                                    <span class="discount-badge">
+                                        {{ course.discount_percentage|floatformat:0 }}% OFF
+                                    </span>
+
+                                </div>
+
+                                <div class="price-details">
+
+                                    <span class="original-price">
+                                        ₹{{ course.original_price|floatformat:2 }}
+                                    </span>
+
+                                    <span class="savings-text">
+                                        Save ₹{{ course.discount_amount|floatformat:2 }}
+                                    </span>
+
+                                </div>
+
+                            {% else %}
+
+                                <div class="price-current">
+                                    ₹{{ course.effective_price|floatformat:2 }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <!-- COURSE FOOTER -->
+                        <div class="course-footer">
+
+                            <span class="access-label">
+
+                                {% if user.is_authenticated and enrollment.course_id == course.id %}
+
+                                    Enrolled
+
+                                {% elif course.is_free or course.effective_price <= 0 %}
+
+                                    Free access
+
+                                {% else %}
+
+                                    Lifetime learning
+
+                                {% endif %}
+
+                            </span>
+
+                            <a class="view-course-link"
+                               href="{% url 'core:course_detail' course.slug %}">
+
+                                View Course
+                                <span aria-hidden="true">→</span>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- EMPTY STATE -->
+                <div class="empty-state">
+
+                    <div class="empty-icon">⌕</div>
+
+                    <h3>No Courses Found</h3>
+
+                    <p>
+                        We couldn't find courses matching your search.
+                        Try another keyword or clear your filters to
+                        explore all available courses.
+                    </p>
+
+                    <a href="{% url 'core:course_catalog' %}">
+                        View All Courses →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,556 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Disclaimer | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-disclaimer {
+    --navy: #123B78;
+    --dark: #092B55;
+    --orange: #FF8500;
+    --muted: #778399;
+    --border: #E8EDF4;
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 30px 0;
+    background: #fff;
+}
+
+.rb-disclaimer * {
+    box-sizing: border-box;
+}
+
+.rb-disclaimer .container {
+    width: min(1050px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* Hero */
+
+.rb-disclaimer .hero {
+    padding: 30px;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #092B55, #15538D);
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.rb-disclaimer .eyebrow {
+    color: #FFB65F;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rb-disclaimer .hero h1 {
+    font-size: clamp(28px, 4vw, 39px);
+    margin: 10px 0;
+}
+
+.rb-disclaimer .hero p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #D8E7F7;
+    margin: 0;
+}
+
+/* Important warning */
+
+.rb-disclaimer .safety-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid #FFD7A8;
+    border-left: 4px solid var(--orange);
+    border-radius: 10px;
+    background: #FFF8EF;
+}
+
+.rb-disclaimer .alert-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #FFE8CC;
+    color: #D66B00;
+}
+
+.rb-disclaimer .alert-icon svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.rb-disclaimer .safety-alert h2 {
+    font-size: 16px;
+    color: #9A4A00;
+    margin: 0 0 7px;
+}
+
+.rb-disclaimer .safety-alert p {
+    color: #805A36;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Content */
+
+.rb-disclaimer .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rb-disclaimer .card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    min-width: 0;
+}
+
+.rb-disclaimer .card h2 {
+    font-size: 16px;
+    color: var(--navy);
+    margin: 0 0 10px;
+}
+
+.rb-disclaimer p,
+.rb-disclaimer li {
+    font-size: 12px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.rb-disclaimer p {
+    margin: 0 0 9px;
+}
+
+.rb-disclaimer ul {
+    padding-left: 18px;
+    margin: 8px 0;
+}
+
+.rb-disclaimer li {
+    margin-bottom: 5px;
+}
+
+.rb-disclaimer .wide {
+    grid-column: 1 / -1;
+    background: #F5F8FC;
+}
+
+.rb-disclaimer .highlight {
+    border-color: #FFD7A8;
+    background: #FFFAF4;
+}
+
+.rb-disclaimer .highlight h2 {
+    color: #A85B00;
+}
+
+/* Footer note */
+
+.rb-disclaimer .note {
+    padding: 15px;
+    border-radius: 8px;
+    background: #FFF4E7;
+    border-left: 3px solid var(--orange);
+    margin-top: 14px;
+}
+
+/* Responsive */
+
+@media(max-width: 650px) {
+    .rb-disclaimer .container {
+        width: calc(100% - 28px);
+    }
+
+    .rb-disclaimer .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-disclaimer .wide {
+        grid-column: auto;
+    }
+
+    .rb-disclaimer .hero,
+    .rb-disclaimer .card {
+        padding: 17px;
+    }
+
+    .rb-disclaimer .safety-alert {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .rb-disclaimer {
+        padding: 25px 0;
+    }
+}
+
+@media(max-width: 360px) {
+    .rb-disclaimer .container {
+        width: calc(100% - 20px);
+    }
+
+    .rb-disclaimer .safety-alert {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="rb-disclaimer">
+<div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+        <span class="eyebrow">IMPORTANT INFORMATION</span>
+
+        <h1>Disclaimer</h1>
+
+        <p>
+            Important information about RBiteZone, job listings,
+            recruitment activities, user-submitted content,
+            professional learning, and your responsibilities
+            when using the platform.
+        </p>
+    </header>
+
+    <!-- JOB FRAUD WARNING -->
+    <section class="safety-alert">
+
+        <div class="alert-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 3 2.8 20h18.4L12 3Z"/>
+                <path d="M12 9v5"/>
+                <path d="M12 17h.01"/>
+            </svg>
+        </div>
+
+        <div>
+            <h2>Important Job Seeker Safety Notice</h2>
+
+            <p>
+                Never pay money to anyone in exchange for a job,
+                interview, application processing, job offer,
+                or employment opportunity. Legitimate hiring
+                should not require candidates to pay recruiters
+                or employers for securing employment. Always
+                independently verify job postings and report
+                suspicious requests.
+            </p>
+        </div>
+
+    </section>
+
+    <div class="grid">
+
+        <!-- 1 -->
+        <section class="card">
+            <h2>1. About RBiteZone</h2>
+
+            <p>
+                RBiteZone is an independently operated
+                individual platform designed to connect
+                professionals, recruiters, trainers, and
+                organizations through career-related
+                opportunities, professional networking,
+                and learning features.
+            </p>
+
+            <p>
+                RBiteZone is not a government employment
+                portal, government recruitment authority,
+                or employer. It operates as a platform
+                that facilitates access to professional
+                and career-related information.
+            </p>
+        </section>
+
+        <!-- 2 -->
+        <section class="card">
+            <h2>2. Independent Verification of Job Listings</h2>
+
+            <p>
+                Job postings displayed on RBiteZone may
+                originate from recruiters, employers,
+                third-party sources, or other contributors.
+                The accuracy and authenticity of every
+                listing cannot be guaranteed.
+            </p>
+
+            <p>
+                Users must independently verify the
+                following before applying:
+            </p>
+
+            <ul>
+                <li>Company name and official website.</li>
+                <li>Recruiter's identity and professional details.</li>
+                <li>Job description and employment requirements.</li>
+                <li>Official company email and communication channels.</li>
+                <li>Interview process and offer letter authenticity.</li>
+            </ul>
+        </section>
+
+        <!-- 3 -->
+        <section class="card highlight">
+            <h2>3. No Payment for Job Opportunities</h2>
+
+            <p>
+                RBiteZone strongly advises job seekers
+                not to pay any money to recruiters,
+                employers, agents, or individuals
+                claiming to provide employment.
+            </p>
+
+            <p>
+                Do not pay for:
+            </p>
+
+            <ul>
+                <li>Job applications or interview scheduling.</li>
+                <li>Interview selection or job confirmation.</li>
+                <li>Offer letters or appointment letters.</li>
+                <li>Recruitment or placement charges requested from candidates.</li>
+                <li>Security deposits or refundable job guarantees.</li>
+                <li>Background verification requested through suspicious payment links.</li>
+            </ul>
+
+            <p>
+                Be cautious of anyone demanding money,
+                bank details, OTPs, or sensitive personal
+                information in exchange for employment.
+            </p>
+        </section>
+
+        <!-- 4 -->
+        <section class="card">
+            <h2>4. Fraudulent Job Offers and Scams</h2>
+
+            <p>
+                Fraudulent individuals may impersonate
+                genuine companies, recruiters, or hiring
+                representatives. A job posting appearing
+                on RBiteZone should not automatically
+                be treated as verified or endorsed.
+            </p>
+
+            <p>
+                If you encounter suspicious job postings,
+                payment demands, fake interview invitations,
+                or misleading employment offers, discontinue
+                communication and report the activity through
+                the available platform reporting or support
+                channel.
+            </p>
+        </section>
+
+        <!-- 5 -->
+        <section class="card">
+            <h2>5. No Employment Guarantee</h2>
+
+            <p>
+                RBiteZone provides access to career-related
+                opportunities and professional features.
+                However, it does not guarantee:
+            </p>
+
+            <ul>
+                <li>Job placement or employment.</li>
+                <li>Interview calls or selection.</li>
+                <li>Specific salary packages.</li>
+                <li>Recruiter responses or hiring decisions.</li>
+                <li>Career advancement or professional outcomes.</li>
+            </ul>
+
+            <p>
+                All hiring decisions are made by the
+                respective employers and recruiters.
+            </p>
+        </section>
+
+        <!-- 6 -->
+        <section class="card">
+            <h2>6. User Profiles and Submitted Content</h2>
+
+            <p>
+                Professional profiles, resumes, posts,
+                company details, job descriptions, and
+                other information may be submitted by
+                platform users.
+            </p>
+
+            <p>
+                Users are responsible for ensuring that
+                their submitted information is accurate,
+                lawful, and does not violate another
+                person's rights.
+            </p>
+        </section>
+
+        <!-- 7 -->
+        <section class="card">
+            <h2>7. Courses and Learning Content</h2>
+
+            <p>
+                Courses and learning materials may be
+                provided by trainers or other content
+                contributors. Users should independently
+                assess whether the content meets their
+                learning requirements.
+            </p>
+
+            <p>
+                Course participation does not guarantee
+                employment, external certification,
+                or a particular professional outcome.
+            </p>
+        </section>
+
+        <!-- 8 -->
+        <section class="card">
+            <h2>8. External Websites and Services</h2>
+
+            <p>
+                RBiteZone may display links to external
+                websites, job sources, employers, or
+                third-party services.
+            </p>
+
+            <p>
+                RBiteZone does not control the content,
+                policies, availability, or activities
+                of external websites. Users should
+                review third-party information and
+                policies before interacting with them.
+            </p>
+        </section>
+
+        <!-- 9 -->
+        <section class="card">
+            <h2>9. Payments for RBiteZone Services</h2>
+
+            <p>
+                RBiteZone may offer paid platform features,
+                subscriptions, or courses. Payments for
+                these services must be made only through
+                the official payment process presented
+                on the platform.
+            </p>
+
+            <p>
+                Such platform purchases are separate
+                from employment recruitment. Paying
+                for a platform subscription or course
+                does not guarantee a job or interview.
+            </p>
+        </section>
+
+        <!-- 10 -->
+        <section class="card">
+            <h2>10. Platform Availability</h2>
+
+            <p>
+                Platform features and services may be
+                modified, updated, interrupted, or
+                unavailable from time to time.
+            </p>
+
+            <p>
+                Users should retain copies of important
+                personal documents, resumes, and
+                application information.
+            </p>
+        </section>
+
+        <!-- 11 -->
+        <section class="card wide">
+            <h2>11. User Responsibility and Limitation</h2>
+
+            <p>
+                Users are responsible for evaluating
+                job opportunities, verifying recruiters,
+                checking company authenticity, protecting
+                their personal information, and making
+                independent decisions before applying
+                for any position.
+            </p>
+
+            <p>
+                To the extent permitted by applicable law,
+                RBiteZone does not assume responsibility
+                for independent actions, representations,
+                payment requests, or employment decisions
+                made by third-party recruiters, employers,
+                or other users.
+            </p>
+        </section>
+
+        <!-- 12 -->
+        <section class="card wide">
+            <h2>12. Reporting Suspicious Activity</h2>
+
+            <p>
+                If you notice a suspicious job posting,
+                fake recruiter, fraudulent offer, or
+                request for money in exchange for
+                employment, report it through the
+                available RBiteZone reporting or
+                support channel.
+            </p>
+
+            <p>
+                Keep relevant communication and transaction
+                records where appropriate. If you have
+                already lost money or shared sensitive
+                financial information, contact your bank
+                and the appropriate cybercrime authorities
+                promptly.
+            </p>
+        </section>
+
+        <!-- 13 -->
+        <section class="card wide">
+            <h2>13. Updates to This Disclaimer</h2>
+
+            <p>
+                This disclaimer may be updated as
+                RBiteZone's features, services, and
+                platform requirements evolve.
+                Users are encouraged to review this
+                page periodically.
+            </p>
+
+            <div class="note">
+                <p>
+                    By using RBiteZone, you acknowledge
+                    that you are responsible for
+                    independently verifying job
+                    opportunities and exercising
+                    caution when communicating with
+                    recruiters and employers.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

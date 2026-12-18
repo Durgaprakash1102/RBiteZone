@@ -1,0 +1,1324 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Professional Dashboard | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --rb-navy: #123B78;
+    --rb-blue: #0876C9;
+    --rb-orange: #FF8500;
+    --rb-orange-dark: #E87500;
+    --rb-bg: #F4F7FC;
+    --rb-text: #25344A;
+    --rb-muted: #78869B;
+    --rb-border: #E7ECF3;
+    --rb-shadow: 0 4px 18px rgba(18,59,120,.06);
+    --rb-radius: 14px;
+}
+
+.dashboard-page,
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-page {
+    width: 100%;
+    max-width: 1500px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 0 28px;
+    color: var(--rb-text);
+}
+
+.dashboard-page a {
+    text-decoration: none;
+}
+
+/* Welcome banner */
+
+.dashboard-welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    border-radius: 17px;
+    color: #fff;
+    background: linear-gradient(115deg,#102F65,#123B78 50%,#0876C9);
+    box-shadow: 0 8px 25px rgba(18,59,120,.14);
+}
+
+.dashboard-welcome::before,
+.dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 32px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.dashboard-welcome::before {
+    width: 250px;
+    height: 250px;
+    top: -145px;
+    right: -40px;
+}
+
+.dashboard-welcome::after {
+    width: 150px;
+    height: 150px;
+    right: 180px;
+    bottom: -120px;
+    border-color: rgba(255,133,0,.15);
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #FFD39E;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.welcome-eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 3px;
+    border-radius: 5px;
+    background: var(--rb-orange);
+}
+
+.welcome-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: clamp(23px,3vw,32px);
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.dashboard-profile-name {
+    color: #FFB454;
+}
+
+.welcome-description {
+    max-width: 610px;
+    margin: 0;
+    color: rgba(255,255,255,.83);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.welcome-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    background: rgba(255,255,255,.09);
+    color: #fff;
+    font-size: 11px;
+}
+
+/* General sections */
+
+.dashboard-section {
+    margin-bottom: 22px;
+}
+
+.dashboard-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.dashboard-section-title,
+.dashboard-feed-heading h2 {
+    margin: 0;
+    color: var(--rb-navy);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.dashboard-section-subtitle,
+.dashboard-feed-heading p {
+    margin: 4px 0 0;
+    color: var(--rb-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Resume builder */
+
+.rb-dashboard-resume-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    border: 1px solid #FFE2BD;
+    border-radius: var(--rb-radius);
+    background: linear-gradient(110deg,#FFF5E9,#fff 80%);
+    box-shadow: var(--rb-shadow);
+}
+
+.resume-card-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.rb-dashboard-resume-icon {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    min-width: 49px;
+    border-radius: 12px;
+    background: var(--rb-navy);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.resume-card-label,
+.premium-eyebrow {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #D66C00;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.resume-card-content h3 {
+    margin: 0 0 4px;
+    color: var(--rb-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.resume-card-content p {
+    margin: 0;
+    color: var(--rb-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.rb-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--rb-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.rb-primary-btn:hover {
+    transform: translateY(-2px);
+    background: var(--rb-orange-dark);
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(255,133,0,.2);
+}
+
+/* Statistics */
+
+.dashboard-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 13px;
+}
+
+.dashboard-stat-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--rb-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--rb-shadow);
+    transition: .2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #D4E2F3;
+    box-shadow: 0 9px 22px rgba(18,59,120,.09);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.stat-card-label {
+    color: var(--rb-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.stat-icon.blue {
+    color: #0876C9;
+    background: #EAF4FF;
+}
+
+.stat-icon.orange {
+    color: #E67B00;
+    background: #FFF2E2;
+}
+
+.stat-icon.green {
+    color: #159768;
+    background: #E8F8F1;
+}
+
+.stat-icon.purple {
+    color: #8056C7;
+    background: #F2ECFF;
+}
+
+.stat-icon.navy {
+    color: var(--rb-navy);
+    background: #EAF0F9;
+}
+
+.stat-card-value {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--rb-navy);
+    font-size: 27px;
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.stat-card-footer {
+    display: block;
+    color: var(--rb-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.stat-card-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--rb-blue);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.stat-card-link:hover {
+    color: var(--rb-orange);
+}
+
+.dashboard-profile-completion {
+    min-width: 0;
+}
+
+.dashboard-profile-completion .panel,
+.dashboard-profile-completion .profile-completion-card {
+    height: 100%;
+}
+
+/* Premium */
+
+.premium-upgrade {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 23px 25px;
+    border: 1px solid #F5D6AD;
+    border-radius: 15px;
+    background: linear-gradient(115deg,#FFF3E3,#fff 78%);
+    box-shadow: var(--rb-shadow);
+}
+
+.premium-upgrade::after {
+    content: "★";
+    position: absolute;
+    top: -15px;
+    right: 25px;
+    color: rgba(255,133,0,.07);
+    font-size: 110px;
+    pointer-events: none;
+}
+
+.premium-upgrade-content {
+    position: relative;
+    z-index: 1;
+}
+
+.premium-upgrade h2 {
+    margin: 0 0 7px;
+    color: var(--rb-navy);
+    font-size: 21px;
+    font-weight: 850;
+}
+
+.premium-upgrade p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--rb-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.premium-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 19px;
+    margin: 13px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.premium-benefits li {
+    color: #56647A;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.premium-benefits li::before {
+    content: "✓";
+    margin-right: 6px;
+    color: #159768;
+    font-weight: 900;
+}
+
+.premium-action {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.premium-active {
+    padding: 23px 25px;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(115deg,#123B78,#0876C9);
+    box-shadow: var(--rb-shadow);
+}
+
+.premium-active h2 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 20px;
+}
+
+.premium-active p {
+    margin: 0;
+    color: rgba(255,255,255,.82);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.premium-active-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.premium-manage-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.premium-manage-link:hover {
+    background: rgba(255,255,255,.13);
+    color: #fff;
+}
+
+/* Profile actions */
+
+.profile-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+}
+
+.profile-action-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--rb-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--rb-shadow);
+    transition: .2s ease;
+}
+
+.profile-action-card:hover {
+    transform: translateY(-3px);
+    border-color: #F7C58F;
+    box-shadow: 0 8px 20px rgba(18,59,120,.09);
+}
+
+.profile-action-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 11px;
+    background: #EAF4FF;
+    color: var(--rb-navy);
+    font-size: 19px;
+}
+
+.profile-action-card h3 {
+    margin: 0 0 4px;
+    color: var(--rb-navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.profile-action-card p {
+    margin: 0;
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.profile-action-arrow {
+    margin-left: auto;
+    color: var(--rb-orange);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+/* Community feed */
+
+.dashboard-feed-section {
+    min-width: 0;
+    margin-top: 23px;
+}
+
+.dashboard-feed-heading {
+    margin-bottom: 13px;
+}
+
+.dashboard-feed-heading h2 {
+    font-size: 19px;
+}
+
+.dashboard-feed {
+    min-width: 0;
+}
+
+.dashboard-feed .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.dashboard-feed .section-heading h2 {
+    color: var(--rb-navy);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.dashboard-feed .section-heading p {
+    color: var(--rb-muted);
+    font-size: 12px;
+}
+
+.dashboard-feed .section-heading .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: var(--rb-orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dashboard-feed .social-card {
+    min-width: 0;
+    padding: 17px;
+    margin-bottom: 13px;
+    border: 1px solid var(--rb-border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: var(--rb-shadow);
+}
+
+.dashboard-feed textarea,
+.dashboard-feed input[type="text"],
+.dashboard-feed .social-card textarea,
+.dashboard-feed .social-card input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--rb-border);
+    border-radius: 8px;
+    outline: none;
+    background: #FAFBFD;
+    color: var(--rb-text);
+    font: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.dashboard-feed textarea:focus,
+.dashboard-feed input[type="text"]:focus,
+.dashboard-feed .social-card textarea:focus,
+.dashboard-feed .social-card input[type="text"]:focus {
+    border-color: var(--rb-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+}
+
+.dashboard-feed button,
+.dashboard-feed .social-card button {
+    cursor: pointer;
+}
+
+.dashboard-feed .composer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 11px;
+}
+
+.dashboard-feed .composer-actions button,
+.dashboard-feed .social-comment-form button {
+    padding: 9px 17px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--rb-orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.social-card-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.social-avatar {
+    display: grid;
+    place-items: center;
+    width: 41px;
+    height: 41px;
+    min-width: 41px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,var(--rb-navy),var(--rb-blue));
+    color: #fff;
+    font-weight: 800;
+}
+
+.social-author strong {
+    display: block;
+    color: var(--rb-navy);
+    font-size: 12px;
+}
+
+.social-author small {
+    display: block;
+    margin-top: 3px;
+    color: var(--rb-muted);
+    font-size: 10px;
+}
+
+.social-post-content {
+    margin: 14px 0;
+    color: var(--rb-text);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.social-post-image {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    margin: 11px 0;
+    border-radius: 9px;
+    background: #F4F7FC;
+    object-fit: contain;
+}
+
+.shared-post {
+    padding: 13px;
+    margin: 13px 0;
+    border: 1px solid var(--rb-border);
+    border-radius: 9px;
+    background: #FAFBFD;
+}
+
+.social-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--rb-border);
+    color: var(--rb-muted);
+    font-size: 10px;
+}
+
+.social-counts a {
+    color: var(--rb-blue);
+}
+
+.social-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rb-border);
+}
+
+.social-action {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #F1F5FA;
+    color: var(--rb-navy);
+    font-size: 10px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.social-action:hover,
+.social-action.is-liked {
+    background: #EAF4FF;
+    color: var(--rb-blue);
+}
+
+.share-form {
+    display: flex;
+    flex: 1 1 220px;
+    gap: 7px;
+    min-width: 0;
+}
+
+.share-form input {
+    min-width: 0;
+}
+
+.social-comments {
+    padding: 11px 0;
+}
+
+.social-comment {
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: #F7F9FC;
+}
+
+.social-comment strong {
+    color: var(--rb-navy);
+    font-size: 11px;
+}
+
+.social-comment p {
+    margin: 4px 0;
+    color: var(--rb-text);
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.social-comment small {
+    color: var(--rb-muted);
+    font-size: 10px;
+}
+
+.social-comment-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.social-comment-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--rb-border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.social-comment-form input:focus {
+    border-color: var(--rb-blue);
+}
+
+.social-comment-form button {
+    flex-shrink: 0;
+    padding: 9px 15px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--rb-orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.dashboard-feed .muted {
+    color: var(--rb-muted);
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .premium-upgrade {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-page {
+        padding: 4px 0 22px;
+    }
+
+    .dashboard-welcome {
+        padding: 23px 19px;
+        margin-bottom: 16px;
+        border-radius: 13px;
+    }
+
+    .welcome-title {
+        font-size: 22px;
+    }
+
+    .welcome-description {
+        font-size: 12px;
+    }
+
+    .rb-dashboard-resume-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 17px;
+        gap: 14px;
+    }
+
+    .resume-card-content {
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .rb-dashboard-resume-icon {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+    }
+
+    .rb-primary-btn {
+        width: 100%;
+    }
+
+    .dashboard-stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .dashboard-stat-card {
+        padding: 13px;
+    }
+
+    .stat-card-value {
+        font-size: 23px;
+    }
+
+    .stat-card-label {
+        font-size: 10px;
+    }
+
+    .stat-card-footer {
+        font-size: 9px;
+    }
+
+    .stat-icon {
+        width: 31px;
+        height: 31px;
+        font-size: 14px;
+    }
+
+    .premium-upgrade {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 19px;
+        gap: 16px;
+    }
+
+    .premium-upgrade h2 {
+        font-size: 18px;
+    }
+
+    .premium-benefits {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .premium-active {
+        padding: 19px;
+    }
+
+    .premium-active-actions {
+        flex-direction: column;
+    }
+
+    .premium-active-actions a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .profile-actions-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .profile-action-card {
+        padding: 14px;
+    }
+
+    .dashboard-section-header {
+        align-items: flex-start;
+    }
+
+    .dashboard-section-title {
+        font-size: 16px;
+    }
+
+    .dashboard-feed .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-feed .section-heading .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dashboard-feed .social-card {
+        padding: 13px;
+    }
+
+    .share-form {
+        flex-basis: 100%;
+        order: 2;
+    }
+
+    .social-comment-form {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 360px) {
+    .dashboard-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-title {
+        font-size: 20px;
+    }
+
+    .social-comment-form {
+        flex-direction: column;
+    }
+
+    .social-comment-form button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- WELCOME -->
+    <section class="dashboard-welcome">
+        <div class="welcome-content">
+            <div class="welcome-eyebrow">YOUR CAREER SPACE</div>
+
+            <h1 class="welcome-title">
+                Welcome,
+                <span class="dashboard-profile-name">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </span>
+                {% include "core/includes/premium_badge.html" with premium_active=is_premium %}
+            </h1>
+
+            <p class="welcome-description">
+                Manage your professional presence, discover opportunities
+                and take the next step in your career with RBiteZone.
+            </p>
+
+            <div class="welcome-tag">
+                <span>✦</span>
+                Your career. Your community. Your growth.
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUME BUILDER -->
+    <section class="rb-dashboard-resume-card">
+        <div class="resume-card-content">
+            <span class="rb-dashboard-resume-icon">CV</span>
+
+            <div>
+                <span class="resume-card-label">CAREER TOOLKIT</span>
+                <h3>Resume Builder</h3>
+
+                {% if is_premium %}
+                    <p>
+                        Build professional resumes, customize your
+                        presentation and download your resume as PDF.
+                    </p>
+                {% else %}
+                    <p>
+                        Unlock the RBiteZone Resume Builder and create
+                        professional resumes with Premium.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if is_premium %}
+            <a href="{% url 'core:resume_list' %}" class="rb-primary-btn">
+                My Resumes <span>→</span>
+            </a>
+        {% else %}
+            <a href="{% url 'core:premium_plans' %}" class="rb-primary-btn">
+                Upgrade to Premium <span>→</span>
+            </a>
+        {% endif %}
+    </section>
+
+    <!-- PROFESSIONAL OVERVIEW -->
+    <section class="dashboard-section">
+        <div class="dashboard-section-header">
+            <div>
+                <h2 class="dashboard-section-title">
+                    Your Professional Overview
+                </h2>
+                <p class="dashboard-section-subtitle">
+                    Track your profile growth and professional activity.
+                </p>
+            </div>
+        </div>
+
+        <div class="dashboard-stats-grid">
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Profile Completion</span>
+                    <span class="stat-icon orange">◉</span>
+                </div>
+                <div class="dashboard-profile-completion">
+                    {% include "core/includes/profile_completion.html" %}
+                </div>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Profile Views</span>
+                    <span class="stat-icon blue">◉</span>
+                </div>
+                <strong class="stat-card-value">
+                    {% if is_premium %}
+                        {{ profile_views|default:0 }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+                <span class="stat-card-footer">
+                    {% if is_premium %}
+                        People viewing your profile
+                    {% else %}
+                        Premium analytics
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Contact Views</span>
+                    <span class="stat-icon green">♙</span>
+                </div>
+                <strong class="stat-card-value">
+                    {% if is_premium %}
+                        {{ contact_views|default:0 }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </strong>
+                <span class="stat-card-footer">
+                    {% if is_premium %}
+                        Contact interest insights
+                    {% else %}
+                        Premium analytics
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Skills</span>
+                    <span class="stat-icon purple">✧</span>
+                </div>
+                <strong class="stat-card-value">
+                    {{ profile.profile_skills.count|default:0 }}
+                </strong>
+                <span class="stat-card-footer">
+                    Skills added to your profile
+                </span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Experience</span>
+                    <span class="stat-icon navy">▤</span>
+                </div>
+                <strong class="stat-card-value">
+                    {{ profile.experiences.count|default:0 }}
+                </strong>
+                <span class="stat-card-footer">
+                    Work experience entries
+                </span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Saved Jobs</span>
+                    <span class="stat-icon orange">♡</span>
+                </div>
+                <strong class="stat-card-value">
+                    {{ saved_job_count|default:'—' }}
+                </strong>
+                <a href="{% url 'core:saved_jobs' %}" class="stat-card-link">
+                    View Saved Jobs →
+                </a>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <div class="stat-card-top">
+                    <span class="stat-card-label">Active Job Alerts</span>
+                    <span class="stat-icon blue">♧</span>
+                </div>
+                <strong class="stat-card-value">
+                    {{ job_alert_count|default:'—' }}
+                </strong>
+                <a href="{% url 'core:job_alerts' %}" class="stat-card-link">
+                    Manage Alerts →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PREMIUM MEMBERSHIP -->
+    <section class="dashboard-section">
+
+        {% if not is_premium %}
+
+            <div class="premium-upgrade">
+                <div class="premium-upgrade-content">
+                    <span class="premium-eyebrow">★ RBITEZONE PREMIUM</span>
+
+                    <h2>Take your career to the next level</h2>
+
+                    <p>
+                        Get more out of your professional presence with
+                        advanced profile analytics, premium career insights
+                        and enhanced job-match information.
+                    </p>
+
+                    <ul class="premium-benefits">
+                        <li>Advanced profile-view analytics</li>
+                        <li>Premium career insights</li>
+                        <li>Enhanced job-match insights</li>
+                    </ul>
+                </div>
+
+                <div class="premium-action">
+                    <a class="rb-primary-btn"
+                       href="{% url 'core:premium_plans' %}">
+                        Explore Premium <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="premium-active">
+                <h2>★ You're a Premium member!</h2>
+
+                <p>
+                    Enjoy your premium career insights, advanced
+                    profile analytics and professional tools.
+                </p>
+
+                <div class="premium-active-actions">
+                    <a class="rb-primary-btn"
+                       href="{% url 'core:premium_plans' %}">
+                        Manage Premium →
+                    </a>
+
+                    <a href="{% url 'core:saved_jobs' %}"
+                       class="premium-manage-link">
+                        Saved Jobs
+                    </a>
+
+                    <a href="{% url 'core:job_alerts' %}"
+                       class="premium-manage-link">
+                        Job Alerts
+                    </a>
+                </div>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- PROFILE QUICK ACTIONS -->
+    <section class="dashboard-section">
+        <div class="dashboard-section-header">
+            <div>
+                <h2 class="dashboard-section-title">
+                    Manage Your Professional Profile
+                </h2>
+                <p class="dashboard-section-subtitle">
+                    Keep your professional presence updated and discover
+                    how others see your profile.
+                </p>
+            </div>
+        </div>
+
+        <div class="profile-actions-grid">
+
+            <a href="{% url 'core:my_profile' %}"
+               class="profile-action-card">
+                <span class="profile-action-icon">♙</span>
+
+                <div>
+                    <h3>Edit Your Profile</h3>
+                    <p>
+                        Update your headline, skills, experience,
+                        education and achievements.
+                    </p>
+                </div>
+
+                <span class="profile-action-arrow">→</span>
+            </a>
+
+            <a href="{% url 'core:public_profile' request.user.username %}"
+               class="profile-action-card">
+                <span class="profile-action-icon">↗</span>
+
+                <div>
+                    <h3>View Public Profile</h3>
+                    <p>
+                        See how your professional profile appears
+                        to other RBiteZone members.
+                    </p>
+                </div>
+
+                <span class="profile-action-arrow">→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- COMMUNITY FEED -->
+    <section class="dashboard-feed-section">
+        <div class="dashboard-feed-heading">
+            <h2>Your Professional Community</h2>
+            <p>
+                Stay connected with your network and discover
+                professional updates.
+            </p>
+        </div>
+
+        {% include "core/feed/_dashboard_feed.html" %}
+    </section>
+
+</div>
+
+{% endblock %}

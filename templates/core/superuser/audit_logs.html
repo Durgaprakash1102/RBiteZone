@@ -1,0 +1,865 @@
+
+{% extends "core/base.html" %}
+{% block title %}Audit Logs | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   RBITEZONE - PLATFORM AUDIT LOGS
+========================================= */
+
+.audit-management {
+    --al-navy: #123B78;
+    --al-blue: #0876C9;
+    --al-orange: #FF8500;
+    --al-text: #25344A;
+    --al-muted: #78869B;
+    --al-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 20px 35px;
+    color: var(--al-text);
+    box-sizing: border-box;
+}
+
+.audit-management *,
+.audit-management *::before,
+.audit-management *::after {
+    box-sizing: border-box;
+}
+
+.audit-management svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Header */
+
+.al-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding: 23px 25px;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #102F61, #15529A 68%, #0876C9);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.al-header::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: -55px;
+    top: -105px;
+    border: 28px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.al-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.al-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #FFD28A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 9px;
+}
+
+.al-header h1 {
+    color: #fff;
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.al-header p {
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.al-header-icon {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.al-header-icon svg {
+    width: 29px;
+    height: 29px;
+    color: #FFD28A;
+}
+
+/* Search panel */
+
+.al-search-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #fff;
+    border: 1px solid var(--al-border);
+    padding: 17px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(23,52,91,.035);
+}
+
+.al-search-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.al-search-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF3FF;
+    color: var(--al-blue);
+    border-radius: 10px;
+}
+
+.al-search-info h2 {
+    color: var(--al-navy);
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.al-search-info p {
+    color: var(--al-muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+.al-search-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    max-width: 510px;
+}
+
+.al-search-input-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.al-search-input-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #91A0B3;
+    width: 17px;
+    height: 17px;
+    pointer-events: none;
+}
+
+.al-search-form input {
+    width: 100%;
+    height: 41px;
+    padding: 0 12px 0 38px;
+    border: 1px solid var(--al-border);
+    border-radius: 8px;
+    background: #FAFBFD;
+    color: var(--al-text);
+    font-size: 12px;
+    outline: none;
+}
+
+.al-search-form input::placeholder {
+    color: #A0AABA;
+}
+
+.al-search-form input:focus {
+    border-color: var(--al-blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.1);
+}
+
+.al-search-btn {
+    height: 41px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--al-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: .2s ease;
+}
+
+.al-search-btn:hover {
+    background: #E87500;
+    transform: translateY(-1px);
+}
+
+.al-search-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Table panel */
+
+.al-table-panel {
+    background: #fff;
+    border: 1px solid var(--al-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23,52,91,.035);
+}
+
+.al-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 19px;
+    border-bottom: 1px solid var(--al-border);
+    background: linear-gradient(90deg, #FAFCFF, #FFFFFF);
+}
+
+.al-table-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.al-table-heading-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #EAF3FF;
+    color: var(--al-blue);
+}
+
+.al-table-heading h2 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--al-navy);
+    margin: 0;
+}
+
+.al-table-heading p {
+    margin: 3px 0 0;
+    font-size: 11px;
+    color: var(--al-muted);
+}
+
+.al-table-tag {
+    flex-shrink: 0;
+    background: #FFF2E4;
+    color: #C86A00;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* Table */
+
+.al-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.al-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.al-table th {
+    background: #F7F9FC;
+    color: #78869B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 14px 15px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--al-border);
+}
+
+.al-table td {
+    padding: 15px;
+    font-size: 12px;
+    color: #46566D;
+    border-bottom: 1px solid #F0F2F6;
+    vertical-align: middle;
+}
+
+.al-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.al-table tbody tr {
+    transition: background .15s ease;
+}
+
+.al-table tbody tr:hover {
+    background: #F8FBFF;
+}
+
+/* Administrator */
+
+.al-admin-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.al-admin-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #EAF3FF;
+    color: #1768C2;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.al-admin-name {
+    color: var(--al-navy);
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.al-deleted {
+    color: #A0AABA;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Action */
+
+.al-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #EAF3FF;
+    color: #1768C2;
+    font-size: 10px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    max-width: 220px;
+}
+
+/* Target */
+
+.al-target {
+    color: #52647B;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.al-target-hash {
+    color: #A0AABA;
+}
+
+/* Description */
+
+.al-description {
+    color: #61728A !important;
+    font-size: 11px !important;
+    line-height: 1.6;
+    white-space: normal !important;
+    min-width: 180px;
+    max-width: 300px;
+    overflow-wrap: anywhere;
+}
+
+/* IP */
+
+.al-ip {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #F0F4FA;
+    color: #536780;
+    font-size: 10px;
+    font-family: monospace;
+    white-space: nowrap;
+}
+
+/* Date */
+
+.al-date {
+    color: var(--al-muted) !important;
+    font-size: 11px !important;
+    white-space: nowrap;
+}
+
+/* Empty state */
+
+.al-empty {
+    text-align: center !important;
+    padding: 35px 15px !important;
+    color: #94A0B1 !important;
+    font-size: 12px !important;
+}
+
+.al-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+}
+
+.al-empty-content svg {
+    width: 29px;
+    height: 29px;
+    color: #B5C1D1;
+}
+
+/* Footer information */
+
+.al-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-top: 18px;
+    border-radius: 11px;
+    border: 1px solid #DCEAF9;
+    background: #F1F7FF;
+    color: #55718F;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.al-info-note svg {
+    color: var(--al-blue);
+    margin-top: 1px;
+}
+
+.al-info-note strong {
+    color: var(--al-navy);
+}
+
+/* Pagination spacing */
+
+.audit-management .pagination,
+.audit-management nav {
+    margin-top: 18px;
+}
+
+/* Responsive */
+
+@media(max-width: 750px) {
+    .al-search-panel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .al-search-form {
+        max-width: none;
+        width: 100%;
+    }
+}
+
+@media(max-width: 600px) {
+    .audit-management {
+        padding: 15px 12px 25px;
+    }
+
+    .al-header {
+        padding: 19px;
+        margin-bottom: 17px;
+    }
+
+    .al-header-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .al-header-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .al-search-panel {
+        padding: 14px;
+        margin-bottom: 15px;
+    }
+
+    .al-search-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .al-search-btn {
+        padding: 0 13px;
+    }
+
+    .al-table-header {
+        padding: 13px;
+    }
+
+    .al-table-heading h2 {
+        font-size: 12px;
+    }
+
+    .al-table th,
+    .al-table td {
+        padding: 12px;
+    }
+
+    .al-info-note {
+        margin-top: 14px;
+    }
+}
+
+@media(max-width: 380px) {
+    .al-header {
+        padding: 15px;
+    }
+
+    .al-header h1 {
+        font-size: 21px;
+    }
+
+    .al-header-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .al-table-tag {
+        display: none;
+    }
+
+    .al-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .al-search-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+    <symbol id="al-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linejoin="round"/>
+        <path d="m9 12 2 2 4-4"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="al-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"
+                fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="m16 16 4 4"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="al-history" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 3v5h5m4-1v5l3 2"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="al-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"
+                fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 11v5m0-8h.01"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="al-empty" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2"
+              fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 9h10M7 13h6"
+              fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round"/>
+    </symbol>
+
+</svg>
+
+<div class="audit-management">
+
+    <!-- HEADER -->
+    <header class="al-header">
+
+        <div class="al-header-content">
+
+            <div class="al-eyebrow">
+                <svg viewBox="0 0 24 24">
+                    <use href="#al-shield"/>
+                </svg>
+                SECURITY & COMPLIANCE
+            </div>
+
+            <h1>Platform Audit Logs</h1>
+
+            <p>
+                Review administrative actions and monitor activity
+                performed across RBiteZone.
+            </p>
+
+        </div>
+
+        <div class="al-header-icon">
+            <svg viewBox="0 0 24 24">
+                <use href="#al-shield"/>
+            </svg>
+        </div>
+
+    </header>
+
+    <!-- SEARCH PANEL -->
+    <section class="al-search-panel">
+
+        <div class="al-search-info">
+
+            <div class="al-search-icon">
+                <svg viewBox="0 0 24 24">
+                    <use href="#al-search"/>
+                </svg>
+            </div>
+
+            <div>
+                <h2>Search Audit Records</h2>
+                <p>Find actions, administrators or descriptions.</p>
+            </div>
+
+        </div>
+
+        <form method="get" class="al-search-form">
+
+            <div class="al-search-input-wrap">
+
+                <svg viewBox="0 0 24 24">
+                    <use href="#al-search"/>
+                </svg>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search action, administrator or description"
+                >
+
+            </div>
+
+            <button type="submit" class="al-search-btn">
+
+                <svg viewBox="0 0 24 24">
+                    <use href="#al-search"/>
+                </svg>
+
+                Search
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- AUDIT LOG TABLE -->
+    <section class="al-table-panel">
+
+        <div class="al-table-header">
+
+            <div class="al-table-heading">
+
+                <div class="al-table-heading-icon">
+                    <svg viewBox="0 0 24 24">
+                        <use href="#al-history"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2>Administrative Activity</h2>
+                    <p>Platform action history and audit records</p>
+                </div>
+
+            </div>
+
+            <span class="al-table-tag">
+                AUDIT HISTORY
+            </span>
+
+        </div>
+
+        <div class="al-table-wrap">
+
+            <table class="al-table">
+
+                <thead>
+                    <tr>
+                        <th>Administrator</th>
+                        <th>Action</th>
+                        <th>Target</th>
+                        <th>Description</th>
+                        <th>IP Address</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for log in logs %}
+
+                    <tr>
+
+                        <td>
+                            <div class="al-admin-cell">
+
+                                <div class="al-admin-avatar">
+                                    {% if log.actor.username %}
+                                        {{ log.actor.username|slice:":1"|upper }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </div>
+
+                                {% if log.actor.username %}
+                                    <span class="al-admin-name">
+                                        {{ log.actor.username|default:"Deleted account" }}
+                                    </span>
+                                {% else %}
+                                    <span class="al-deleted">
+                                        Deleted account
+                                    </span>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="al-action">
+                                {{ log.action }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="al-target">
+                                {{ log.target_type }}
+                                <span class="al-target-hash">#</span>{{ log.target_id }}
+                            </span>
+                        </td>
+
+                        <td class="al-description">
+                            {{ log.description }}
+                        </td>
+
+                        <td>
+                            <span class="al-ip">
+                                {{ log.ip_address|default:"—" }}
+                            </span>
+                        </td>
+
+                        <td class="al-date">
+                            {{ log.created_at|date:"d M Y H:i:s" }}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="al-empty">
+
+                            <div class="al-empty-content">
+
+                                <svg viewBox="0 0 24 24">
+                                    <use href="#al-empty"/>
+                                </svg>
+
+                                No audit logs found.
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- EXISTING PAGINATION -->
+    {% include "core/superuser/_pagination.html" %}
+
+    <!-- INFORMATION NOTE -->
+    <div class="al-info-note">
+
+        <svg viewBox="0 0 24 24">
+            <use href="#al-info"/>
+        </svg>
+
+        <div>
+            <strong>Audit and security information:</strong>
+            These records display administrative actions, associated targets,
+            descriptions, IP addresses and timestamps. Use search to locate
+            specific activity.
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

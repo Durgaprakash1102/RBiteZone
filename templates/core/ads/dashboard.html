@@ -1,0 +1,418 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Advertisement Management | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.ads-admin-page {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 30px 18px 60px;
+    color: #243247;
+}
+
+.ads-admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.ads-admin-header h1 {
+    margin: 0;
+    color: #123B78;
+    font-size: 25px;
+}
+
+.ads-admin-header p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.ads-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    background: #123B78;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ads-primary-btn:hover {
+    background: #0876C9;
+}
+
+.ads-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.ads-stat-card {
+    padding: 19px;
+    border: 1px solid #E5EAF2;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.ads-stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+}
+
+.ads-stat-card strong {
+    display: block;
+    margin-top: 9px;
+    color: #123B78;
+    font-size: 25px;
+}
+
+.ads-table-card {
+    overflow: hidden;
+    border: 1px solid #E5EAF2;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.ads-table-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid #E5EAF2;
+}
+
+.ads-table-header h2 {
+    margin: 0;
+    color: #123B78;
+    font-size: 16px;
+}
+
+.ads-table-wrap {
+    overflow-x: auto;
+}
+
+.ads-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.ads-table th {
+    padding: 14px 15px;
+    background: #F8FAFC;
+    color: #718096;
+    font-size: 11px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.ads-table td {
+    padding: 14px 15px;
+    border-top: 1px solid #EDF0F5;
+    color: #475569;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.ads-table tr:hover td {
+    background: #FAFCFF;
+}
+
+.ads-campaign {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 190px;
+}
+
+.ads-campaign img {
+    width: 55px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 7px;
+    background: #F1F5F9;
+}
+
+.ads-campaign strong {
+    display: block;
+    color: #123B78;
+    font-size: 12px;
+}
+
+.ads-campaign small {
+    display: block;
+    margin-top: 4px;
+    color: #94A3B8;
+    font-size: 10px;
+}
+
+.ads-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ads-status.active {
+    color: #16865B;
+    background: #E6F7EF;
+}
+
+.ads-status.paused {
+    color: #A15B00;
+    background: #FFF1DF;
+}
+
+.ads-status.scheduled {
+    color: #416B9E;
+    background: #EAF2FC;
+}
+
+.ads-status.expired {
+    color: #B42318;
+    background: #FEECEC;
+}
+
+.ads-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ads-action {
+    padding: 7px 9px;
+    border: 1px solid #E5EAF2;
+    border-radius: 7px;
+    color: #123B78;
+    background: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ads-action:hover {
+    background: #EFF6FF;
+}
+
+.ads-action.danger {
+    color: #B42318;
+}
+
+.ads-empty {
+    padding: 45px 20px;
+    color: #718096;
+    text-align: center;
+}
+
+.ads-empty strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #123B78;
+}
+
+.ads-messages {
+    margin-bottom: 18px;
+}
+
+.ads-message {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    background: #EAF2FC;
+    color: #123B78;
+    font-size: 13px;
+}
+
+@media(max-width: 760px) {
+    .ads-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ads-admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="ads-admin-page">
+
+    <div class="ads-admin-header">
+        <div>
+            <h1>Advertisement Management</h1>
+            <p>Manage campaigns and monitor advertising performance.</p>
+        </div>
+
+        <a href="{% url 'core:advertisement_create' %}"
+           class="ads-primary-btn">
+            + Create advertisement
+        </a>
+    </div>
+
+    {% if messages %}
+        <div class="ads-messages">
+            {% for message in messages %}
+                <div class="ads-message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="ads-stats">
+
+        <div class="ads-stat-card">
+            <span>Total campaigns</span>
+            <strong>{{ total_ads }}</strong>
+        </div>
+
+        <div class="ads-stat-card">
+            <span>Currently active</span>
+            <strong>{{ active_ads }}</strong>
+        </div>
+
+        <div class="ads-stat-card">
+            <span>Total impressions</span>
+            <strong>{{ total_impressions }}</strong>
+        </div>
+
+        <div class="ads-stat-card">
+            <span>Click-through rate</span>
+            <strong>{{ ctr }}%</strong>
+        </div>
+
+    </div>
+
+
+    <div class="ads-table-card">
+
+        <div class="ads-table-header">
+            <h2>All advertisements</h2>
+        </div>
+
+        <div class="ads-table-wrap">
+
+            <table class="ads-table">
+
+                <thead>
+                    <tr>
+                        <th>Campaign</th>
+                        <th>Placement</th>
+                        <th>Audience</th>
+                        <th>Status</th>
+                        <th>Impressions</th>
+                        <th>Clicks</th>
+                        <th>CTR</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for ad in ads %}
+
+                        <tr>
+
+                            <td>
+                                <div class="ads-campaign">
+
+                                    {% if ad.image %}
+                                        <img src="{{ ad.image.url }}"
+                                             alt="{{ ad.title }}">
+                                    {% endif %}
+
+                                    <div>
+                                        <strong>{{ ad.title }}</strong>
+                                        <small>{{ ad.created_at|date:"d M Y" }}</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>{{ ad.get_placement_display }}</td>
+
+                            <td>
+                                {{ ad.get_target_audience_display|default:"All users" }}
+                            </td>
+
+                            <td>
+                                {% if not ad.is_active %}
+                                    <span class="ads-status paused">Paused</span>
+                                {% elif ad.ends_at and ad.ends_at <= now %}
+                                    <span class="ads-status expired">Expired</span>
+                                {% elif ad.starts_at and ad.starts_at > now %}
+                                    <span class="ads-status scheduled">Scheduled</span>
+                                {% else %}
+                                    <span class="ads-status active">Active</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ ad.impressions }}</td>
+                            <td>{{ ad.clicks }}</td>
+                            <td>{{ ad.click_through_rate }}%</td>
+
+                            <td>
+                                <div class="ads-actions">
+
+                                    <a href="{% url 'core:advertisement_edit' ad.id %}"
+                                       class="ads-action">
+                                        Edit
+                                    </a>
+
+                                    <form method="post"
+                                          action="{% url 'core:advertisement_toggle' ad.id %}">
+                                        {% csrf_token %}
+                                        <button class="ads-action" type="submit">
+                                            {% if ad.is_active %}Pause{% else %}Activate{% endif %}
+                                        </button>
+                                    </form>
+
+                                    <form method="post"
+                                          action="{% url 'core:advertisement_delete' ad.id %}"
+                                          onsubmit="return confirm('Delete this advertisement?');">
+                                        {% csrf_token %}
+                                        <button class="ads-action danger" type="submit">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="8">
+                                <div class="ads-empty">
+                                    <strong>No advertisements yet</strong>
+                                    Create your first campaign to start displaying ads.
+                                </div>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

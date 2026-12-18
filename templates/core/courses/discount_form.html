@@ -1,0 +1,76 @@
+
+{% extends "core/base.html" %}
+{% block title %}Discount Settings | RBiteZone{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <a href="{% url 'core:course_detail' course.slug %}" class="back-link">
+        ← Back to course
+    </a>
+
+    <h1>Course discount</h1>
+    <p class="muted">{{ course.title }}</p>
+
+    <div class="price-card">
+        <span>Original price</span>
+        <strong>₹{{ course.original_price|floatformat:2 }}</strong>
+
+        <span>Current selling price</span>
+        <strong class="selling-price">
+            ₹{{ course.effective_price|floatformat:2 }}
+        </strong>
+
+        {% if course.has_discount %}
+        <span class="saving">
+            {{ course.discount_percentage|floatformat:0 }}% OFF · Save ₹{{ course.discount_amount|floatformat:2 }}
+        </span>
+        {% endif %}
+    </div>
+
+    <form method="post" class="settings-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+        <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+
+            {% if field.help_text %}
+            <small>{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+            <small class="error">{{ error }}</small>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="primary-button">
+            Save discount
+        </button>
+    </form>
+</div>
+
+<style>
+.settings-page{max-width:700px;margin:40px auto 80px;padding:24px;color:#183b31}
+.back-link{color:#176b55;text-decoration:none;font-weight:800;font-size:13px}
+.settings-page h1{margin:24px 0 8px}
+.muted{color:#718078;font-size:13px}
+.price-card{display:grid;gap:10px;margin:24px 0;padding:22px;border:1px solid #dce8df;border-radius:14px;background:#f7faf8}
+.price-card span{font-size:12px;color:#718078}
+.price-card strong{font-size:20px}
+.selling-price,.saving{color:#176b55!important}
+.saving{font-size:12px!important;font-weight:800}
+.settings-form{display:grid;gap:18px}
+.field{display:grid;gap:7px}
+.field label{font-size:13px;font-weight:800}
+.form-control{width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce5de;border-radius:8px;font:inherit}
+.field small{font-size:11px;color:#718078}
+.error,.errors{color:#b42318!important}
+.primary-button{border:0;border-radius:9px;padding:13px 18px;background:#176b55;color:#fff;font-weight:800;cursor:pointer}
+</style>
+{% endblock %}

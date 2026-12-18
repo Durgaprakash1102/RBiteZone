@@ -1,0 +1,178 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Terms & Conditions | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-terms{--navy:#123B78;--dark:#092B55;--orange:#FF8500;--muted:#778399;--border:#E8EDF4;font-family:"Segoe UI",Arial,sans-serif;color:#25344A;padding:35px 0;background:#fff}
+.rb-terms *{box-sizing:border-box}
+.rb-terms .container{width:min(1050px,calc(100% - 40px));margin:auto}
+.rb-terms .hero{padding:28px;border-radius:13px;background:linear-gradient(110deg,#092B55,#15538D);color:#fff;margin-bottom:20px}
+.rb-terms .eyebrow{color:#FFB65F;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.rb-terms h1{font-size:clamp(28px,4vw,39px);margin:10px 0}
+.rb-terms .hero p{color:#D8E7F7;font-size:13px;line-height:1.8;margin:0}
+.rb-terms .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rb-terms .card{padding:20px;border:1px solid var(--border);border-radius:11px;background:#fff}
+.rb-terms .card h2{font-size:16px;color:var(--navy);margin:0 0 10px}
+.rb-terms p,.rb-terms li{font-size:12px;line-height:1.8;color:var(--muted)}
+.rb-terms p{margin:0 0 9px}
+.rb-terms ul{padding-left:18px;margin:8px 0}
+.rb-terms li{margin-bottom:5px}
+.rb-terms .wide{grid-column:1/-1;background:#F5F8FC}
+.rb-terms .note{padding:14px;border-left:3px solid var(--orange);background:#FFF4E7;border-radius:7px}
+@media(max-width:650px){
+.rb-terms .container{width:calc(100% - 28px)}
+.rb-terms .grid{grid-template-columns:1fr}
+.rb-terms .wide{grid-column:auto}
+.rb-terms .card,.rb-terms .hero{padding:17px}
+.rb-terms{padding:25px 0}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-terms">
+<div class="container">
+
+<header class="hero">
+    <span class="eyebrow">PLATFORM TERMS</span>
+    <h1>Terms & Conditions</h1>
+    <p>
+        These terms describe the expectations for using RBiteZone,
+        including accounts, professional profiles, recruitment,
+        networking, learning, and paid platform features.
+    </p>
+</header>
+
+<div class="grid">
+
+<section class="card">
+    <h2>1. Acceptance of Terms</h2>
+    <p>
+        By accessing or using RBiteZone, you agree to comply with
+        these terms and applicable laws. If you do not agree,
+        you should not use the platform.
+    </p>
+</section>
+
+<section class="card">
+    <h2>2. User Accounts</h2>
+    <p>
+        You are responsible for providing accurate registration
+        information, maintaining the confidentiality of your
+        login credentials, and activities carried out through
+        your account.
+    </p>
+</section>
+
+<section class="card">
+    <h2>3. Professional Accounts</h2>
+    <p>
+        Professionals may create profiles, share career information,
+        connect with other users, explore job opportunities, apply
+        for jobs, and access learning features.
+    </p>
+    <p>
+        You are responsible for ensuring that your profile,
+        resume, qualifications, and application information
+        are accurate and lawful.
+    </p>
+</section>
+
+<section class="card">
+    <h2>4. Recruiter Accounts</h2>
+    <p>
+        Recruiters may create company profiles, publish job
+        opportunities, review applications, and discover
+        professional profiles.
+    </p>
+    <p>
+        Recruiters must provide genuine company and job
+        information and must not misrepresent employment
+        opportunities or hiring requirements.
+    </p>
+</section>
+
+<section class="card">
+    <h2>5. Trainer Accounts and Courses</h2>
+    <p>
+        Trainers may provide course materials and learning
+        content through the platform. Trainers are responsible
+        for ensuring that content is accurate, appropriate,
+        and that they have the rights required to publish it.
+    </p>
+</section>
+
+<section class="card">
+    <h2>6. Networking and User Content</h2>
+    <p>
+        Users may participate in professional networking,
+        connections, posts, and communication features.
+        You remain responsible for the content you submit
+        and the way you interact with other users.
+    </p>
+</section>
+
+<section class="card">
+    <h2>7. Paid Features and Subscriptions</h2>
+    <p>
+        Certain platform features, subscriptions, or courses
+        may require payment. Applicable prices, duration,
+        and plan features should be reviewed before checkout.
+    </p>
+    <p>
+        Payment transactions may be processed through
+        Razorpay or another payment provider presented
+        during checkout.
+    </p>
+</section>
+
+<section class="card">
+    <h2>8. Prohibited Activities</h2>
+    <ul>
+        <li>Creating fake accounts or impersonating others.</li>
+        <li>Publishing fraudulent jobs or misleading company details.</li>
+        <li>Harassing, threatening, or abusing other users.</li>
+        <li>Uploading unlawful, harmful, or infringing content.</li>
+        <li>Attempting unauthorized access to accounts or systems.</li>
+        <li>Using the platform for spam, scams, or deceptive activities.</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>9. Platform Content and Availability</h2>
+    <p>
+        RBiteZone may contain information submitted by users,
+        recruiters, trainers, and external job sources.
+        The platform does not guarantee the accuracy,
+        availability, or suitability of every listing or
+        item of user-submitted content.
+    </p>
+</section>
+
+<section class="card">
+    <h2>10. Account Restrictions</h2>
+    <p>
+        Accounts or content that violate platform rules or
+        applicable requirements may be reviewed and subject
+        to moderation or restrictions in accordance with
+        applicable procedures.
+    </p>
+</section>
+
+<section class="card wide">
+    <h2>11. Changes and Applicable Legal Terms</h2>
+    <p>
+        These terms may be updated as RBiteZone's features
+        and requirements evolve. Updated terms will be
+        published on this page.
+    </p>
+    
+</section>
+
+</div>
+</div>
+</div>
+{% endblock %}

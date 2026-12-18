@@ -1,0 +1,810 @@
+
+{% extends "core/base.html" %}
+{% block title %}Certificate Settings | RBiteZone{% endblock %}
+
+{% block content %}
+
+<div class="cs-page">
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+        <symbol id="cs-award" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="m8.2 13-1.2 9 5-3 5 3-1.2-9"/>
+            <path d="m9.5 8 1.7 1.7L14.5 6"/>
+        </symbol>
+        <symbol id="cs-settings" viewBox="0 0 24 24">
+            <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+            <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/>
+        </symbol>
+        <symbol id="cs-check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6"/>
+        </symbol>
+        <symbol id="cs-arrow" viewBox="0 0 24 24">
+            <path d="M19 12H5m7-7-7 7 7 7"/>
+        </symbol>
+        <symbol id="cs-shield" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+            <path d="m9 12 2 2 4-4"/>
+        </symbol>
+        <symbol id="cs-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 11v5m0-8h.01"/>
+        </symbol>
+    </svg>
+
+    <div class="cs-topbar">
+        <a href="{% url 'core:my_certificates' %}" class="cs-back">
+            <svg><use href="#cs-arrow"/></svg>
+            <span>Back to my certificates</span>
+        </a>
+    </div>
+
+    <section class="cs-hero">
+        <div class="cs-hero-content">
+            <div class="cs-eyebrow">
+                <span class="cs-eyebrow-dot"></span>
+                CERTIFICATE MANAGEMENT
+            </div>
+
+            <h1>Certificate <span>Branding</span></h1>
+
+            <p>
+                Personalize your certificate identity. Configure your
+                organization details and branding for newly issued certificates.
+            </p>
+        </div>
+
+        <div class="cs-hero-icon">
+            <svg><use href="#cs-award"/></svg>
+        </div>
+    </section>
+
+    <div class="cs-content-grid">
+
+        <main class="cs-main">
+
+            <div class="cs-section-heading">
+                <div class="cs-heading-icon">
+                    <svg><use href="#cs-settings"/></svg>
+                </div>
+                <div>
+                    <h2>Organization details</h2>
+                    <p>Manage the information displayed on your certificates.</p>
+                </div>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="cs-form">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="cs-error-panel">
+                    <strong>Please review the following:</strong>
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+
+                <div class="cs-fields">
+
+                    {% for field in form %}
+                    <div class="cs-field
+                        {% if field.field.widget.input_type == 'file' %}cs-file-field{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}
+                            <span class="cs-required">*</span>
+                            {% endif %}
+                        </label>
+
+                        <div class="cs-input-wrap">
+                            {{ field }}
+                        </div>
+
+                        {% if field.help_text %}
+                        <small class="cs-help">{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                        <small class="cs-field-error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="cs-form-footer">
+                    <div class="cs-required-note">
+                        <span>*</span> Required fields
+                    </div>
+
+                    <button type="submit" class="cs-save-button">
+                        <svg><use href="#cs-check"/></svg>
+                        Save certificate settings
+                    </button>
+                </div>
+
+            </form>
+        </main>
+
+        <aside class="cs-sidebar">
+
+            <div class="cs-info-card">
+                <div class="cs-info-icon">
+                    <svg><use href="#cs-award"/></svg>
+                </div>
+
+                <h3>Your certificate identity</h3>
+
+                <p>
+                    Keep your certificate branding consistent and professional
+                    across the learning experience.
+                </p>
+
+                <div class="cs-info-divider"></div>
+
+                <div class="cs-info-point">
+                    <span class="cs-point-check">
+                        <svg><use href="#cs-check"/></svg>
+                    </span>
+                    <span>Organization branding</span>
+                </div>
+
+                <div class="cs-info-point">
+                    <span class="cs-point-check">
+                        <svg><use href="#cs-check"/></svg>
+                    </span>
+                    <span>Professional presentation</span>
+                </div>
+
+                <div class="cs-info-point">
+                    <span class="cs-point-check">
+                        <svg><use href="#cs-check"/></svg>
+                    </span>
+                    <span>Consistent certificate identity</span>
+                </div>
+            </div>
+
+            <div class="cs-notice">
+                <div class="cs-notice-icon">
+                    <svg><use href="#cs-info"/></svg>
+                </div>
+                <div>
+                    <h4>Important note</h4>
+                    <p>
+                        These settings apply to newly issued certificates.
+                        Previously issued certificates may retain their
+                        original branding.
+                    </p>
+                </div>
+            </div>
+
+            <div class="cs-security">
+                <svg><use href="#cs-shield"/></svg>
+                <span>Secure certificate configuration</span>
+            </div>
+
+        </aside>
+
+    </div>
+</div>
+
+<style>
+.cs-page,
+.cs-page * {
+    box-sizing: border-box;
+}
+
+.cs-page {
+    --cs-navy: #123B78;
+    --cs-blue: #0876C9;
+    --cs-orange: #FF8500;
+    --cs-bg: #F4F7FC;
+    --cs-text: #25344A;
+    --cs-muted: #78869B;
+    --cs-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 25px 20px 55px;
+    color: var(--cs-text);
+}
+
+.cs-page svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cs-topbar {
+    margin-bottom: 20px;
+}
+
+.cs-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cs-navy);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: color .2s;
+}
+
+.cs-back:hover {
+    color: var(--cs-orange);
+}
+
+.cs-back svg {
+    width: 17px;
+    height: 17px;
+}
+
+.cs-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 190px;
+    padding: 30px;
+    border-radius: 18px;
+    background: linear-gradient(115deg, #102F64, #14549A 72%, #0876C9);
+    color: white;
+    margin-bottom: 25px;
+}
+
+.cs-hero::before,
+.cs-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.cs-hero::before {
+    width: 260px;
+    height: 260px;
+    right: 80px;
+    top: -150px;
+}
+
+.cs-hero::after {
+    width: 190px;
+    height: 190px;
+    right: -45px;
+    bottom: -120px;
+}
+
+.cs-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.cs-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #D8E8FF;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.cs-eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cs-orange);
+}
+
+.cs-hero h1 {
+    margin: 0 0 10px;
+    color: white;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.cs-hero h1 span {
+    color: #FFB14A;
+}
+
+.cs-hero p {
+    max-width: 580px;
+    margin: 0;
+    color: #D7E5F8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.cs-hero-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 90px;
+    height: 90px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 22px;
+    background: rgba(255,255,255,.1);
+    color: #FFB14A;
+}
+
+.cs-hero-icon svg {
+    width: 45px;
+    height: 45px;
+    stroke-width: 1.4;
+}
+
+.cs-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 285px;
+    align-items: start;
+    gap: 22px;
+}
+
+.cs-main {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--cs-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(25, 49, 83, .045);
+}
+
+.cs-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--cs-border);
+}
+
+.cs-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #EDF5FF;
+    color: var(--cs-blue);
+}
+
+.cs-heading-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.cs-section-heading h2 {
+    margin: 0 0 5px;
+    color: var(--cs-navy);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.cs-section-heading p {
+    margin: 0;
+    color: var(--cs-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.cs-form {
+    width: 100%;
+}
+
+.cs-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 16px;
+}
+
+.cs-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cs-field label {
+    color: #34445B;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cs-required {
+    color: var(--cs-orange);
+}
+
+.cs-input-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.cs-field input,
+.cs-field textarea,
+.cs-field select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 11px 12px;
+    border: 1px solid #DCE5F0;
+    border-radius: 9px;
+    outline: none;
+    background: #FBFCFE;
+    color: var(--cs-text);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.cs-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.cs-field input:focus,
+.cs-field textarea:focus,
+.cs-field select:focus {
+    border-color: var(--cs-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.1);
+}
+
+.cs-field input[type="file"] {
+    padding: 8px;
+    font-size: 11px;
+    background: #F8FAFD;
+}
+
+.cs-field input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: #E8F1FC;
+    color: var(--cs-navy);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cs-help {
+    color: var(--cs-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.cs-field-error {
+    color: #B42318;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cs-error-panel {
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    border: 1px solid #F4C7C3;
+    border-radius: 9px;
+    background: #FFF4F2;
+    color: #B42318;
+    font-size: 12px;
+}
+
+.cs-error-panel strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.cs-error-panel ul {
+    margin: 5px 0 0;
+    padding-left: 20px;
+}
+
+.cs-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid var(--cs-border);
+}
+
+.cs-required-note {
+    color: var(--cs-muted);
+    font-size: 11px;
+}
+
+.cs-required-note span {
+    color: var(--cs-orange);
+    font-weight: 900;
+}
+
+.cs-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(8, 82, 151, .18);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.cs-save-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(8, 82, 151, .25);
+}
+
+.cs-save-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.cs-sidebar {
+    display: grid;
+    gap: 15px;
+    min-width: 0;
+}
+
+.cs-info-card {
+    padding: 21px;
+    border: 1px solid var(--cs-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(25, 49, 83, .045);
+}
+
+.cs-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #FFF3E5;
+    color: var(--cs-orange);
+    margin-bottom: 15px;
+}
+
+.cs-info-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.cs-info-card h3 {
+    margin: 0 0 8px;
+    color: var(--cs-navy);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.cs-info-card > p {
+    margin: 0;
+    color: var(--cs-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.cs-info-divider {
+    height: 1px;
+    background: var(--cs-border);
+    margin: 17px 0;
+}
+
+.cs-info-point {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.cs-point-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E8F6EF;
+    color: #168653;
+}
+
+.cs-point-check svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.5;
+}
+
+.cs-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid #F5DDBB;
+    border-radius: 12px;
+    background: #FFFAF2;
+}
+
+.cs-notice-icon {
+    display: flex;
+    flex-shrink: 0;
+    color: #D98212;
+}
+
+.cs-notice-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.cs-notice h4 {
+    margin: 0 0 5px;
+    color: #87500D;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.cs-notice p {
+    margin: 0;
+    color: #886D4B;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.cs-security {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid #DDEDE5;
+    border-radius: 10px;
+    background: #F3FAF6;
+    color: #26734C;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.cs-security svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+    .cs-content-grid {
+        grid-template-columns: minmax(0, 1fr) 245px;
+        gap: 15px;
+    }
+
+    .cs-main {
+        padding: 20px;
+    }
+
+    .cs-hero {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .cs-page {
+        padding: 18px 14px 35px;
+    }
+
+    .cs-content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-sidebar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs-info-card {
+        grid-row: span 2;
+    }
+
+    .cs-hero-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 17px;
+    }
+
+    .cs-hero-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 520px) {
+    .cs-hero {
+        min-height: auto;
+        padding: 23px 19px;
+        border-radius: 14px;
+    }
+
+    .cs-hero-icon {
+        display: none;
+    }
+
+    .cs-hero h1 {
+        font-size: 26px;
+    }
+
+    .cs-main {
+        padding: 17px;
+    }
+
+    .cs-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .cs-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cs-info-card {
+        grid-row: auto;
+    }
+
+    .cs-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cs-save-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .cs-page {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .cs-main {
+        padding: 14px;
+    }
+
+    .cs-section-heading h2 {
+        font-size: 15px;
+    }
+
+    .cs-save-button {
+        padding: 0 12px;
+        font-size: 11px;
+    }
+}
+</style>
+
+{% endblock %}

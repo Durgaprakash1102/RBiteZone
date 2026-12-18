@@ -1,0 +1,143 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Refund & Cancellation Policy | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-refund{--navy:#123B78;--dark:#092B55;--orange:#FF8500;--muted:#778399;--border:#E8EDF4;font-family:"Segoe UI",Arial,sans-serif;padding:35px 0;background:#fff}
+.rb-refund *{box-sizing:border-box}
+.rb-refund .container{width:min(1050px,calc(100% - 40px));margin:auto}
+.rb-refund .hero{padding:28px;border-radius:13px;background:linear-gradient(110deg,#092B55,#15538D);color:#fff;margin-bottom:20px}
+.rb-refund .eyebrow{color:#FFB65F;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.rb-refund h1{font-size:clamp(28px,4vw,39px);margin:10px 0}
+.rb-refund .hero p{font-size:13px;line-height:1.8;color:#D8E7F7;margin:0}
+.rb-refund .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rb-refund .card{padding:20px;border:1px solid var(--border);border-radius:10px}
+.rb-refund .card h2{font-size:16px;color:var(--navy);margin:0 0 10px}
+.rb-refund p{font-size:12px;line-height:1.85;color:var(--muted);margin:0 0 9px}
+.rb-refund .wide{grid-column:1/-1;background:#F5F8FC}
+.rb-refund .note{padding:14px;border-radius:8px;background:#FFF4E7;border-left:3px solid var(--orange);margin-top:14px}
+@media(max-width:650px){
+.rb-refund .container{width:calc(100% - 28px)}
+.rb-refund .grid{grid-template-columns:1fr}
+.rb-refund .wide{grid-column:auto}
+.rb-refund .hero,.rb-refund .card{padding:17px}
+.rb-refund{padding:25px 0}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-refund">
+<div class="container">
+
+<header class="hero">
+    <span class="eyebrow">PAYMENTS & SUBSCRIPTIONS</span>
+    <h1>Refund & Cancellation Policy</h1>
+    <p>
+        Information about paid subscriptions, course purchases,
+        cancellations, and refund-related requests on RBiteZone.
+    </p>
+</header>
+
+<div class="grid">
+
+<section class="card">
+    <h2>1. Scope of This Policy</h2>
+    <p>
+        This policy applies to paid services made available
+        through RBiteZone, which may include professional
+        subscriptions, recruiter plans, and paid courses.
+    </p>
+</section>
+
+<section class="card">
+    <h2>2. Review Before Purchase</h2>
+    <p>
+        Before completing a payment, review the displayed
+        plan or course description, price, billing period,
+        duration, included features, and other purchase details.
+    </p>
+</section>
+
+<section class="card">
+    <h2>3. Subscription Cancellation</h2>
+    <p>
+        Users should review the subscription management
+        options available in their account to understand
+        how to manage or cancel a subscription.
+    </p>
+    <p>
+        Cancellation may affect future renewals or access
+        to subscription features according to the applicable
+        plan terms shown at purchase.
+    </p>
+</section>
+
+<section class="card">
+    <h2>4. Course Purchases</h2>
+    <p>
+        Before purchasing a course, review its description,
+        trainer information, price, and available learning
+        details. Course access and cancellation conditions
+        should be checked before payment.
+    </p>
+</section>
+
+<section class="card">
+    <h2>5. Refund Requests</h2>
+    <p>
+        Refund requests should include relevant transaction
+        details and the reason for the request. Each request
+        should be reviewed against the applicable purchase
+        terms and legal requirements.
+    </p>
+</section>
+
+<section class="card">
+    <h2>6. Payment Processing</h2>
+    <p>
+        Payments may be processed through Razorpay or another
+        provider presented during checkout. Approved refunds,
+        where applicable, may be subject to the payment
+        provider's processing procedures.
+    </p>
+</section>
+
+<section class="card">
+    <h2>7. Duplicate or Failed Transactions</h2>
+    <p>
+        If you believe that you were charged more than once
+        or that a transaction failed despite a debit,
+        retain the transaction reference and payment
+        confirmation details for review.
+    </p>
+</section>
+
+<section class="card">
+    <h2>8. Refund Status</h2>
+    <p>
+        A refund request and a completed refund are different
+        stages. A request should not be treated as approved
+        until its status has been confirmed through the
+        applicable payment or platform process.
+    </p>
+</section>
+
+<section class="card wide">
+    <h2>9. Important Purchase Information</h2>
+    <p>
+        The applicable refund and cancellation terms should
+        be clearly displayed to users before they complete
+        a purchase. Mandatory consumer rights under applicable
+        law remain unaffected.
+    </p>
+    
+</section>
+
+</div>
+</div>
+</div>
+{% endblock %}

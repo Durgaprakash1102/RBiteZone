@@ -1,0 +1,832 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}My Network | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --net-navy: #123B78;
+    --net-blue: #0876C9;
+    --net-orange: #FF8500;
+    --net-text: #25344A;
+    --net-muted: #78869B;
+    --net-border: #E8EDF5;
+    --net-bg: #F4F7FC;
+    --net-white: #FFFFFF;
+    --net-shadow: 0 5px 22px rgba(18,59,120,.055);
+    --net-radius: 15px;
+}
+
+.network-page,
+.network-page * {
+    box-sizing: border-box;
+}
+
+.network-page {
+    min-height: calc(100vh - 70px);
+    padding: 22px 20px 30px;
+    background: var(--net-bg);
+    color: var(--net-text);
+}
+
+.network-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* PAGE HEADER */
+
+.network-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.network-heading h1 {
+    margin: 0 0 5px;
+    color: var(--net-navy);
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -.6px;
+}
+
+.network-heading p {
+    margin: 0;
+    color: var(--net-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.network-heading-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border: 1px solid #DCEBFA;
+    border-radius: 30px;
+    background: #EDF6FF;
+    color: var(--net-blue);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.network-heading-label span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16A36A;
+    box-shadow: 0 0 0 4px rgba(22,163,106,.1);
+}
+
+/* MAIN GRID */
+
+.network-columns {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    align-items: stretch;
+}
+
+/* PANELS */
+
+.network-column {
+    height: calc(100vh - 160px);
+    min-height: 520px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 17px;
+    border: 1px solid var(--net-border);
+    border-radius: var(--net-radius);
+    background: var(--net-white);
+    box-shadow: var(--net-shadow);
+    scrollbar-width: thin;
+    scrollbar-color: #CBD5E1 transparent;
+}
+
+.network-column::-webkit-scrollbar {
+    width: 5px;
+}
+
+.network-column::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.network-column::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background: #CBD5E1;
+}
+
+/* INNER SECTIONS */
+
+.network-card {
+    margin-bottom: 22px;
+}
+
+.network-card:last-child {
+    margin-bottom: 0;
+}
+
+.network-card-header {
+    position: sticky;
+    top: -17px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    margin-bottom: 7px;
+    border-bottom: 1px solid var(--net-border);
+    background: #fff;
+}
+
+.network-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.network-card-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #EDF5FF;
+    color: var(--net-blue);
+    font-size: 15px;
+}
+
+.network-card-header h2 {
+    margin: 0;
+    color: var(--net-navy);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.network-card-description {
+    margin: 3px 0 0;
+    color: var(--net-muted);
+    font-size: 10px;
+}
+
+.network-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 27px;
+    padding: 0 8px;
+    border-radius: 20px;
+    background: #EAF4FF;
+    color: var(--net-blue);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+/* PERSON */
+
+.network-person {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 0;
+    border-bottom: 1px solid #F0F2F6;
+}
+
+.network-person:last-child {
+    border-bottom: none;
+}
+
+.network-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border: 3px solid #F0F5FC;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#123B78,#0876C9);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 850;
+    text-transform: uppercase;
+    box-shadow: 0 2px 7px rgba(18,59,120,.12);
+}
+
+.network-person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.network-person-info strong {
+    display: block;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.network-name-link {
+    color: #1E293B;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.network-name-link:hover {
+    color: var(--net-blue);
+}
+
+.network-person-info p {
+    margin: 4px 0 0;
+    color: var(--net-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.network-message {
+    margin-top: 8px !important;
+    padding: 9px 11px;
+    border-left: 3px solid #A7C9ED;
+    border-radius: 0 8px 8px 0;
+    background: #F5F8FC;
+    color: #475569 !important;
+    font-size: 10px !important;
+    line-height: 1.6;
+    white-space: normal;
+}
+
+/* ACTIONS */
+
+.network-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.network-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.network-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 33px;
+    padding: 7px 12px;
+    border: 1px solid var(--net-blue);
+    border-radius: 7px;
+    background: var(--net-blue);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.network-btn:hover {
+    border-color: var(--net-navy);
+    background: var(--net-navy);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.network-btn-secondary {
+    border-color: #DCE4EF;
+    background: #fff;
+    color: #475569;
+}
+
+.network-btn-secondary:hover {
+    border-color: #B8CDE5;
+    background: #F1F6FC;
+    color: var(--net-navy);
+}
+
+.network-btn-danger {
+    border-color: #F4D0CD;
+    background: #FFF5F4;
+    color: #B42318;
+}
+
+.network-btn-danger:hover {
+    border-color: #B42318;
+    background: #B42318;
+    color: #fff;
+}
+
+/* SEARCH */
+
+.network-search {
+    position: sticky;
+    top: 53px;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    padding: 10px 0 13px;
+    background: #fff;
+}
+
+.network-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #DCE4EF;
+    border-radius: 8px;
+    outline: none;
+    background: #FAFBFD;
+    color: #1E293B;
+    font-size: 11px;
+    transition: .2s ease;
+}
+
+.network-search input:focus {
+    border-color: var(--net-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.08);
+}
+
+.network-search button {
+    flex-shrink: 0;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--net-orange);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.network-search button:hover {
+    background: #E87500;
+}
+
+/* EMPTY STATES */
+
+.network-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    border: 1px dashed #DCE4EF;
+    border-radius: 11px;
+    background: #F8FAFD;
+    color: var(--net-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.network-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 11px;
+    border-radius: 14px;
+    background: #EAF4FF;
+    color: var(--net-blue);
+    font-size: 20px;
+}
+
+.network-empty strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--net-navy);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .network-columns {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .network-column {
+        height: 650px;
+    }
+
+    .network-column:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 700px) {
+    .network-page {
+        padding: 16px 11px 24px;
+    }
+
+    .network-heading {
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .network-heading h1 {
+        font-size: 22px;
+    }
+
+    .network-heading p {
+        font-size: 12px;
+    }
+
+    .network-heading-label {
+        display: none;
+    }
+
+    .network-columns {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .network-column,
+    .network-column:last-child {
+        grid-column: auto;
+        height: 560px;
+        min-height: 400px;
+        padding: 14px;
+    }
+
+    .network-card-header {
+        top: -14px;
+    }
+}
+
+@media(max-width: 380px) {
+    .network-actions {
+        gap: 5px;
+    }
+
+    .network-btn {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .network-search button {
+        padding: 0 10px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="network-page">
+    <div class="network-container">
+
+        <!-- PAGE HEADER -->
+        <div class="network-heading">
+            <div>
+                <h1>My Network</h1>
+                <p>
+                    Build meaningful professional connections and grow
+                    your opportunities with RBiteZone.
+                </p>
+            </div>
+
+            <div class="network-heading-label">
+                <span></span>
+                Your professional network
+            </div>
+        </div>
+
+        <!-- THREE COLUMN LAYOUT -->
+        <div class="network-columns">
+
+            <!-- COLUMN 1: INVITATIONS -->
+            <section class="network-column">
+
+                <!-- RECEIVED INVITATIONS -->
+                <div class="network-card">
+
+                    <div class="network-card-header">
+                        <div class="network-card-heading">
+                            <span class="network-card-heading-icon">↙</span>
+                            <div>
+                                <h2>Invitations received</h2>
+                                <p class="network-card-description">
+                                    People who want to connect with you
+                                </p>
+                            </div>
+                        </div>
+
+                        <span class="network-count">{{ incoming|length }}</span>
+                    </div>
+
+                    {% for item in incoming %}
+                        <div class="network-person">
+
+                            <div class="network-avatar">
+                                {{ item.sender.username|first|upper }}
+                            </div>
+
+                            <div class="network-person-info">
+                                <strong>
+                                    <a class="network-name-link"
+                                       href="{% url 'core:public_profile' item.sender.username %}">
+                                        {{ item.sender.get_full_name|default:item.sender.username }}
+                                    </a>
+                                </strong>
+
+                                <p>
+                                    {{ item.sender.professional_profile.headline|default:"RBiteZone member" }}
+                                </p>
+
+                                {% if item.message %}
+                                    <p class="network-message">
+                                        "{{ item.message }}"
+                                    </p>
+                                {% endif %}
+
+                                <div class="network-actions">
+                                    <form method="post"
+                                          action="{% url 'core:connection_request_review' item.id 'accept' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="network-btn">
+                                            ✓ Accept
+                                        </button>
+                                    </form>
+
+                                    <form method="post"
+                                          action="{% url 'core:connection_request_review' item.id 'reject' %}">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="network-btn network-btn-danger">
+                                            Reject
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    {% empty %}
+                        <div class="network-empty">
+                            <div class="network-empty-icon">↗</div>
+                            <strong>No pending invitations</strong>
+                            New connection requests will appear here.
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- SENT INVITATIONS -->
+                <div class="network-card">
+
+                    <div class="network-card-header">
+                        <div class="network-card-heading">
+                            <span class="network-card-heading-icon">↗</span>
+                            <div>
+                                <h2>Invitations sent</h2>
+                                <p class="network-card-description">
+                                    Requests awaiting a response
+                                </p>
+                            </div>
+                        </div>
+
+                        <span class="network-count">{{ outgoing|length }}</span>
+                    </div>
+
+                    {% for item in outgoing %}
+                        <div class="network-person">
+
+                            <div class="network-avatar">
+                                {{ item.recipient.username|first|upper }}
+                            </div>
+
+                            <div class="network-person-info">
+                                <strong>
+                                    <a class="network-name-link"
+                                       href="{% url 'core:public_profile' item.recipient.username %}">
+                                        {{ item.recipient.get_full_name|default:item.recipient.username }}
+                                    </a>
+                                </strong>
+
+                                <p>Waiting for response</p>
+
+                                <div class="network-actions">
+                                    <form method="post"
+                                          action="{% url 'core:connection_request_withdraw' item.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit"
+                                                class="network-btn network-btn-secondary">
+                                            Withdraw request
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    {% empty %}
+                        <div class="network-empty">
+                            <div class="network-empty-icon">✉</div>
+                            <strong>No sent invitations</strong>
+                            Your outgoing connection requests will appear here.
+                        </div>
+                    {% endfor %}
+                </div>
+
+            </section>
+
+            <!-- COLUMN 2: CONNECTIONS -->
+            <section class="network-column">
+
+                <div class="network-card">
+
+                    <div class="network-card-header">
+                        <div class="network-card-heading">
+                            <span class="network-card-heading-icon">♧</span>
+                            <div>
+                                <h2>Your connections</h2>
+                                <p class="network-card-description">
+                                    Professionals in your network
+                                </p>
+                            </div>
+                        </div>
+
+                        <span class="network-count">{{ connections|length }}</span>
+                    </div>
+
+                    {% for item in connections %}
+
+                        {% if item.sender_id == request.user.id %}
+
+                            {% with person=item.recipient %}
+                                <div class="network-person">
+
+                                    <div class="network-avatar">
+                                        {{ person.username|first|upper }}
+                                    </div>
+
+                                    <div class="network-person-info">
+                                        <strong>
+                                            <a class="network-name-link"
+                                               href="{% url 'core:public_profile' person.username %}">
+                                                {{ person.get_full_name|default:person.username }}
+                                            </a>
+                                        </strong>
+
+                                        <p>
+                                            {{ person.professional_profile.headline|default:"RBiteZone member" }}
+                                        </p>
+                                    </div>
+                                </div>
+                            {% endwith %}
+
+                        {% else %}
+
+                            {% with person=item.sender %}
+                                <div class="network-person">
+
+                                    <div class="network-avatar">
+                                        {{ person.username|first|upper }}
+                                    </div>
+
+                                    <div class="network-person-info">
+                                        <strong>
+                                            <a class="network-name-link"
+                                               href="{% url 'core:public_profile' person.username %}">
+                                                {{ person.get_full_name|default:person.username }}
+                                            </a>
+                                        </strong>
+
+                                        <p>
+                                            {{ person.professional_profile.headline|default:"RBiteZone member" }}
+                                        </p>
+                                    </div>
+                                </div>
+                            {% endwith %}
+
+                        {% endif %}
+
+                    {% empty %}
+                        <div class="network-empty">
+                            <div class="network-empty-icon">♧</div>
+                            <strong>Your network starts here</strong>
+                            Accept invitations or discover new people to
+                            build your professional network.
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </section>
+
+            <!-- COLUMN 3: DISCOVER PEOPLE -->
+            <section class="network-column">
+
+                <div class="network-card">
+
+                    <div class="network-card-header">
+                        <div class="network-card-heading">
+                            <span class="network-card-heading-icon">⌕</span>
+                            <div>
+                                <h2>Discover people</h2>
+                                <p class="network-card-description">
+                                    Find professionals to connect with
+                                </p>
+                            </div>
+                        </div>
+
+                        <span class="network-count">{{ people|length }}</span>
+                    </div>
+
+                    <!-- SEARCH -->
+                    <form method="get" class="network-search">
+                        <input
+                            type="search"
+                            name="q"
+                            value="{{ query|default:'' }}"
+                            placeholder="Search names, usernames or headlines"
+                            aria-label="Search people"
+                        >
+
+                        <button type="submit">Search</button>
+                    </form>
+
+                    <!-- PEOPLE LIST -->
+                    {% for person in people %}
+
+                        <div class="network-person">
+
+                            <div class="network-avatar">
+                                {{ person.username|first|upper }}
+                            </div>
+
+                            <div class="network-person-info">
+                                <strong>
+                                    <a class="network-name-link"
+                                       href="{% url 'core:public_profile' person.username %}">
+                                        {{ person.get_full_name|default:person.username }}
+                                    </a>
+                                </strong>
+
+                                <p>
+                                    {{ person.professional_profile.headline|default:"RBiteZone member" }}
+                                </p>
+
+                                <div class="network-actions">
+
+                                    <form method="post"
+                                          action="{% url 'core:connection_request_send' person.id %}">
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="next"
+                                               value="{{ request.get_full_path }}">
+
+                                        <button type="submit" class="network-btn">
+                                            + Connect
+                                        </button>
+                                    </form>
+
+                                    <form method="post"
+                                          action="{% url 'core:user_follow_toggle' person.id %}">
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="next"
+                                               value="{{ request.get_full_path }}">
+
+                                        <button type="submit"
+                                                class="network-btn network-btn-secondary">
+                                            Follow / Unfollow
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    {% empty %}
+                        <div class="network-empty">
+                            <div class="network-empty-icon">⌕</div>
+                            <strong>No people found</strong>
+                            Try searching with another name, username or headline.
+                        </div>
+                    {% endfor %}
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1224 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}{{ course.title }} | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --cd-navy: #123B78;
+    --cd-dark: #092B59;
+    --cd-blue: #0876C9;
+    --cd-orange: #FF8500;
+    --cd-bg: #F3F6FB;
+    --cd-light: #EAF2FC;
+    --cd-text: #25364D;
+    --cd-muted: #77869B;
+    --cd-border: #E3EAF2;
+    --cd-green: #138052;
+}
+
+.course-detail-page,
+.course-detail-page * {
+    box-sizing: border-box;
+}
+
+.course-detail-page {
+    min-height: 100vh;
+    padding: 24px 20px 65px;
+    background: var(--cd-bg);
+    color: var(--cd-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.course-detail-page a {
+    text-decoration: none;
+}
+
+.course-layout {
+    width: min(1190px, 100%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 355px;
+    gap: 27px;
+    align-items: start;
+}
+
+.course-main {
+    min-width: 0;
+}
+
+/* BACK NAVIGATION */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 20px;
+    color: var(--cd-blue);
+    font-size: 12px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.back-link:hover {
+    color: var(--cd-orange);
+    transform: translateX(-3px);
+}
+
+.back-link span {
+    font-size: 18px;
+}
+
+/* COURSE HERO */
+
+.course-heading {
+    position: relative;
+    overflow: hidden;
+    padding: 29px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 17px;
+    background:
+        radial-gradient(circle at 90% 15%, rgba(255,255,255,.12), transparent 28%),
+        radial-gradient(circle at 5% 100%, rgba(255,133,0,.15), transparent 30%),
+        linear-gradient(125deg, #092B59, #123B78 65%, #0876C9);
+    box-shadow: 0 10px 28px rgba(18,59,120,.12);
+}
+
+.course-heading::after {
+    content: "RB";
+    position: absolute;
+    right: 18px;
+    bottom: -35px;
+    color: rgba(255,255,255,.045);
+    font-size: 155px;
+    font-weight: 950;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.course-heading > * {
+    position: relative;
+    z-index: 1;
+}
+
+.course-category {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #B8DCFF;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.course-category span {
+    color: #FFB45A;
+}
+
+.course-heading h1 {
+    max-width: 780px;
+    margin: 17px 0 10px;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+
+.course-subtitle {
+    max-width: 680px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.manage-discount-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    margin-top: 16px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 8px;
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    transition: .2s ease;
+}
+
+.manage-discount-link:hover {
+    background: rgba(255,255,255,.2);
+    color: #fff;
+}
+
+.instructor {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 25px;
+    padding-top: 19px;
+    border-top: 1px solid rgba(255,255,255,.17);
+}
+
+.instructor-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    background: var(--cd-orange);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.instructor-details span,
+.instructor-details strong {
+    display: block;
+}
+
+.instructor-details span {
+    margin-bottom: 4px;
+    color: rgba(255,255,255,.62);
+    font-size: 10px;
+}
+
+.instructor-details strong {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* COURSE IMAGE */
+
+.course-cover-wrapper {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 20px;
+    border: 1px solid var(--cd-border);
+    border-radius: 15px;
+    background: #EAF2FC;
+    box-shadow: 0 5px 18px rgba(18,59,120,.05);
+}
+
+.course-cover {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+}
+
+/* CONTENT CARDS */
+
+.content-section {
+    padding: 25px;
+    margin-top: 19px;
+    border: 1px solid var(--cd-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(18,59,120,.035);
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--cd-blue);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+}
+
+.section-heading h2,
+.curriculum-heading h2 {
+    margin: 0;
+    color: var(--cd-navy);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -.35px;
+}
+
+.course-description {
+    margin-top: 17px;
+    color: #586980;
+    font-size: 13px;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
+}
+
+.course-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* CURRICULUM */
+
+.curriculum-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 19px;
+}
+
+.curriculum-heading p {
+    margin: 7px 0 0;
+    color: var(--cd-muted);
+    font-size: 11px;
+}
+
+.curriculum-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #DCE9F8;
+    border-radius: 8px;
+    background: var(--cd-light);
+    color: var(--cd-navy);
+    font-size: 11px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.curriculum-total span {
+    color: var(--cd-blue);
+    font-size: 16px;
+}
+
+.curriculum-list {
+    overflow: hidden;
+    border: 1px solid var(--cd-border);
+    border-radius: 11px;
+    background: #fff;
+}
+
+.lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px 15px;
+    border-bottom: 1px solid #EDF1F6;
+}
+
+.lesson-row:last-child {
+    border-bottom: 0;
+}
+
+.lesson-clickable {
+    color: inherit;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.lesson-clickable:hover {
+    background: #F3F7FD;
+}
+
+.lesson-clickable:focus-visible {
+    outline: 2px solid var(--cd-blue);
+    outline-offset: -3px;
+}
+
+.lesson-locked {
+    background: #FCFDFE;
+    opacity: .72;
+    cursor: not-allowed;
+}
+
+.lesson-type-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.video-icon {
+    background: #E8F2FF;
+    color: #0876C9;
+}
+
+.pdf-icon {
+    background: #FFF0E5;
+    color: #D86D12;
+}
+
+.text-icon {
+    background: #F0F2F6;
+    color: #52627A;
+}
+
+.lesson-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-details strong,
+.lesson-details > span {
+    display: block;
+}
+
+.lesson-details strong {
+    color: var(--cd-navy);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.lesson-details > span {
+    margin-top: 4px;
+    color: var(--cd-muted);
+    font-size: 10px;
+}
+
+.lesson-dot {
+    padding: 0 4px;
+}
+
+.lesson-status {
+    flex-shrink: 0;
+}
+
+.preview-label,
+.open-label {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.preview-label {
+    background: #E8F2FF;
+    color: var(--cd-blue);
+}
+
+.open-label {
+    background: #E7F6ED;
+    color: var(--cd-green);
+}
+
+.locked-label {
+    color: #8794A7;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.empty-lessons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.empty-lessons > span {
+    color: var(--cd-blue);
+    font-size: 30px;
+}
+
+.empty-lessons strong {
+    margin-top: 12px;
+    color: var(--cd-navy);
+    font-size: 14px;
+}
+
+.empty-lessons p {
+    margin-bottom: 0;
+    color: var(--cd-muted);
+    font-size: 12px;
+}
+
+.login-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-top: 14px;
+    border: 1px solid #DCE9F8;
+    border-radius: 9px;
+    background: #F0F6FD;
+    color: #31577F;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.login-hint span {
+    color: var(--cd-blue);
+    font-size: 15px;
+    font-weight: 900;
+}
+
+/* PURCHASE SIDEBAR */
+
+.purchase-sidebar {
+    position: sticky;
+    top: 22px;
+    align-self: start;
+}
+
+.purchase-card {
+    overflow: hidden;
+    border: 1px solid #DFE7F0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 9px 32px rgba(18,59,120,.085);
+}
+
+.purchase-card-image {
+    position: relative;
+    height: 195px;
+    overflow: hidden;
+    background: #EAF2FC;
+}
+
+.purchase-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.purchase-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    color: #fff;
+    font-size: 12px;
+}
+
+.placeholder-logo {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--cd-orange);
+    font-size: 24px;
+    font-weight: 950;
+}
+
+.purchase-content {
+    padding: 22px;
+}
+
+.price-block {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #EDF1F6;
+}
+
+.current-price {
+    margin-top: 7px;
+    color: var(--cd-navy);
+    font-size: 34px;
+    font-weight: 950;
+    letter-spacing: -.7px;
+    overflow-wrap: anywhere;
+}
+
+.discount-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.original-price {
+    color: #94A0B1;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: line-through;
+}
+
+.discount-badge,
+.free-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #E7F6ED;
+    color: #176B4B;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.saving-text {
+    margin: 5px 0 0;
+    color: var(--cd-green);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.purchase-description {
+    margin: 15px 0 18px;
+    color: var(--cd-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* PURCHASE BUTTON */
+
+.purchase-button {
+    width: 100%;
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--cd-orange);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.purchase-button:hover {
+    transform: translateY(-2px);
+    background: #E87500;
+    box-shadow: 0 6px 15px rgba(255,133,0,.2);
+    color: #fff;
+}
+
+.purchase-button:focus-visible,
+.manage-discount-link:focus-visible,
+.sidebar-discount-link:focus-visible {
+    outline: 2px solid var(--cd-blue);
+    outline-offset: 3px;
+}
+
+.enrolled-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: var(--cd-green);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.enrolled-message span {
+    font-size: 15px;
+}
+
+.account-notice {
+    padding: 12px;
+    border: 1px solid #F4DFC7;
+    border-radius: 9px;
+    background: #FFF7EE;
+    color: #87521B;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.sidebar-discount-link {
+    display: block;
+    padding: 10px;
+    margin-top: 12px;
+    border: 1px solid #D6E5F7;
+    border-radius: 8px;
+    color: var(--cd-blue);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 850;
+    transition: .2s ease;
+}
+
+.sidebar-discount-link:hover {
+    background: var(--cd-light);
+}
+
+.purchase-divider {
+    height: 1px;
+    margin: 21px 0;
+    background: #E8EDF4;
+}
+
+.purchase-content h3 {
+    margin: 0 0 14px;
+    color: var(--cd-navy);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.course-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.course-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #52627A;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.course-benefits li span {
+    color: var(--cd-green);
+    font-size: 13px;
+    font-weight: 950;
+}
+
+.secure-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding-top: 15px;
+    margin-top: 20px;
+    border-top: 1px solid #EDF1F6;
+    color: var(--cd-muted);
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .course-layout {
+        grid-template-columns: minmax(0, 1fr) 315px;
+        gap: 19px;
+    }
+
+    .content-section {
+        padding: 21px;
+    }
+
+    .purchase-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 800px) {
+    .course-layout {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .purchase-sidebar {
+        position: static;
+        grid-row: 1;
+    }
+
+    .purchase-card {
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    }
+
+    .purchase-card-image {
+        height: 100%;
+        min-height: 260px;
+    }
+
+    .course-heading {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 550px) {
+    .course-detail-page {
+        padding: 17px 12px 45px;
+    }
+
+    .course-heading {
+        padding: 22px 17px;
+    }
+
+    .course-heading h1 {
+        font-size: 29px;
+    }
+
+    .course-subtitle {
+        font-size: 12px;
+    }
+
+    .purchase-card {
+        display: block;
+    }
+
+    .purchase-card-image {
+        height: 190px;
+        min-height: 0;
+    }
+
+    .content-section {
+        padding: 19px 14px;
+        margin-top: 15px;
+    }
+
+    .section-heading h2,
+    .curriculum-heading h2 {
+        font-size: 20px;
+    }
+
+    .lesson-row {
+        gap: 9px;
+        padding: 12px 9px;
+    }
+
+    .lesson-type-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .lesson-details strong {
+        font-size: 11px;
+    }
+
+    .lesson-details > span {
+        font-size: 9px;
+    }
+
+    .preview-label,
+    .open-label {
+        padding: 5px 6px;
+        font-size: 9px;
+    }
+
+    .locked-label {
+        font-size: 9px;
+    }
+
+    .curriculum-total {
+        font-size: 10px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="course-detail-page">
+
+    <div class="course-layout">
+
+        <!-- MAIN COURSE CONTENT -->
+        <main class="course-main">
+
+            <a href="{% url 'core:course_catalog' %}" class="back-link">
+                <span>←</span> Explore courses
+            </a>
+
+            <!-- COURSE HERO -->
+            <div class="course-heading">
+
+                <div class="course-category">
+                    {{ course.category }}
+                    <span>•</span>
+                    {{ course.get_level_display }}
+                </div>
+
+                <h1>{{ course.title }}</h1>
+
+                {% if course.subtitle %}
+                    <p class="course-subtitle">{{ course.subtitle }}</p>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    {% if user.is_superuser or user.role == "SUPERUSER" or user == course.trainer %}
+                        <a class="manage-discount-link"
+                           href="{% url 'core:course_discount_edit' course.slug %}">
+                            <span>✦</span> Manage course discount
+                        </a>
+                    {% endif %}
+                {% endif %}
+
+                <div class="instructor">
+
+                    <div class="instructor-avatar">
+                        {{ course.trainer.username|first|upper }}
+                    </div>
+
+                    <div class="instructor-details">
+                        <span>Course instructor</span>
+                        <strong>
+                            {{ course.trainer.get_full_name|default:course.trainer.username }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COURSE IMAGE -->
+            {% if course.thumbnail %}
+                <div class="course-cover-wrapper">
+                    <img
+                        class="course-cover"
+                        src="{{ course.thumbnail.url }}"
+                        alt="{{ course.title }}"
+                    >
+                </div>
+            {% endif %}
+
+            <!-- ABOUT COURSE -->
+            <section class="content-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">COURSE OVERVIEW</span>
+                        <h2>About this course</h2>
+                    </div>
+                </div>
+
+                <div class="course-description">
+                    {{ course.description|linebreaks }}
+                </div>
+
+            </section>
+
+            <!-- CURRICULUM -->
+            <section class="content-section curriculum-section">
+
+                <div class="curriculum-heading">
+
+                    <div>
+                        <span class="section-eyebrow">WHAT YOU WILL LEARN</span>
+                        <h2>Course curriculum</h2>
+
+                        <p>
+                            {{ course.lessons.count }}
+                            lesson{{ course.lessons.count|pluralize }}
+                            included in this course
+                        </p>
+                    </div>
+
+                    <div class="curriculum-total">
+                        <span>▤</span>
+                        {{ course.lessons.count }} Lessons
+                    </div>
+
+                </div>
+
+                <div class="curriculum-list">
+
+                    {% for lesson in course.lessons.all %}
+
+                        {% if lesson.is_preview %}
+
+                            {% if user.is_authenticated %}
+                                <a
+                                    class="lesson-row lesson-clickable"
+                                    href="{% url 'core:course_learn' course.slug %}?lesson={{ lesson.pk }}"
+                                    aria-label="Preview {{ lesson.title }}"
+                                >
+                            {% else %}
+                                <a
+                                    class="lesson-row lesson-clickable"
+                                    href="{% url 'core:login' %}?next={{ request.path|urlencode }}%3Flesson%3D{{ lesson.pk }}"
+                                    aria-label="Log in to preview {{ lesson.title }}"
+                                >
+                            {% endif %}
+
+                        {% elif enrollment %}
+
+                            <a
+                                class="lesson-row lesson-clickable"
+                                href="{% url 'core:course_learn' course.slug %}?lesson={{ lesson.pk }}"
+                                aria-label="Open {{ lesson.title }}"
+                            >
+
+                        {% else %}
+
+                            <div class="lesson-row lesson-locked">
+
+                        {% endif %}
+
+                            <div class="lesson-type-icon
+                                {% if lesson.content_type == 'VIDEO' %}video-icon
+                                {% elif lesson.content_type == 'PDF' %}pdf-icon
+                                {% else %}text-icon{% endif %}">
+
+                                {% if lesson.content_type == "VIDEO" %}
+                                    ▶
+                                {% elif lesson.content_type == "PDF" %}
+                                    ▤
+                                {% else %}
+                                    ≡
+                                {% endif %}
+
+                            </div>
+
+                            <div class="lesson-details">
+
+                                <strong>
+                                    {{ forloop.counter }}. {{ lesson.title }}
+                                </strong>
+
+                                <span>
+                                    {{ lesson.get_content_type_display }}
+
+                                    {% if lesson.duration_minutes %}
+                                        <span class="lesson-dot">•</span>
+                                        {{ lesson.duration_minutes }} min
+                                    {% endif %}
+                                </span>
+
+                            </div>
+
+                            <div class="lesson-status">
+
+                                {% if lesson.is_preview %}
+                                    <span class="preview-label">Preview ↗</span>
+
+                                {% elif enrollment %}
+                                    <span class="open-label">Open →</span>
+
+                                {% else %}
+                                    <span class="locked-label">🔒 Locked</span>
+                                {% endif %}
+
+                            </div>
+
+                        {% if lesson.is_preview or enrollment %}
+                            </a>
+                        {% else %}
+                            </div>
+                        {% endif %}
+
+                    {% empty %}
+
+                        <div class="empty-lessons">
+                            <span>▤</span>
+                            <strong>No lessons available yet</strong>
+                            <p>Course lessons will be added soon.</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% if not user.is_authenticated %}
+                    <div class="login-hint">
+                        <span>ⓘ</span>
+                        Log in to access preview lessons. You don't need to enroll
+                        to view lessons marked as Preview.
+                    </div>
+                {% endif %}
+
+            </section>
+
+        </main>
+
+        <!-- PURCHASE SIDEBAR -->
+        <aside class="purchase-sidebar">
+
+            <div class="purchase-card">
+
+                <div class="purchase-card-image">
+
+                    {% if course.thumbnail %}
+                        <img
+                            src="{{ course.thumbnail.url }}"
+                            alt="{{ course.title }}"
+                        >
+                    {% else %}
+                        <div class="purchase-placeholder">
+                            <span class="placeholder-logo">RB</span>
+                            <strong>RBiteZone Learning</strong>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="purchase-content">
+
+                    <!-- PRICE -->
+                    <div class="price-block">
+
+                        {% if course.is_free or course.effective_price <= 0 %}
+
+                            <div class="current-price">Free</div>
+                            <span class="free-badge">Free course</span>
+
+                        {% else %}
+
+                            {% if course.has_discount %}
+
+                                <div class="discount-details">
+
+                                    <span class="original-price">
+                                        ₹{{ course.original_price|floatformat:2 }}
+                                    </span>
+
+                                    <span class="discount-badge">
+                                        {{ course.discount_percentage|floatformat:0 }}% OFF
+                                    </span>
+
+                                </div>
+
+                                <div class="current-price">
+                                    ₹{{ course.effective_price|floatformat:2 }}
+                                </div>
+
+                                <p class="saving-text">
+                                    You save ₹{{ course.discount_amount|floatformat:2 }}
+                                </p>
+
+                            {% else %}
+
+                                <div class="current-price">
+                                    ₹{{ course.effective_price|floatformat:2 }}
+                                </div>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                    <p class="purchase-description">
+                        Get access to course lessons and track your learning progress.
+                    </p>
+
+                    <!-- ENROLLMENT ACTIONS -->
+                    {% if user.is_authenticated %}
+
+                        {% if enrollment %}
+
+                            <a
+                                class="purchase-button"
+                                href="{% url 'core:course_learn' course.slug %}"
+                            >
+                                Continue learning <span>→</span>
+                            </a>
+
+                            <div class="enrolled-message">
+                                <span>✓</span> You are enrolled in this course
+                            </div>
+
+                        {% elif user.is_active and user.is_approved and user.email_verified and not user.is_superuser and user.role != "SUPERUSER" %}
+
+                            {% if user.role == "PROFESSIONAL" or user.role == "RECRUITER" or user.role == "TRAINER" %}
+
+                                {% if course.is_free or course.effective_price <= 0 %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'core:course_enroll_free' course.slug %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button class="purchase-button" type="submit">
+                                            Enroll for free <span>→</span>
+                                        </button>
+                                    </form>
+
+                                {% else %}
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'core:course_purchase' course.slug %}"
+                                    >
+                                        {% csrf_token %}
+
+                                        <button class="purchase-button" type="submit">
+                                            Buy course · ₹{{ course.effective_price|floatformat:2 }}
+                                        </button>
+                                    </form>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <div class="account-notice">
+                                    This account type cannot enroll in or purchase courses.
+                                </div>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <div class="account-notice">
+                                An active, approved, email-verified Professional,
+                                Recruiter, or Trainer account is required to enroll
+                                or purchase this course.
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a
+                            class="purchase-button"
+                            href="{% url 'core:login' %}?next={{ request.path|urlencode }}"
+                        >
+                            Log in to continue <span>→</span>
+                        </a>
+
+                    {% endif %}
+
+                    <!-- DISCOUNT MANAGEMENT -->
+                    {% if user.is_authenticated %}
+                        {% if user.is_superuser or user.role == "SUPERUSER" or user == course.trainer %}
+
+                            <a
+                                class="sidebar-discount-link"
+                                href="{% url 'core:course_discount_edit' course.slug %}"
+                            >
+                                ✦ Manage course discount
+                            </a>
+
+                        {% endif %}
+                    {% endif %}
+
+                    <div class="purchase-divider"></div>
+
+                    <h3>What you'll get</h3>
+
+                    <ul class="course-benefits">
+                        <li><span>✓</span> Lesson-by-lesson progress</li>
+                        <li><span>✓</span> Resume learning anytime</li>
+                        <li><span>✓</span> Protected course viewer</li>
+                        <li><span>✓</span> Video, PDF and text lessons</li>
+                        <li><span>✓</span> Preview lessons before enrolling</li>
+                        <li><span>✓</span> Certificate when eligible</li>
+                    </ul>
+
+                    <div class="secure-note">
+                        <span>🔒</span>
+                        Secure learning experience
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

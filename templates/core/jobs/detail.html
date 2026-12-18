@@ -1,0 +1,953 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}{{ job.title }} | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --jd-primary: #123B78;
+        --jd-dark: #0B2C5B;
+        --jd-blue: #0876C9;
+        --jd-orange: #FF8500;
+        --jd-light: #EAF2FC;
+        --jd-bg: #F5F7FB;
+        --jd-text: #253449;
+        --jd-muted: #718096;
+        --jd-border: #E3EAF2;
+        --jd-green: #08784F;
+    }
+
+    .job-detail-page,
+    .job-detail-page * {
+        box-sizing: border-box;
+    }
+
+    .job-detail-page {
+        background: var(--jd-bg);
+        color: var(--jd-text);
+        min-height: 100vh;
+        padding: 30px 0 60px;
+        font-family: Inter, -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", Arial, sans-serif;
+    }
+
+    .jd-container {
+        width: min(1160px, calc(100% - 40px));
+        margin: auto;
+    }
+
+    .jd-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 20px;
+        color: var(--jd-muted);
+        font-size: 12px;
+    }
+
+    .jd-breadcrumb a {
+        color: var(--jd-blue);
+        text-decoration: none;
+        font-weight: 650;
+    }
+
+    .jd-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .jd-breadcrumb span {
+        color: #A0AAB8;
+    }
+
+    /* JOB HEADER */
+
+    .jd-header {
+        position: relative;
+        overflow: hidden;
+        padding: 30px;
+        margin-bottom: 23px;
+        background: #fff;
+        border: 1px solid var(--jd-border);
+        border-radius: 17px;
+        box-shadow: 0 5px 22px rgba(18,59,120,.05);
+    }
+
+    .jd-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+            90deg,
+            var(--jd-primary),
+            var(--jd-blue),
+            var(--jd-orange)
+        );
+    }
+
+    .jd-header-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 25px;
+    }
+
+    .jd-company-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        min-width: 0;
+    }
+
+    .jd-company-avatar {
+        width: 68px;
+        height: 68px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #EAF2FC, #D8E8FA);
+        border: 1px solid #D7E5F5;
+        color: var(--jd-primary);
+        font-size: 27px;
+        font-weight: 850;
+    }
+
+    .jd-company-name {
+        margin: 0 0 5px;
+        color: var(--jd-blue);
+        font-size: 14px;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .jd-company-name:hover {
+        text-decoration: underline;
+    }
+
+    .jd-title {
+        margin: 0 0 12px;
+        color: var(--jd-dark);
+        font-size: clamp(23px, 3vw, 31px);
+        line-height: 1.3;
+        font-weight: 850;
+        letter-spacing: -.7px;
+        overflow-wrap: anywhere;
+    }
+
+    .jd-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px 17px;
+        color: var(--jd-muted);
+        font-size: 12px;
+    }
+
+    .jd-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .jd-header-badge {
+        padding: 7px 12px;
+        border-radius: 30px;
+        background: var(--jd-light);
+        color: var(--jd-primary);
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    /* LAYOUT */
+
+    .jd-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 310px;
+        align-items: start;
+        gap: 23px;
+    }
+
+    .jd-main-column {
+        display: grid;
+        gap: 17px;
+        min-width: 0;
+    }
+
+    .jd-card {
+        padding: 25px;
+        background: #fff;
+        border: 1px solid var(--jd-border);
+        border-radius: 15px;
+        box-shadow: 0 4px 17px rgba(18,59,120,.035);
+    }
+
+    .jd-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 0 0 19px;
+        color: var(--jd-primary);
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .jd-section-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--jd-light);
+        color: var(--jd-blue);
+        font-size: 15px;
+    }
+
+    .jd-section-content {
+        color: #58677B;
+        font-size: 13px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
+
+    .jd-section-content p {
+        margin: 0 0 12px;
+    }
+
+    .jd-section-content p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* JOB OVERVIEW */
+
+    .jd-overview-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .jd-overview-item {
+        padding: 14px;
+        border: 1px solid #E9EEF5;
+        border-radius: 11px;
+        background: #FAFBFD;
+    }
+
+    .jd-overview-label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--jd-muted);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+    }
+
+    .jd-overview-value {
+        color: var(--jd-primary);
+        font-size: 13px;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    /* SIDEBAR */
+
+    .jd-sidebar {
+        position: sticky;
+        top: 95px;
+        display: grid;
+        gap: 16px;
+    }
+
+    .jd-apply-card {
+        padding: 23px;
+        border: 1px solid var(--jd-border);
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 5px 22px rgba(18,59,120,.06);
+    }
+
+    .jd-apply-card h3 {
+        margin: 0 0 7px;
+        color: var(--jd-primary);
+        font-size: 17px;
+        font-weight: 850;
+    }
+
+    .jd-apply-card > p {
+        margin: 0 0 19px;
+        color: var(--jd-muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .jd-salary-box {
+        padding: 14px;
+        margin-bottom: 17px;
+        border: 1px solid #DCE9F8;
+        border-radius: 11px;
+        background: #F2F7FD;
+    }
+
+    .jd-salary-label {
+        margin-bottom: 5px;
+        color: var(--jd-muted);
+        font-size: 10px;
+        font-weight: 750;
+        text-transform: uppercase;
+    }
+
+    .jd-salary-value {
+        color: var(--jd-primary);
+        font-size: 16px;
+        font-weight: 850;
+        overflow-wrap: anywhere;
+    }
+
+    .jd-apply-button {
+        width: 100%;
+        min-height: 46px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 16px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--jd-primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .jd-apply-button:hover {
+        background: var(--jd-dark);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .jd-applied-message {
+        padding: 13px;
+        border: 1px solid #CDEDDD;
+        border-radius: 10px;
+        background: #E8F7F0;
+        color: var(--jd-green);
+        font-size: 12px;
+        font-weight: 750;
+        line-height: 1.6;
+    }
+
+    .jd-login-note {
+        margin-top: 14px;
+        color: var(--jd-muted);
+        font-size: 11px;
+        text-align: center;
+    }
+
+    .jd-login-note a {
+        color: var(--jd-blue);
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .jd-login-note a:hover {
+        text-decoration: underline;
+    }
+
+    .jd-deadline {
+        padding: 13px;
+        margin-top: 15px;
+        border-radius: 10px;
+        background: #FFF6E9;
+        color: #96600C;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* SIDEBAR INFORMATION */
+
+    .jd-info-card {
+        padding: 20px;
+        border: 1px solid var(--jd-border);
+        border-radius: 14px;
+        background: #fff;
+    }
+
+    .jd-info-card h3 {
+        margin: 0 0 15px;
+        color: var(--jd-primary);
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .jd-info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid #EDF0F5;
+        font-size: 11px;
+    }
+
+    .jd-info-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .jd-info-label {
+        color: var(--jd-muted);
+    }
+
+    .jd-info-value {
+        color: var(--jd-primary);
+        font-weight: 750;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .jd-company-link {
+        display: block;
+        margin-top: 13px;
+        color: var(--jd-blue);
+        font-size: 12px;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .jd-company-link:hover {
+        text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+        .jd-layout {
+            grid-template-columns: minmax(0, 1fr) 270px;
+            gap: 15px;
+        }
+
+        .jd-card {
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .job-detail-page {
+            padding-top: 20px;
+        }
+
+        .jd-container {
+            width: calc(100% - 28px);
+        }
+
+        .jd-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .jd-sidebar {
+            position: static;
+            grid-row: 1;
+        }
+
+        .jd-header {
+            padding: 23px 18px;
+        }
+
+        .jd-header-main {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .jd-company-avatar {
+            width: 55px;
+            height: 55px;
+            font-size: 22px;
+        }
+
+        .jd-header-badge {
+            align-self: flex-start;
+        }
+
+        .jd-overview-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .jd-company-info {
+            gap: 11px;
+        }
+
+        .jd-title {
+            font-size: 22px;
+        }
+
+        .jd-meta {
+            gap: 8px 12px;
+        }
+
+        .jd-card {
+            padding: 18px;
+        }
+
+        .jd-overview-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="job-detail-page">
+
+    <div class="jd-container">
+
+        <!-- BREADCRUMB -->
+
+        <nav class="jd-breadcrumb" aria-label="Breadcrumb">
+
+            <a href="{% url 'core:job_list' %}">Find Jobs</a>
+
+            <span>›</span>
+
+            <span>{{ job.title }}</span>
+
+        </nav>
+
+
+        <!-- JOB HEADER -->
+
+        <section class="jd-header">
+
+            <div class="jd-header-main">
+
+                <div class="jd-company-info">
+
+                    <div class="jd-company-avatar">
+                        {{ job.company.name|first|upper }}
+                    </div>
+
+                    <div>
+
+                        <a class="jd-company-name"
+                           href="{% url 'core:company_detail' job.company.slug %}">
+                            {{ job.company.name }}
+                        </a>
+
+                        <h1 class="jd-title">
+                            {{ job.title }}
+                        </h1>
+
+                        <div class="jd-meta">
+
+                            <span class="jd-meta-item">
+                                📍 {{ job.location }}
+                            </span>
+
+                            <span class="jd-meta-item">
+                                💼 {{ job.get_employment_type_display }}
+                            </span>
+
+                            <span class="jd-meta-item">
+                                🏢 {{ job.get_work_mode_display }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span class="jd-header-badge">
+                    RBiteZone Opportunity
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN LAYOUT -->
+
+        <div class="jd-layout">
+
+
+            <!-- LEFT CONTENT -->
+
+            <div class="jd-main-column">
+
+
+                <!-- JOB OVERVIEW -->
+
+                <section class="jd-card">
+
+                    <h2 class="jd-section-heading">
+                        <span class="jd-section-icon">▦</span>
+                        Job Overview
+                    </h2>
+
+                    <div class="jd-overview-grid">
+
+                        <div class="jd-overview-item">
+
+                            <span class="jd-overview-label">
+                                Employment Type
+                            </span>
+
+                            <span class="jd-overview-value">
+                                {{ job.get_employment_type_display }}
+                            </span>
+
+                        </div>
+
+                        <div class="jd-overview-item">
+
+                            <span class="jd-overview-label">
+                                Work Mode
+                            </span>
+
+                            <span class="jd-overview-value">
+                                {{ job.get_work_mode_display }}
+                            </span>
+
+                        </div>
+
+                        <div class="jd-overview-item">
+
+                            <span class="jd-overview-label">
+                                Location
+                            </span>
+
+                            <span class="jd-overview-value">
+                                {{ job.location }}
+                            </span>
+
+                        </div>
+
+                        <div class="jd-overview-item">
+
+                            <span class="jd-overview-label">
+                                Application Deadline
+                            </span>
+
+                            <span class="jd-overview-value">
+                                {% if job.application_deadline %}
+                                    {{ job.application_deadline|date:"M d, Y" }}
+                                {% else %}
+                                    Not specified
+                                {% endif %}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- JOB DESCRIPTION -->
+
+                <section class="jd-card">
+
+                    <h2 class="jd-section-heading">
+                        <span class="jd-section-icon">▤</span>
+                        About the Job
+                    </h2>
+
+                    <div class="jd-section-content">
+                        {{ job.description|linebreaks }}
+                    </div>
+
+                </section>
+
+
+                <!-- RESPONSIBILITIES -->
+
+                {% if job.responsibilities %}
+
+                    <section class="jd-card">
+
+                        <h2 class="jd-section-heading">
+                            <span class="jd-section-icon">✓</span>
+                            Key Responsibilities
+                        </h2>
+
+                        <div class="jd-section-content">
+                            {{ job.responsibilities|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- REQUIREMENTS -->
+
+                {% if job.requirements %}
+
+                    <section class="jd-card">
+
+                        <h2 class="jd-section-heading">
+                            <span class="jd-section-icon">☑</span>
+                            Requirements
+                        </h2>
+
+                        <div class="jd-section-content">
+                            {{ job.requirements|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- QUALIFICATIONS -->
+
+                {% if job.qualifications %}
+
+                    <section class="jd-card">
+
+                        <h2 class="jd-section-heading">
+                            <span class="jd-section-icon">🎓</span>
+                            Qualifications
+                        </h2>
+
+                        <div class="jd-section-content">
+                            {{ job.qualifications|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+                <!-- SKILLS -->
+
+                {% if job.skills_required %}
+
+                    <section class="jd-card">
+
+                        <h2 class="jd-section-heading">
+                            <span class="jd-section-icon">✦</span>
+                            Required Skills
+                        </h2>
+
+                        <div class="jd-section-content">
+                            {{ job.skills_required|linebreaks }}
+                        </div>
+
+                    </section>
+
+                {% endif %}
+
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+
+            <aside class="jd-sidebar">
+
+
+                <!-- APPLY CARD -->
+
+                <section class="jd-apply-card">
+
+                    <h3>Interested in this role?</h3>
+
+                    <p>
+                        Take the next step in your career.
+                        Submit your application through RBiteZone.
+                    </p>
+
+
+                    {% if job.salary_min or job.salary_max %}
+
+                        <div class="jd-salary-box">
+
+                            <div class="jd-salary-label">
+                                Salary Range
+                            </div>
+
+                            <div class="jd-salary-value">
+
+                                {{ job.salary_currency }}
+
+                                {{ job.salary_min|default:"Not specified" }}
+
+                                –
+
+                                {{ job.salary_max|default:"Not specified" }}
+
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if user.is_authenticated %}
+
+                        {% if already_applied %}
+
+                            <div class="jd-applied-message">
+                                ✓ You have already applied for this job.
+                            </div>
+
+                        {% elif user.role == "PROFESSIONAL" or user.role == "RECRUITER" %}
+
+                            <a class="jd-apply-button"
+                               href="{% url 'core:job_apply' job.slug %}">
+                                Apply Now →
+                            </a>
+
+                        {% else %}
+
+                            <div class="jd-applied-message">
+                                Your account role does not have permission
+                                to apply for this job.
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a class="jd-apply-button"
+                           href="{% url 'core:login' %}?next={{ request.path|urlencode }}">
+                            Sign In to Apply →
+                        </a>
+
+                        <div class="jd-login-note">
+                            Don't have an account?
+                            <a href="{% url 'core:login' %}">
+                                Sign in to continue
+                            </a>
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if job.application_deadline %}
+
+                        <div class="jd-deadline">
+                            <strong>Application deadline</strong><br>
+                            {{ job.application_deadline|date:"F d, Y" }}
+                        </div>
+
+                    {% endif %}
+
+                </section>
+
+
+                <!-- JOB INFORMATION -->
+
+                <section class="jd-info-card">
+
+                    <h3>Job Information</h3>
+
+                    <div class="jd-info-row">
+
+                        <span class="jd-info-label">
+                            Job Type
+                        </span>
+
+                        <span class="jd-info-value">
+                            {{ job.get_employment_type_display }}
+                        </span>
+
+                    </div>
+
+                    <div class="jd-info-row">
+
+                        <span class="jd-info-label">
+                            Work Mode
+                        </span>
+
+                        <span class="jd-info-value">
+                            {{ job.get_work_mode_display }}
+                        </span>
+
+                    </div>
+
+                    <div class="jd-info-row">
+
+                        <span class="jd-info-label">
+                            Location
+                        </span>
+
+                        <span class="jd-info-value">
+                            {{ job.location }}
+                        </span>
+
+                    </div>
+
+                    <div class="jd-info-row">
+
+                        <span class="jd-info-label">
+                            Salary
+                        </span>
+
+                        <span class="jd-info-value">
+
+                            {% if job.salary_min or job.salary_max %}
+
+                                {{ job.salary_currency }}
+                                {{ job.salary_min|default:"—" }}
+                                –
+                                {{ job.salary_max|default:"—" }}
+
+                            {% else %}
+
+                                Not disclosed
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    {% if job.application_deadline %}
+
+                        <div class="jd-info-row">
+
+                            <span class="jd-info-label">
+                                Deadline
+                            </span>
+
+                            <span class="jd-info-value">
+                                {{ job.application_deadline|date:"M d, Y" }}
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                    <a class="jd-company-link"
+                       href="{% url 'core:company_detail' job.company.slug %}">
+                        View {{ job.company.name }} →
+                    </a>
+
+                </section>
+
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

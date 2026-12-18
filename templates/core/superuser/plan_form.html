@@ -1,0 +1,33 @@
+
+{% extends "core/base.html" %}
+{% block title %}{{ heading }} | RBiteZone{% endblock %}
+
+{% block content %}
+<div class="platform-admin">
+    <section class="admin-panel admin-form-panel">
+        <h1>{{ heading }}</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="admin-form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <span class="admin-form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button class="admin-primary" type="submit">Save Plan</button>
+            <a href="{% url 'core:platform_plans' %}" class="admin-cancel">
+                Cancel
+            </a>
+        </form>
+    </section>
+</div>
+{% endblock %}

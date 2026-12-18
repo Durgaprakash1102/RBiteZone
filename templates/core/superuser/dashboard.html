@@ -1,0 +1,958 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Platform Administration | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+/* =====================================================
+   RBITEZONE — SUPERUSER CONTROL CENTER
+===================================================== */
+
+.platform-admin,
+.platform-admin * {
+    box-sizing: border-box;
+}
+
+.platform-admin {
+    --navy: #123B78;
+    --blue: #0876C9;
+    --orange: #FF8500;
+    --orange-dark: #E87500;
+    --bg: #F4F7FC;
+    --white: #FFFFFF;
+    --text: #25344A;
+    --muted: #78869B;
+    --border: #E7ECF3;
+    --green: #119968;
+    --red: #D94B4B;
+
+    width: 100%;
+    max-width: 1350px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--text);
+    overflow: hidden;
+}
+
+.platform-admin h1,
+.platform-admin h2,
+.platform-admin h3,
+.platform-admin p,
+.platform-admin strong,
+.platform-admin small {
+    overflow-wrap: anywhere;
+}
+
+/* HEADER */
+
+.admin-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    padding: 28px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 17px;
+    color: #fff;
+    background: linear-gradient(120deg, #102F63, #15569A 65%, #0876C9);
+    box-shadow: 0 12px 28px rgba(18, 59, 120, .13);
+}
+
+.admin-header::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -115px;
+    right: -65px;
+    border: 35px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.admin-header-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.admin-header span {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #FFD27B;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.admin-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+.admin-header p {
+    margin: 8px 0 0;
+    color: rgba(255,255,255,.78);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.admin-primary {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 17px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px;
+    color: #fff;
+    background: var(--orange);
+    box-shadow: 0 5px 14px rgba(0,0,0,.12);
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.admin-primary:hover {
+    color: #fff;
+    background: var(--orange-dark);
+    transform: translateY(-2px);
+}
+
+/* SECTION INTRO */
+
+.admin-section-intro {
+    margin: 24px 0 13px;
+}
+
+.admin-section-intro h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.admin-section-intro p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* STATISTICS */
+
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.admin-stat {
+    position: relative;
+    min-width: 0;
+    padding: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25,45,75,.035);
+    transition: .2s ease;
+}
+
+.admin-stat:hover {
+    border-color: #C9DDEF;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(25,45,75,.07);
+}
+
+.admin-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-stat-top span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.admin-stat-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--blue);
+    background: #EAF4FC;
+    font-size: 13px;
+}
+
+.admin-stat strong {
+    display: block;
+    margin: 13px 0 5px;
+    color: var(--navy);
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+.admin-stat small {
+    display: block;
+    color: #97A2B2;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.admin-stat:nth-child(2) .admin-stat-icon {
+    color: #D97706;
+    background: #FFF4DF;
+}
+
+.admin-stat:nth-child(3) .admin-stat-icon {
+    color: #15976C;
+    background: #E7F8F0;
+}
+
+.admin-stat:nth-child(4) .admin-stat-icon {
+    color: #7655CF;
+    background: #F0ECFF;
+}
+
+.admin-stat:nth-child(5) .admin-stat-icon {
+    color: #0876C9;
+    background: #EAF4FC;
+}
+
+.admin-stat:nth-child(6) .admin-stat-icon {
+    color: #15976C;
+    background: #E7F8F0;
+}
+
+.admin-stat:nth-child(7) .admin-stat-icon {
+    color: #D97706;
+    background: #FFF4DF;
+}
+
+.admin-stat:nth-child(8) {
+    border-top: 3px solid var(--orange);
+}
+
+.admin-stat:nth-child(8) .admin-stat-icon {
+    color: var(--orange-dark);
+    background: #FFF1DF;
+}
+
+/* PANELS */
+
+.admin-panel {
+    min-width: 0;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25,45,75,.035);
+}
+
+.admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.admin-panel-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.admin-panel-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* MANAGEMENT MODULES */
+
+.admin-module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admin-module-grid a {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #E9EEF5;
+    border-radius: 11px;
+    color: var(--text);
+    background: #fff;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.admin-module-grid a:hover {
+    border-color: #B8D3EC;
+    background: #F7FAFE;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 17px rgba(18,59,120,.055);
+}
+
+.admin-module-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 37px;
+    height: 37px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--blue);
+    background: #EAF4FC;
+    font-size: 14px;
+}
+
+.admin-module-grid a:nth-child(3n + 2) .admin-module-icon {
+    color: #15976C;
+    background: #E7F8F0;
+}
+
+.admin-module-grid a:nth-child(3n) .admin-module-icon {
+    color: var(--orange-dark);
+    background: #FFF1DF;
+}
+
+.admin-module-content {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-module-grid strong {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.admin-module-grid span {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* TWO COLUMN PANELS */
+
+.admin-two-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 18px;
+}
+
+.admin-two-columns .admin-panel {
+    margin-bottom: 0;
+}
+
+/* RECENT LISTS */
+
+.admin-list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #EDF0F5;
+}
+
+.admin-list-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.admin-list-row:first-of-type {
+    padding-top: 2px;
+}
+
+.admin-list-main {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.admin-list-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--blue);
+    background: #EDF5FC;
+    font-size: 11px;
+}
+
+.admin-list-row strong {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.admin-list-row small {
+    display: block;
+    margin-top: 4px;
+    color: #8995A8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.admin-list-row > span {
+    flex-shrink: 0;
+    color: #8995A8;
+    font-size: 10px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.admin-empty {
+    padding: 18px 10px;
+    border-radius: 9px;
+    color: var(--muted);
+    background: #F7F9FC;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* AUDIT LOG */
+
+.admin-audit-panel {
+    border-top: 3px solid var(--orange);
+}
+
+.admin-audit-panel .admin-list-icon {
+    color: var(--orange-dark);
+    background: #FFF1DF;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    .platform-admin {
+        padding: 20px;
+    }
+
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-module-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .platform-admin {
+        padding: 13px;
+    }
+
+    .admin-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .admin-primary {
+        width: 100%;
+    }
+
+    .admin-two-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-panel {
+        padding: 15px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+    .platform-admin {
+        padding: 9px;
+    }
+
+    .admin-header {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .admin-header h1 {
+        font-size: 23px;
+    }
+
+    .admin-header p {
+        font-size: 11px;
+    }
+
+    .admin-stat-grid {
+        gap: 9px;
+    }
+
+    .admin-stat {
+        padding: 12px;
+    }
+
+    .admin-stat-top {
+        align-items: flex-start;
+    }
+
+    .admin-stat-top span {
+        font-size: 10px;
+    }
+
+    .admin-stat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .admin-stat strong {
+        font-size: 22px;
+    }
+
+    .admin-stat small {
+        font-size: 9px;
+    }
+
+    .admin-module-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-module-grid a {
+        padding: 13px;
+    }
+
+    .admin-list-row {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .admin-list-row > span {
+        max-width: 115px;
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 340px) {
+    .admin-stat {
+        padding: 9px;
+    }
+
+    .admin-stat strong {
+        font-size: 19px;
+    }
+
+    .admin-list-row > span {
+        max-width: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .platform-admin *,
+    .platform-admin *::before,
+    .platform-admin *::after {
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="platform-admin">
+
+    <!-- HEADER -->
+    <div class="admin-header">
+        <div class="admin-header-content">
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                RBITEZONE PLATFORM OPERATIONS
+            </span>
+
+            <h1>Superuser Dashboard</h1>
+
+            <p>
+                Manage users, jobs, companies, courses,
+                subscriptions and revenue from one place.
+            </p>
+        </div>
+
+        <a href="{% url 'core:admin_create_trainer' %}"
+           class="admin-primary">
+            <i class="fa-solid fa-user-plus"></i>
+            Create Trainer
+        </a>
+    </div>
+
+    <!-- PLATFORM STATISTICS -->
+    <div class="admin-section-intro">
+        <h2>Platform at a glance</h2>
+        <p>Overview of your platform's key activities and records.</p>
+    </div>
+
+    <div class="admin-stat-grid">
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Total Users</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+            <strong>{{ total_users }}</strong>
+            <small>{{ active_users }} active</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Pending Approvals</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-user-clock"></i>
+                </div>
+            </div>
+            <strong>{{ pending_approval }}</strong>
+            <small>Accounts awaiting approval</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Companies</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+            </div>
+            <strong>{{ total_companies }}</strong>
+            <small>{{ unverified_companies }} unverified</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Published Jobs</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+            </div>
+            <strong>{{ published_jobs }}</strong>
+            <small>{{ total_jobs }} total jobs</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Applications</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+            </div>
+            <strong>{{ total_applications }}</strong>
+            <small>All job applications</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Courses</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+            </div>
+            <strong>{{ total_courses }}</strong>
+            <small>{{ published_courses }} published</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Enrollments</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+            </div>
+            <strong>{{ total_enrollments }}</strong>
+            <small>Course enrollments</small>
+        </div>
+
+        <div class="admin-stat">
+            <div class="admin-stat-top">
+                <span>Total Recorded Revenue</span>
+                <div class="admin-stat-icon">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+            </div>
+            <strong>₹{{ total_revenue|floatformat:2 }}</strong>
+            <small>Across recorded payment categories</small>
+        </div>
+
+    </div>
+
+    <!-- PLATFORM MANAGEMENT -->
+    <section class="admin-panel">
+
+        <div class="admin-panel-heading">
+            <div>
+                <h2>Platform Management</h2>
+                <p>Access administration modules and manage platform operations.</p>
+            </div>
+        </div>
+
+        <div class="admin-module-grid">
+
+            <a href="{% url 'core:platform_users' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>User Management</strong>
+                    <span>Approve, search and suspend accounts</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:company_moderation' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-building-shield"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Company Moderation</strong>
+                    <span>Verify and suspend companies</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:platform_jobs' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Job Moderation</strong>
+                    <span>Publish, unpublish and close jobs</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:platform_courses' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Course Moderation</strong>
+                    <span>Review and manage courses</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:platform_payments' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Payments</strong>
+                    <span>Monitor company, Premium and course payments</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:platform_subscriptions' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Subscriptions</strong>
+                    <span>Review active and expired subscriptions</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:platform_plans' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Plan Management</strong>
+                    <span>Configure recruiter and Premium plans</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:external_jobs_management' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-globe"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>External Jobs</strong>
+                    <span>Manage external job sources</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:admin_create_trainer' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Trainer Management</strong>
+                    <span>Create trainer accounts</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:platform_audit_logs' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Audit Logs</strong>
+                    <span>Review platform administrator actions</span>
+                </div>
+            </a>
+
+            <a href="{% url 'core:analytics' %}">
+                <div class="admin-module-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div class="admin-module-content">
+                    <strong>Platform Analytics</strong>
+                    <span>View platform analytics and charts</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="admin-two-columns">
+
+        <section class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-user-plus"
+                           style="color:var(--blue);margin-right:7px"></i>
+                        Recent Registrations
+                    </h2>
+                    <p>Latest accounts registered on RBiteZone.</p>
+                </div>
+            </div>
+
+            {% for item in recent_users %}
+                <div class="admin-list-row">
+                    <div class="admin-list-main">
+                        <div class="admin-list-icon">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <strong>
+                                {{ item.get_full_name|default:item.username }}
+                            </strong>
+                            <small>
+                                {{ item.email }} · {{ item.get_role_display }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <span>{{ item.created_at|date:"d M Y" }}</span>
+                </div>
+            {% empty %}
+                <div class="admin-empty">
+                    <i class="fa-solid fa-users"></i>
+                    <p>No registrations yet.</p>
+                </div>
+            {% endfor %}
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-briefcase"
+                           style="color:var(--orange);margin-right:7px"></i>
+                        Recent Jobs
+                    </h2>
+                    <p>Recently added job opportunities.</p>
+                </div>
+            </div>
+
+            {% for job in recent_jobs %}
+                <div class="admin-list-row">
+                    <div class="admin-list-main">
+                        <div class="admin-list-icon">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <strong>{{ job.title }}</strong>
+                            <small>{{ job.company.name }}</small>
+                        </div>
+                    </div>
+
+                    <span>{{ job.get_status_display }}</span>
+                </div>
+            {% empty %}
+                <div class="admin-empty">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <p>No jobs yet.</p>
+                </div>
+            {% endfor %}
+        </section>
+
+    </div>
+
+    <!-- ADMINISTRATOR ACTIVITY -->
+    <section class="admin-panel admin-audit-panel">
+
+        <div class="admin-panel-heading">
+            <div>
+                <h2>
+                    <i class="fa-solid fa-clock-rotate-left"
+                       style="color:var(--orange);margin-right:7px"></i>
+                    Recent Administrator Activity
+                </h2>
+                <p>Review recent actions performed by platform administrators.</p>
+            </div>
+        </div>
+
+        {% for log in recent_audit_logs %}
+            <div class="admin-list-row">
+                <div class="admin-list-main">
+                    <div class="admin-list-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <strong>{{ log.action }}</strong>
+                        <small>{{ log.description }}</small>
+                    </div>
+                </div>
+
+                <span>
+                    {{ log.actor.username|default:"System" }}
+                    · {{ log.created_at|date:"d M Y H:i" }}
+                </span>
+            </div>
+        {% empty %}
+            <div class="admin-empty">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <p>No administrator activity recorded yet.</p>
+            </div>
+        {% endfor %}
+
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+
+{% extends "core/base.html" %}
+{% block content %}
+<div class="page-container">
+  <h1>{{ company.name }} — Members</h1>
+  <p><a href="{% url 'core:company_invite_member' company.slug %}">Invite member</a></p>
+  {% for membership in memberships %}
+    <article class="card">
+      <h3>{{ membership.user.get_full_name|default:membership.user.username }}</h3>
+      <p>{{ membership.user.email }} · {{ membership.get_role_display }}</p>
+      <p>
+        Jobs: {{ membership.can_manage_jobs|yesno:"Yes,No" }} |
+        Billing: {{ membership.can_manage_billing|yesno:"Yes,No" }}
+      </p>
+      {% if membership.user_id != user.id %}
+        <form method="post" action="{% url 'core:company_remove_member' company.slug membership.id %}">
+          {% csrf_token %}
+          <button type="submit">Remove member</button>
+        </form>
+      {% endif %}
+    </article>
+  {% empty %}
+    <p>No members found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

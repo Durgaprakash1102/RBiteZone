@@ -1,0 +1,554 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Notifications | RBiteZone{% endblock %}
+
+{% block content %}
+<div class="rb-notifications-page">
+
+    <!-- PAGE HEADER -->
+    <section class="notification-hero">
+        <div>
+            <span class="notification-eyebrow">YOUR ACTIVITY CENTER</span>
+            <h1>Notifications</h1>
+            <p>
+                Stay updated with your professional network
+                and the latest activity on RBiteZone.
+            </p>
+        </div>
+
+        <div class="notification-hero-icon">
+            <span>♧</span>
+            <small>UPDATES</small>
+        </div>
+    </section>
+
+    <!-- NOTIFICATIONS PANEL -->
+    <section class="notification-panel">
+
+        <div class="notification-panel-header">
+            <div>
+                <span class="section-kicker">YOUR UPDATES</span>
+                <h2>Recent activity</h2>
+                <p>All your notifications in one place.</p>
+            </div>
+
+            <form method="post" class="mark-read-form">
+                {% csrf_token %}
+                <button type="submit" class="mark-read-btn">
+                    <span>✓</span> Mark all as read
+                </button>
+            </form>
+        </div>
+
+        <div class="notification-list">
+
+            {% for notification in notifications %}
+                <article class="notification-item
+                    {% if not notification.is_read %}notification-unread{% endif %}">
+
+                    <div class="notification-avatar">
+                        {{ notification.actor.get_full_name|default:notification.actor.username|first|upper }}
+                    </div>
+
+                    <div class="notification-content">
+                        <div class="notification-message">
+                            <strong>
+                                {{ notification.actor.get_full_name|default:notification.actor.username }}
+                            </strong>
+                            <p>{{ notification.message }}</p>
+                        </div>
+
+                        <div class="notification-meta">
+                            <span class="notification-time">
+                                <span>◷</span>
+                                {{ notification.created_at|date:"M d, Y · H:i" }}
+                            </span>
+
+                            {% if notification.post_id %}
+                                <a class="notification-action"
+                                   href="{% url 'core:feed_post_detail' notification.post_id %}">
+                                    View post <span>→</span>
+                                </a>
+                            {% elif notification.connection_request_id %}
+                                <a class="notification-action"
+                                   href="{% url 'core:network_home' %}">
+                                    View network <span>→</span>
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if not notification.is_read %}
+                        <div class="unread-indicator" title="Unread notification">
+                            <span></span>
+                            New
+                        </div>
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+                <div class="notification-empty">
+                    <div class="empty-icon">♧</div>
+                    <h3>You're all caught up!</h3>
+                    <p>
+                        You don't have any notifications yet.
+                        When someone interacts with you or your content,
+                        you'll see updates here.
+                    </p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- BOTTOM MESSAGE -->
+    <div class="notification-footer">
+        <span class="footer-icon">✦</span>
+        <div>
+            <strong>Stay connected with your professional community.</strong>
+            <p>Keep an eye on your RBiteZone activity and opportunities.</p>
+        </div>
+    </div>
+
+</div>
+
+<style>
+.rb-notifications-page {
+    --rn-navy: #123B78;
+    --rn-blue: #0876C9;
+    --rn-orange: #FF8500;
+    --rn-text: #25344A;
+    --rn-muted: #78869B;
+    --rn-border: #E7ECF3;
+
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 20px 40px;
+    color: var(--rn-text);
+}
+
+/* HERO */
+
+.notification-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 29px 32px;
+    border-radius: 17px;
+    background: linear-gradient(115deg, #123B78, #0876C9);
+    color: #fff;
+}
+
+.notification-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 115px;
+    top: -145px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 25px rgba(255,255,255,.035),
+                0 0 0 50px rgba(255,255,255,.025);
+}
+
+.notification-hero > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.notification-eyebrow,
+.section-kicker {
+    display: block;
+    color: #FFD17A;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+}
+
+.notification-hero h1 {
+    margin: 9px 0 7px;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.notification-hero p {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(255,255,255,.8);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.notification-hero-icon {
+    position: relative;
+    z-index: 1;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 17px;
+    background: rgba(255,255,255,.12);
+}
+
+.notification-hero-icon span {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.notification-hero-icon small {
+    margin-top: 7px;
+    color: #FFD17A;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* MAIN PANEL */
+
+.notification-panel {
+    margin-top: 22px;
+    overflow: hidden;
+    border: 1px solid var(--rn-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(20,54,95,.04);
+}
+
+.notification-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 21px 23px;
+    border-bottom: 1px solid var(--rn-border);
+}
+
+.section-kicker {
+    color: var(--rn-blue);
+    font-size: 9px;
+}
+
+.notification-panel-header h2 {
+    margin: 5px 0 4px;
+    color: var(--rn-navy);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.notification-panel-header p {
+    margin: 0;
+    color: var(--rn-muted);
+    font-size: 11px;
+}
+
+/* MARK AS READ */
+
+.mark-read-form {
+    margin: 0;
+}
+
+.mark-read-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #D9E6F5;
+    border-radius: 8px;
+    background: #F3F8FF;
+    color: var(--rn-blue);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.mark-read-btn:hover {
+    border-color: var(--rn-blue);
+    background: #E7F1FF;
+}
+
+.mark-read-btn span {
+    font-size: 14px;
+}
+
+/* NOTIFICATION ITEMS */
+
+.notification-list {
+    padding: 5px 22px;
+}
+
+.notification-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 19px 13px;
+    border-bottom: 1px solid #EEF1F5;
+    transition: background .2s;
+}
+
+.notification-item:last-child {
+    border-bottom: 0;
+}
+
+.notification-item:hover {
+    background: #FAFCFF;
+}
+
+.notification-item.notification-unread {
+    background: #F5F9FF;
+}
+
+.notification-item.notification-unread:hover {
+    background: #EDF5FF;
+}
+
+/* AVATAR */
+
+.notification-avatar {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #123B78, #1687D1);
+    box-shadow: 0 0 0 1px #DCE8F6;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+/* CONTENT */
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-message strong {
+    color: var(--rn-navy);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.notification-message p {
+    margin: 5px 0 9px;
+    color: #52647A;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.notification-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.notification-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #8C99AA;
+    font-size: 10px;
+}
+
+.notification-time span {
+    font-size: 14px;
+}
+
+.notification-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--rn-blue);
+    font-size: 10px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.notification-action:hover {
+    color: var(--rn-orange);
+}
+
+.notification-action span {
+    font-size: 15px;
+}
+
+/* UNREAD INDICATOR */
+
+.unread-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: #E8F2FF;
+    color: #0876C9;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .4px;
+    white-space: nowrap;
+}
+
+.unread-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rn-orange);
+}
+
+/* EMPTY STATE */
+
+.notification-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    background: #EDF5FF;
+    color: var(--rn-blue);
+    font-size: 30px;
+}
+
+.notification-empty h3 {
+    margin: 0 0 7px;
+    color: var(--rn-navy);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.notification-empty p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: var(--rn-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.notification-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 17px;
+    padding: 15px 18px;
+    border: 1px solid var(--rn-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.footer-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #FFF1DE;
+    color: var(--rn-orange);
+    font-size: 20px;
+}
+
+.notification-footer strong {
+    color: var(--rn-navy);
+    font-size: 11px;
+}
+
+.notification-footer p {
+    margin: 4px 0 0;
+    color: var(--rn-muted);
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .rb-notifications-page {
+        padding: 16px 12px 30px;
+    }
+
+    .notification-hero {
+        padding: 24px 20px;
+    }
+
+    .notification-hero h1 {
+        font-size: 27px;
+    }
+
+    .notification-hero-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .notification-hero-icon span {
+        font-size: 27px;
+    }
+
+    .notification-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .notification-list {
+        padding: 4px 10px;
+    }
+
+    .notification-item {
+        gap: 10px;
+        padding: 15px 8px;
+    }
+}
+
+@media (max-width: 430px) {
+    .notification-hero-icon {
+        display: none;
+    }
+
+    .notification-item {
+        flex-wrap: wrap;
+    }
+
+    .unread-indicator {
+        margin-left: 53px;
+    }
+
+    .notification-meta {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notification-footer {
+        align-items: flex-start;
+    }
+}
+</style>
+{% endblock %}

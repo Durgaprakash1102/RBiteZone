@@ -1,0 +1,405 @@
+
+{% load static %}
+
+<header class="site-header" id="siteHeader">
+
+    <!-- LEFT: LOGO AND SIDEBAR TOGGLE -->
+
+    <div class="header-left">
+
+        {% if user.is_authenticated %}
+
+            <button type="button"
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Open sidebar"
+                    aria-expanded="false"
+                    aria-controls="appSidebar">
+
+                ☰
+
+            </button>
+
+        {% endif %}
+
+        <a href="{% url 'core:home' %}" class="brand-logo">
+
+            <img
+                src="{% static 'core/images/rbitezone-logo.png' %}"
+                alt="RBiteZone Logo"
+                class="header-logo"
+            >
+
+        </a>
+
+    </div>
+
+
+    <!-- RIGHT: NAVIGATION -->
+
+    <div class="header-right">
+
+        {% if user.is_authenticated %}
+
+            <!-- AUTHENTICATED USER -->
+
+            <form method="post"
+                  action="{% url 'core:logout' %}"
+                  class="header-logout-form">
+
+                {% csrf_token %}
+
+                <button type="submit" class="logout-button">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 17l5-5-5-5"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                    </svg>
+
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button type="button"
+                    class="public-menu-toggle"
+                    id="publicMenuToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="publicNav">
+
+                ☰
+
+            </button>
+
+
+            <!-- PUBLIC NAVIGATION -->
+
+            <nav class="public-nav" id="publicNav">
+
+                <!-- HOME -->
+
+                <a href="{% url 'core:home' %}"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m3 10 9-7 9 7"/>
+                        <path d="M5 9v12h14V9"/>
+                        <path d="M9 21v-8h6v8"/>
+                    </svg>
+
+                    <span>Home</span>
+
+                </a>
+
+
+                <!-- PEOPLE -->
+
+                <a href="{% url 'core:people_directory' %}"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="9" cy="8" r="4"/>
+                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                        <path d="M16 4.5a4 4 0 0 1 0 7.5"/>
+                        <path d="M19 14a5 5 0 0 1 3 5v2"/>
+                    </svg>
+
+                    <span>People</span>
+
+                </a>
+
+
+                <!-- FIND JOBS -->
+
+                <a href="{% url 'core:job_list' %}"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="7" width="18" height="14" rx="2"/>
+                        <path d="M8 7V4h8v3"/>
+                        <path d="M3 12h18"/>
+                        <path d="M10 12v2h4v-2"/>
+                    </svg>
+
+                    <span>Find Jobs</span>
+
+                </a>
+
+
+                <!-- COMPANIES -->
+
+                <a href="{% url 'core:company_directory' %}"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <path d="M9 21V7h6v14"/>
+                        <path d="M6 7h.01M6 11h.01M6 15h.01"/>
+                        <path d="M18 7h.01M18 11h.01M18 15h.01"/>
+                    </svg>
+
+                    <span>Companies</span>
+
+                </a>
+
+
+                <!-- COURSES -->
+
+                <a href="{% url 'core:course_catalog' %}"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m2 8 10-5 10 5-10 5L2 8Z"/>
+                        <path d="M6 10v6c3 3 9 3 12 0v-6"/>
+                        <path d="M22 8v7"/>
+                    </svg>
+
+                    <span>Courses</span>
+
+                </a>
+
+
+                <!-- LOGIN -->
+
+                <a href="{% url 'core:login' %}"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <path d="m10 17 5-5-5-5"/>
+                        <path d="M15 12H3"/>
+                    </svg>
+
+                    <span>Login</span>
+
+                </a>
+
+
+                <!-- JOIN -->
+
+                <a href="{% url 'core:register_professional' %}"
+                   class="header-join-btn">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14"/>
+                        <path d="M5 12h14"/>
+                    </svg>
+
+                    <span>Join RBiteZone</span>
+
+                </a>
+
+            </nav>
+
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<style>
+
+/* =========================================
+   RBITEZONE HEADER NAVIGATION ICONS
+========================================= */
+
+.site-header .public-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(9px, 1.35vw, 19px);
+    white-space: nowrap;
+}
+
+.site-header .public-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: #123B78;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color .2s ease;
+}
+
+.site-header .public-nav .nav-link svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform .2s ease;
+}
+
+.site-header .public-nav .nav-link:hover {
+    color: #FF8500;
+}
+
+.site-header .public-nav .nav-link:hover svg {
+    transform: translateY(-2px);
+}
+
+
+/* JOIN BUTTON */
+
+.site-header .public-nav .header-join-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 11px 14px;
+
+    border-radius: 8px;
+    background: #FF8500;
+    color: #fff !important;
+
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: background .2s ease, transform .2s ease;
+}
+
+.site-header .public-nav .header-join-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.site-header .public-nav .header-join-btn:hover {
+    background: #E87500;
+    transform: translateY(-2px);
+}
+
+
+/* LOGOUT BUTTON ICON */
+
+.site-header .logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.site-header .logout-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================
+   TABLET NAVIGATION
+========================================= */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+
+    .site-header .public-nav {
+        gap: 9px;
+    }
+
+    .site-header .public-nav .nav-link {
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .site-header .public-nav .nav-link svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .site-header .public-nav .header-join-btn {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 600px) {
+
+    .site-header .public-nav {
+        display: none;
+
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+
+        width: 100%;
+        padding: 12px 15px;
+
+        background: #fff;
+        border-top: 1px solid #E8EDF4;
+        border-bottom: 1px solid #E8EDF4;
+
+        box-shadow: 0 8px 18px rgba(18,59,120,.10);
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+
+        white-space: normal;
+        z-index: 1200;
+    }
+
+    .site-header .public-nav.active {
+        display: flex;
+    }
+
+    .site-header .public-nav .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 7px;
+    }
+
+    .site-header .public-nav .nav-link svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .site-header .public-nav .nav-link:hover {
+        background: #FFF2E2;
+    }
+
+    .site-header .public-nav .header-join-btn {
+        width: 100%;
+        padding: 13px;
+        margin-top: 6px;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+}
+
+</style>

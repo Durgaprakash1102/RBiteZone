@@ -1,0 +1,671 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Company Verification | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+.company-moderation-page,
+.company-moderation-page * {
+    box-sizing: border-box;
+}
+
+.company-moderation-page {
+    --cm-navy: #123B78;
+    --cm-blue: #0876C9;
+    --cm-orange: #FF8500;
+    --cm-bg: #F4F7FC;
+    --cm-text: #25344A;
+    --cm-muted: #78869B;
+    --cm-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1250px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 24px 20px 35px;
+    color: var(--cm-text);
+}
+
+/* Header */
+
+.cm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.cm-heading {
+    min-width: 0;
+}
+
+.cm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: var(--cm-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.cm-heading h1 {
+    margin: 0 0 7px;
+    color: var(--cm-navy);
+    font-size: clamp(23px, 3vw, 31px);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.cm-heading p {
+    margin: 0;
+    color: var(--cm-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Intro card */
+
+.cm-info-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 19px;
+    margin-bottom: 20px;
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    border-radius: 13px;
+    color: #fff;
+    box-shadow: 0 7px 20px rgba(18, 59, 120, .12);
+}
+
+.cm-info-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,.15);
+    font-size: 20px;
+}
+
+.cm-info-card strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.cm-info-card p {
+    margin: 0;
+    color: rgba(255,255,255,.82);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Main panel */
+
+.cm-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--cm-border);
+    border-radius: 15px;
+    box-shadow: 0 5px 22px rgba(26, 52, 91, .045);
+}
+
+.cm-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--cm-border);
+}
+
+.cm-panel-header h2 {
+    margin: 0;
+    color: var(--cm-navy);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.cm-panel-header p {
+    margin: 4px 0 0;
+    color: var(--cm-muted);
+    font-size: 12px;
+}
+
+/* Table */
+
+.cm-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.cm-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cm-table th {
+    padding: 14px 17px;
+    background: #F7F9FD;
+    color: #718098;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--cm-border);
+}
+
+.cm-table td {
+    padding: 16px 17px;
+    color: var(--cm-text);
+    font-size: 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #EDF1F6;
+}
+
+.cm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cm-table tbody tr {
+    transition: background .2s ease;
+}
+
+.cm-table tbody tr:hover {
+    background: #FAFBFE;
+}
+
+/* Company name */
+
+.cm-company-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.cm-company-avatar {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #EAF2FF;
+    color: var(--cm-blue);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.cm-company-name strong {
+    display: block;
+    color: var(--cm-navy);
+    font-size: 12px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* Website and creator */
+
+.cm-website {
+    color: var(--cm-blue);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cm-website:hover {
+    color: var(--cm-orange);
+    text-decoration: underline;
+}
+
+.cm-created-by {
+    color: #53647B;
+    overflow-wrap: anywhere;
+}
+
+/* Status badges */
+
+.cm-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.cm-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.cm-verified {
+    color: #138451;
+    background: #E8F7EF;
+}
+
+.cm-pending {
+    color: #B87910;
+    background: #FFF5DF;
+}
+
+.cm-active {
+    color: #0876C9;
+    background: #EAF3FF;
+}
+
+.cm-suspended {
+    color: #C33D45;
+    background: #FFF0F0;
+}
+
+/* Action buttons */
+
+.cm-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 175px;
+}
+
+.cm-action-form {
+    margin: 0;
+}
+
+.cm-btn {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: var(--cm-blue);
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.cm-btn:hover {
+    background: var(--cm-navy);
+    transform: translateY(-1px);
+}
+
+.cm-btn-light {
+    color: #53647B;
+    background: #F1F4F8;
+    border-color: #E4E9F0;
+}
+
+.cm-btn-light:hover {
+    color: var(--cm-navy);
+    background: #E5ECF5;
+}
+
+.cm-btn-danger {
+    color: #C33D45;
+    background: #FFF0F0;
+    border-color: #FFDCDD;
+}
+
+.cm-btn-danger:hover {
+    color: #fff;
+    background: #C33D45;
+    border-color: #C33D45;
+}
+
+/* Empty state */
+
+.cm-empty {
+    padding: 48px 20px !important;
+    text-align: center;
+}
+
+.cm-empty-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 13px;
+    border-radius: 16px;
+    background: #EEF4FF;
+    color: var(--cm-blue);
+    font-size: 23px;
+}
+
+.cm-empty strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--cm-navy);
+    font-size: 14px;
+}
+
+.cm-empty span {
+    color: var(--cm-muted);
+    font-size: 12px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .company-moderation-page {
+        padding: 20px 16px 30px;
+    }
+
+    .cm-panel-header {
+        padding: 16px;
+    }
+
+    .cm-table th,
+    .cm-table td {
+        padding: 13px 14px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .company-moderation-page {
+        padding: 16px 12px 25px;
+    }
+
+    .cm-header {
+        margin-bottom: 17px;
+    }
+
+    .cm-heading h1 {
+        font-size: 23px;
+    }
+
+    .cm-heading p {
+        font-size: 12px;
+    }
+
+    .cm-info-card {
+        align-items: flex-start;
+        gap: 11px;
+        padding: 14px;
+        margin-bottom: 15px;
+    }
+
+    .cm-info-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        font-size: 17px;
+    }
+
+    .cm-info-card p {
+        font-size: 11px;
+    }
+
+    .cm-panel {
+        border-radius: 11px;
+    }
+
+    .cm-panel-header {
+        padding: 14px;
+    }
+
+    .cm-table {
+        min-width: 820px;
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+    .company-moderation-page {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .cm-heading h1 {
+        font-size: 21px;
+    }
+
+    .cm-info-card {
+        padding: 12px;
+    }
+
+    .cm-btn {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+}
+</style>
+
+<section class="company-moderation-page">
+
+    <!-- Page Header -->
+    <header class="cm-header">
+        <div class="cm-heading">
+            <span class="cm-eyebrow">
+                <i class="fas fa-shield-alt"></i>
+                Platform Administration
+            </span>
+
+            <h1>Company Verification &amp; Moderation</h1>
+
+            <p>
+                Review company accounts, verify business identities
+                and manage platform access.
+            </p>
+        </div>
+    </header>
+
+    <!-- Information Banner -->
+    <div class="cm-info-card">
+        <div class="cm-info-icon">
+            <i class="fas fa-building-shield"></i>
+        </div>
+
+        <div>
+            <strong>Company Trust &amp; Safety Center</strong>
+            <p>
+                Verify legitimate company accounts and manage access
+                to maintain a trusted professional network on RBiteZone.
+            </p>
+        </div>
+    </div>
+
+    <!-- Moderation Table -->
+    <div class="cm-panel">
+
+        <div class="cm-panel-header">
+            <div>
+                <h2>Registered Companies</h2>
+                <p>Review verification and account status for each company.</p>
+            </div>
+        </div>
+
+        <div class="cm-table-wrapper">
+            <table class="cm-table">
+
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Website</th>
+                        <th>Created By</th>
+                        <th>Verification</th>
+                        <th>Account Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for company in companies %}
+                    <tr>
+
+                        <td>
+                            <div class="cm-company-name">
+                                <div class="cm-company-avatar">
+                                    <i class="fas fa-building"></i>
+                                </div>
+
+                                <strong>{{ company.name }}</strong>
+                            </div>
+                        </td>
+
+                        <td>
+                            {% if company.website %}
+                                <a href="{{ company.website }}"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="cm-website">
+                                    Visit Website
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            {% else %}
+                                <span style="color:#9AA6B6;">—</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <span class="cm-created-by">
+                                {{ company.created_by }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if company.is_verified %}
+                                <span class="cm-status cm-verified">
+                                    Verified
+                                </span>
+                            {% else %}
+                                <span class="cm-status cm-pending">
+                                    Pending
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if company.is_active %}
+                                <span class="cm-status cm-active">
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="cm-status cm-suspended">
+                                    Suspended
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="cm-actions">
+
+                                {% if not company.is_verified %}
+                                    <form method="post"
+                                          class="cm-action-form"
+                                          action="{% url 'core:company_moderation_action' company.id %}">
+                                        {% csrf_token %}
+
+                                        <button name="action"
+                                                value="verify"
+                                                type="submit"
+                                                class="cm-btn">
+                                            <i class="fas fa-check"></i>
+                                            Verify
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post"
+                                          class="cm-action-form"
+                                          action="{% url 'core:company_moderation_action' company.id %}">
+                                        {% csrf_token %}
+
+                                        <button name="action"
+                                                value="unverify"
+                                                type="submit"
+                                                class="cm-btn cm-btn-light">
+                                            <i class="fas fa-undo"></i>
+                                            Revoke
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                                {% if company.is_active %}
+                                    <form method="post"
+                                          class="cm-action-form"
+                                          action="{% url 'core:company_moderation_action' company.id %}">
+                                        {% csrf_token %}
+
+                                        <button name="action"
+                                                value="suspend"
+                                                type="submit"
+                                                class="cm-btn cm-btn-danger"
+                                                onclick="return confirm('Are you sure you want to suspend this company?');">
+                                            <i class="fas fa-ban"></i>
+                                            Suspend
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post"
+                                          class="cm-action-form"
+                                          action="{% url 'core:company_moderation_action' company.id %}">
+                                        {% csrf_token %}
+
+                                        <button name="action"
+                                                value="restore"
+                                                type="submit"
+                                                class="cm-btn">
+                                            <i class="fas fa-redo"></i>
+                                            Restore
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="cm-empty">
+                            <div class="cm-empty-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+
+                            <strong>No companies found</strong>
+
+                            <span>
+                                Registered company accounts will appear here.
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,175 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}How It Works | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-how{--navy:#123B78;--dark:#092B55;--orange:#FF8500;--muted:#778399;--border:#E8EDF4;font-family:"Segoe UI",Arial,sans-serif;padding:35px 0;background:#fff}
+.rb-how *{box-sizing:border-box}
+.rb-how .container{width:min(1100px,calc(100% - 40px));margin:auto}
+.rb-how .hero{padding:30px;border-radius:13px;background:linear-gradient(110deg,#092B55,#15538D);color:#fff;margin-bottom:25px}
+.rb-how .eyebrow{color:#FFB65F;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.rb-how h1{font-size:clamp(28px,4vw,39px);line-height:1.2;margin:10px 0}
+.rb-how .hero p{font-size:13px;line-height:1.8;color:#D8E7F7;margin:0}
+.rb-how .heading{text-align:center;max-width:760px;margin:0 auto 24px}
+.rb-how .heading h2{color:var(--dark);font-size:clamp(24px,3vw,34px);margin:8px 0 10px}
+.rb-how .heading h2 span{color:var(--orange)}
+.rb-how p{color:var(--muted);font-size:12px;line-height:1.85;margin:0 0 10px}
+.rb-how .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rb-how .step{padding:19px;border:1px solid var(--border);border-radius:10px;background:#fff;transition:.25s}
+.rb-how .step:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(18,59,120,.08)}
+.rb-how .number{font-size:26px;font-weight:900;color:var(--orange)}
+.rb-how .step-icon{width:43px;height:43px;display:grid;place-items:center;margin:12px 0;border-radius:9px;background:#E6F2FF;color:var(--navy);font-size:20px}
+.rb-how .step:nth-child(2) .step-icon{background:#FFF1DF;color:var(--orange)}
+.rb-how .step:nth-child(3) .step-icon{background:#F0EAFF;color:#7955CF}
+.rb-how .step:nth-child(4) .step-icon{background:#E5F7EE;color:#16A36A}
+.rb-how .step h3{color:var(--navy);font-size:14px;margin:0 0 8px}
+.rb-how .audiences{margin-top:26px;padding:23px;border-radius:11px;background:#F0F7FF}
+.rb-how .audiences h2{color:var(--navy);font-size:21px;margin:0 0 15px}
+.rb-how .audience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rb-how .audience{padding:15px;border:1px solid var(--border);border-radius:9px;background:#fff}
+.rb-how .audience h3{font-size:13px;color:var(--navy);margin:0 0 7px}
+.rb-how .cta{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;padding:23px;border-radius:11px;background:linear-gradient(110deg,#092B55,#15538D)}
+.rb-how .cta h2{color:#fff;font-size:22px;margin:0 0 7px}
+.rb-how .cta p{color:#D8E7F7;margin:0}
+.rb-how .btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 19px;border-radius:7px;background:var(--orange);color:#fff!important;font-size:12px;font-weight:800;white-space:nowrap}
+.rb-how .btn:hover{background:#fff;color:var(--navy)!important}
+@media(max-width:900px){.rb-how .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+.rb-how .container{width:calc(100% - 28px)}
+.rb-how{padding:25px 0}
+.rb-how .hero,.rb-how .step,.rb-how .audiences,.rb-how .cta{padding:17px}
+.rb-how .steps,.rb-how .audience-grid{grid-template-columns:1fr}
+.rb-how .cta{align-items:flex-start;flex-direction:column}
+.rb-how .btn{width:100%}
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-how">
+<div class="container">
+
+<header class="hero">
+    <span class="eyebrow">GETTING STARTED WITH RBITEZONE</span>
+    <h1>How RBiteZone Works</h1>
+    <p>
+        RBiteZone brings career opportunities, professional
+        networking, and learning together. Create your account,
+        explore the platform, and use the features that support
+        your professional goals.
+    </p>
+</header>
+
+<section class="heading">
+    <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+    <h2>Four Steps to <span>Get Moving.</span></h2>
+    <p>
+        Start with an account and explore the opportunities,
+        connections, and learning experiences available
+        through RBiteZone.
+    </p>
+</section>
+
+<div class="steps">
+
+<article class="step">
+    <div class="number">01</div>
+    <div class="step-icon">♙</div>
+    <h3>Create Your Account</h3>
+    <p>
+        Register using the account type that matches
+        your role: Professional, Recruiter, or the
+        applicable Trainer account process.
+    </p>
+</article>
+
+<article class="step">
+    <div class="number">02</div>
+    <div class="step-icon">▤</div>
+    <h3>Build Your Presence</h3>
+    <p>
+        Add relevant profile information, skills,
+        experience, education, company details, or
+        trainer information according to your account.
+    </p>
+</article>
+
+<article class="step">
+    <div class="number">03</div>
+    <div class="step-icon">◎</div>
+    <h3>Explore and Connect</h3>
+    <p>
+        Discover job opportunities, professional
+        profiles, company pages, courses, and
+        networking features.
+    </p>
+</article>
+
+<article class="step">
+    <div class="number">04</div>
+    <div class="step-icon">↗</div>
+    <h3>Take Your Next Step</h3>
+    <p>
+        Apply for suitable jobs, manage recruitment,
+        engage with your network, or continue
+        developing your professional skills.
+    </p>
+</article>
+
+</div>
+
+<section class="audiences">
+    <h2>Choose Your Path on RBiteZone</h2>
+
+    <div class="audience-grid">
+
+        <article class="audience">
+            <h3>For Professionals</h3>
+            <p>
+                Build your profile, discover jobs, save
+                opportunities, submit applications,
+                connect with professionals, and explore courses.
+            </p>
+        </article>
+
+        <article class="audience">
+            <h3>For Recruiters</h3>
+            <p>
+                Create company profiles, publish job openings,
+                discover candidates, and manage applications
+                through the recruiter workspace.
+            </p>
+        </article>
+
+        <article class="audience">
+            <h3>For Trainers</h3>
+            <p>
+                Manage trainer access, create courses,
+                organize learning content, and share
+                knowledge with learners.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="cta">
+    <div>
+        <h2>Ready to Explore RBiteZone?</h2>
+        <p>
+            Start discovering opportunities and building
+            your professional journey.
+        </p>
+    </div>
+
+    <a href="{% url 'core:register_professional' %}" class="btn">
+        Create Your Account →
+    </a>
+</section>
+
+</div>
+</div>
+{% endblock %}

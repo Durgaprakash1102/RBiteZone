@@ -1,0 +1,1038 @@
+
+{% extends "core/base.html" %}
+{% block title %}My Learning | RBiteZone{% endblock %}
+
+{% block content %}
+
+<section class="my-learning-page">
+
+    <!-- HERO -->
+    <header class="learning-hero">
+        <div class="hero-decoration hero-decoration-one"></div>
+        <div class="hero-decoration hero-decoration-two"></div>
+
+        <div class="hero-content">
+            <span class="hero-eyebrow">
+                <span></span> YOUR LEARNING JOURNEY
+            </span>
+
+            <h1>My Learning<span>.</span></h1>
+
+            <p>
+                Every lesson brings you closer to your goals.
+                Continue learning, track your progress and build new skills.
+            </p>
+
+            <a href="{% url 'core:course_catalog' %}" class="hero-button">
+                Explore courses <span>→</span>
+            </a>
+        </div>
+
+        <div class="hero-illustration">
+            <div class="illustration-orbit orbit-one"></div>
+            <div class="illustration-orbit orbit-two"></div>
+
+            <div class="learning-illustration-card">
+                <div class="illustration-top">
+                    <div class="illustration-icon">RB</div>
+                    <span class="illustration-live">LEARN</span>
+                </div>
+
+                <strong>Keep Growing</strong>
+                <span>Learn something new today</span>
+
+                <div class="illustration-progress">
+                    <span></span>
+                </div>
+
+                <small>Knowledge is your advantage.</small>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION HEADING -->
+    <div class="learning-section-heading">
+        <div>
+            <span class="section-eyebrow">YOUR PERSONAL LIBRARY</span>
+            <h2>Your enrolled courses</h2>
+            <p>Pick up where you left off.</p>
+        </div>
+
+        <div class="enrolled-count">
+            <div class="count-icon">▤</div>
+            <div>
+                <strong>{{ learning_items|length }}</strong>
+                <span>Enrolled courses</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- COURSE GRID -->
+    <div class="learning-grid">
+
+        {% for item in learning_items %}
+
+        <article class="learning-card">
+
+            <!-- COURSE IMAGE -->
+            <a
+                href="{% url 'core:course_learn' item.enrollment.course.slug %}"
+                class="learning-card-image"
+            >
+
+                {% if item.enrollment.course.thumbnail %}
+
+                    <img
+                        src="{{ item.enrollment.course.thumbnail.url }}"
+                        alt="{{ item.enrollment.course.title }}"
+                    >
+
+                {% else %}
+
+                    <div class="course-image-placeholder">
+                        <span>RB</span>
+                        <small>RBiteZone Learning</small>
+                    </div>
+
+                {% endif %}
+
+                <span class="image-overlay"></span>
+
+                {% if item.enrollment.status == "COMPLETED" %}
+                    <span class="image-completed-badge">
+                        ✓ Completed
+                    </span>
+                {% endif %}
+
+                <span class="image-view-label">View course →</span>
+
+            </a>
+
+            <!-- COURSE BODY -->
+            <div class="learning-card-body">
+
+                <div class="course-card-top">
+                    <span class="course-category">
+                        {{ item.enrollment.course.category }}
+                    </span>
+
+                    {% if item.enrollment.status == "COMPLETED" %}
+                        <span class="course-status completed-status">
+                            <span>✓</span> Completed
+                        </span>
+                    {% else %}
+                        <span class="course-status progress-status">
+                            <span></span> In progress
+                        </span>
+                    {% endif %}
+                </div>
+
+                <h3>
+                    <a href="{% url 'core:course_learn' item.enrollment.course.slug %}">
+                        {{ item.enrollment.course.title }}
+                    </a>
+                </h3>
+
+                <p class="course-description">
+                    {{ item.enrollment.course.subtitle|default:item.enrollment.course.description|truncatechars:100 }}
+                </p>
+
+                <!-- PROGRESS -->
+                <div class="course-progress">
+
+                    <div class="progress-heading">
+                        <span>Learning progress</span>
+                        <strong>{{ item.progress_percent }}%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <span style="width:{{ item.progress_percent }}%"></span>
+                    </div>
+
+                    <div class="progress-footer">
+                        <span>
+                            {{ item.completed_lessons }} /
+                            {{ item.total_lessons }} lessons completed
+                        </span>
+
+                        {% if item.enrollment.status == "COMPLETED" %}
+                            <span class="progress-check">✓</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                {% if item.enrollment.status == "COMPLETED" %}
+                    <div class="completion-message">
+                        <span>✓</span>
+                        Congratulations! Course completed.
+                    </div>
+                {% endif %}
+
+                <!-- ACTION -->
+                <a
+                    class="continue-button"
+                    href="{% url 'core:course_learn' item.enrollment.course.slug %}"
+                >
+                    <span>
+                        {% if item.progress_percent %}
+                            Continue learning
+                        {% else %}
+                            Start learning
+                        {% endif %}
+                    </span>
+
+                    <span class="continue-arrow">→</span>
+                </a>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state">
+
+            <div class="empty-visual">
+                <div class="empty-icon">✦</div>
+                <span class="empty-orbit"></span>
+            </div>
+
+            <span class="empty-eyebrow">YOUR JOURNEY STARTS HERE</span>
+
+            <h2>Your next skill starts here</h2>
+
+            <p>
+                You haven't enrolled in any courses yet.
+                Explore our learning library and find a course
+                that helps you grow.
+            </p>
+
+            <a href="{% url 'core:course_catalog' %}">
+                Browse the course catalog <span>→</span>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<style>
+
+/* =========================================
+   RBITEZONE - MY LEARNING
+   Premium LMS Dashboard
+========================================= */
+
+.my-learning-page {
+    --learn-navy: #123B78;
+    --learn-blue: #0876C9;
+    --learn-orange: #FF8500;
+    --learn-orange-dark: #E87500;
+    --learn-text: #25344A;
+    --learn-muted: #8290A5;
+    --learn-border: #E5EAF1;
+    --learn-bg: #F5F7FB;
+
+    max-width: 1250px;
+    margin: 28px auto 65px;
+    padding: 0 22px;
+    color: var(--learn-text);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.learning-hero {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+    padding: 35px 42px;
+    border-radius: 17px;
+    background: linear-gradient(
+        115deg,
+        #0B2C5B 0%,
+        #123B78 58%,
+        #0876C9 100%
+    );
+    color: #fff;
+}
+
+.hero-decoration {
+    position: absolute;
+    border: 1px solid #FFFFFF15;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-decoration-one {
+    width: 330px;
+    height: 330px;
+    top: -190px;
+    right: 140px;
+}
+
+.hero-decoration-two {
+    width: 230px;
+    height: 230px;
+    bottom: -170px;
+    left: 35%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 590px;
+}
+
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #B9D8F5;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.hero-eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--learn-orange);
+    box-shadow: 0 0 0 4px #FF850025;
+}
+
+.hero-content h1 {
+    margin: 13px 0 10px;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 950;
+    letter-spacing: -.8px;
+}
+
+.hero-content h1 span {
+    color: var(--learn-orange);
+}
+
+.hero-content p {
+    max-width: 510px;
+    margin: 0;
+    color: #D7E5F5;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 21px;
+    padding: 12px 17px;
+    border-radius: 8px;
+    background: var(--learn-orange);
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 850;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.hero-button:hover {
+    background: var(--learn-orange-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.hero-button span {
+    font-size: 16px;
+}
+
+/* =========================================
+   HERO ILLUSTRATION
+========================================= */
+
+.hero-illustration {
+    position: relative;
+    width: 255px;
+    height: 210px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+}
+
+.illustration-orbit {
+    position: absolute;
+    border: 1px solid #FFFFFF25;
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 205px;
+    height: 205px;
+}
+
+.orbit-two {
+    width: 155px;
+    height: 155px;
+    background: #FFFFFF08;
+}
+
+.learning-illustration-card {
+    position: relative;
+    z-index: 2;
+    width: 190px;
+    padding: 16px;
+    border: 1px solid #FFFFFF35;
+    border-radius: 12px;
+    background: #FFFFFF17;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px #071C3B30;
+}
+
+.illustration-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.illustration-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--learn-orange);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 950;
+}
+
+.illustration-live {
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: #FFFFFF18;
+    color: #D7E5F5;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.learning-illustration-card strong,
+.learning-illustration-card > span,
+.learning-illustration-card small {
+    display: block;
+}
+
+.learning-illustration-card strong {
+    font-size: 13px;
+}
+
+.learning-illustration-card > span {
+    margin-top: 5px;
+    color: #D7E5F5;
+    font-size: 9px;
+}
+
+.illustration-progress {
+    height: 5px;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #FFFFFF30;
+}
+
+.illustration-progress span {
+    display: block;
+    width: 70%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--learn-orange);
+}
+
+.learning-illustration-card small {
+    margin-top: 9px;
+    color: #D7E5F5;
+    font-size: 8px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.learning-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 34px 0 20px;
+}
+
+.section-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--learn-blue);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.learning-section-heading h2 {
+    margin: 0;
+    color: var(--learn-navy);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.learning-section-heading p {
+    margin: 6px 0 0;
+    color: var(--learn-muted);
+    font-size: 11px;
+}
+
+.enrolled-count {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid #DCE7F4;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.count-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: #EAF2FC;
+    color: var(--learn-blue);
+    font-size: 17px;
+}
+
+.enrolled-count strong,
+.enrolled-count span {
+    display: block;
+}
+
+.enrolled-count strong {
+    color: var(--learn-navy);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.enrolled-count span {
+    margin-top: 2px;
+    color: var(--learn-muted);
+    font-size: 9px;
+    font-weight: 750;
+}
+
+/* =========================================
+   COURSE GRID
+========================================= */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* =========================================
+   COURSE CARD
+========================================= */
+
+.learning-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(18, 59, 120, .035);
+    transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.learning-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(18, 59, 120, .09);
+}
+
+/* IMAGE */
+
+.learning-card-image {
+    position: relative;
+    display: block;
+    height: 195px;
+    overflow: hidden;
+    background: #EAF2FC;
+    text-decoration: none;
+}
+
+.learning-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.learning-card:hover .learning-card-image img {
+    transform: scale(1.04);
+}
+
+.course-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: linear-gradient(135deg, #123B78, #0876C9);
+    color: #fff;
+}
+
+.course-image-placeholder span {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--learn-orange);
+    font-size: 22px;
+    font-weight: 950;
+}
+
+.course-image-placeholder small {
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 55%,
+        #071C3B35 100%
+    );
+    pointer-events: none;
+}
+
+.image-completed-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #168052;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 850;
+}
+
+.image-view-label {
+    position: absolute;
+    bottom: 12px;
+    right: 13px;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all .2s ease;
+}
+
+.learning-card:hover .image-view-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CARD BODY */
+
+.learning-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px;
+}
+
+.course-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.course-category {
+    color: var(--learn-blue);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.course-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 850;
+}
+
+.completed-status {
+    background: #E7F6ED;
+    color: #168052;
+}
+
+.progress-status {
+    background: #EAF2FC;
+    color: var(--learn-blue);
+}
+
+.progress-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--learn-blue);
+}
+
+.learning-card h3 {
+    margin: 11px 0 7px;
+    color: var(--learn-navy);
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 850;
+}
+
+.learning-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.learning-card h3 a:hover {
+    color: var(--learn-blue);
+}
+
+.course-description {
+    min-height: 38px;
+    margin: 0;
+    color: var(--learn-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* PROGRESS */
+
+.course-progress {
+    margin-top: 19px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.progress-heading span {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.progress-heading strong {
+    color: var(--learn-blue);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.progress-track {
+    height: 7px;
+    margin-top: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #E9EEF5;
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #0876C9, #FF8500);
+    transition: width .3s ease;
+}
+
+.progress-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 9px;
+    color: var(--learn-muted);
+    font-size: 9px;
+}
+
+.progress-check {
+    color: #168052;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* COMPLETION MESSAGE */
+
+.completion-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    background: #E7F6ED;
+    color: #168052;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.completion-message span {
+    font-size: 13px;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 19px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--learn-navy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 850;
+    transition: background .2s ease;
+}
+
+.continue-button:hover {
+    background: var(--learn-blue);
+    color: #fff;
+}
+
+.continue-arrow {
+    font-size: 17px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 25px;
+    border: 1px dashed #C9D8E9;
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+}
+
+.empty-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.empty-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #EAF2FC;
+    color: var(--learn-blue);
+    font-size: 29px;
+}
+
+.empty-orbit {
+    position: absolute;
+    inset: -9px;
+    border: 1px solid #DCE7F4;
+    border-radius: 21px;
+}
+
+.empty-eyebrow {
+    margin-top: 20px;
+    color: var(--learn-blue);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.empty-state h2 {
+    margin: 10px 0;
+    color: var(--learn-navy);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.empty-state p {
+    max-width: 430px;
+    margin: 0;
+    color: var(--learn-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.empty-state > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 17px;
+    padding: 12px 17px;
+    border-radius: 8px;
+    background: var(--learn-orange);
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 850;
+    transition: background .2s ease;
+}
+
+.empty-state > a:hover {
+    background: var(--learn-orange-dark);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-card {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .learning-card-image {
+        height: 100%;
+        min-height: 245px;
+    }
+
+    .learning-card-body {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 600px) {
+    .my-learning-page {
+        margin-top: 18px;
+        padding: 0 13px;
+    }
+
+    .learning-hero {
+        min-height: 0;
+        padding: 27px 21px;
+        border-radius: 13px;
+    }
+
+    .hero-illustration {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .hero-content p {
+        font-size: 11px;
+    }
+
+    .learning-section-heading {
+        align-items: flex-start;
+        margin-top: 27px;
+    }
+
+    .learning-section-heading h2 {
+        font-size: 18px;
+    }
+
+    .enrolled-count {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .count-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .enrolled-count strong {
+        font-size: 16px;
+    }
+
+    .enrolled-count span {
+        font-size: 8px;
+    }
+
+    .learning-card {
+        display: flex;
+    }
+
+    .learning-card-image {
+        height: 180px;
+        min-height: 0;
+    }
+
+    .learning-card-body {
+        padding: 16px;
+    }
+
+    .learning-card h3 {
+        font-size: 15px;
+    }
+
+    .empty-state {
+        padding: 42px 17px;
+    }
+
+    .empty-state h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .learning-section-heading {
+        flex-direction: column;
+    }
+
+    .enrolled-count {
+        width: 100%;
+    }
+}
+
+</style>
+
+{% endblock %}

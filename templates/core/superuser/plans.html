@@ -1,0 +1,1059 @@
+
+{% extends "core/base.html" %}
+{% block title %}Plan Management | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   RBITEZONE - PLAN MANAGEMENT
+========================================= */
+
+.plan-management {
+    --pl-navy: #123B78;
+    --pl-blue: #0876C9;
+    --pl-orange: #FF8500;
+    --pl-text: #25344A;
+    --pl-muted: #78869B;
+    --pl-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 20px 35px;
+    color: var(--pl-text);
+    box-sizing: border-box;
+}
+
+.plan-management *,
+.plan-management *::before,
+.plan-management *::after {
+    box-sizing: border-box;
+}
+
+.plan-management svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Header */
+
+.pl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding: 23px 25px;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #102F61, #15529A 68%, #0876C9);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.pl-header::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: -55px;
+    top: -105px;
+    border: 28px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.pl-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.pl-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #FFD28A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 9px;
+}
+
+.pl-header h1 {
+    color: #fff;
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.pl-header p {
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.pl-header-icon {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pl-header-icon svg {
+    width: 29px;
+    height: 29px;
+    color: #FFD28A;
+}
+
+/* Overview */
+
+.pl-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.pl-overview-card {
+    background: #fff;
+    border: 1px solid var(--pl-border);
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(23,52,91,.035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.pl-overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(23,52,91,.08);
+}
+
+.pl-overview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.pl-overview-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pl-muted);
+}
+
+.pl-overview-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.pl-overview-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.pl-icon-blue {
+    background: #EAF3FF;
+    color: #1768C2;
+}
+
+.pl-icon-orange {
+    background: #FFF2E4;
+    color: #E87500;
+}
+
+.pl-overview-card strong {
+    display: block;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: var(--pl-navy);
+}
+
+.pl-overview-caption {
+    display: block;
+    color: #9AA5B5;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Category buttons */
+
+.pl-category-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pl-category-btn {
+    min-width: 0;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border: 1px solid var(--pl-border);
+    border-radius: 11px;
+    background: #fff;
+    color: #52647B;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pl-category-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.pl-category-btn:hover {
+    border-color: var(--pl-blue);
+    color: var(--pl-blue);
+    background: #F4F9FF;
+}
+
+.pl-category-btn.active {
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    border-color: #0876C9;
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(8,118,201,.18);
+}
+
+/* Plan sections */
+
+.pl-plan-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.pl-panel {
+    background: #fff;
+    border: 1px solid var(--pl-border);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23,52,91,.035);
+}
+
+.pl-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 19px;
+    border-bottom: 1px solid var(--pl-border);
+    background: linear-gradient(90deg, #FAFCFF, #FFFFFF);
+}
+
+.pl-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.pl-panel-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #EAF3FF;
+    color: var(--pl-blue);
+}
+
+.pl-panel-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.pl-panel-header h2 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--pl-navy);
+    margin: 0;
+}
+
+.pl-panel-header p {
+    margin: 3px 0 0;
+    font-size: 11px;
+    color: var(--pl-muted);
+}
+
+.pl-panel-tag {
+    flex-shrink: 0;
+    background: #FFF2E4;
+    color: #C86A00;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* Add button */
+
+.pl-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: var(--pl-orange);
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.pl-add-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pl-add-btn:hover {
+    background: #E87500;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(232,117,0,.2);
+}
+
+/* Tables */
+
+.pl-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.pl-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pl-table th {
+    background: #F7F9FC;
+    color: #78869B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 14px 15px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--pl-border);
+}
+
+.pl-table td {
+    padding: 15px;
+    font-size: 12px;
+    color: #46566D;
+    border-bottom: 1px solid #F0F2F6;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.pl-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pl-table tbody tr {
+    transition: background .15s ease;
+}
+
+.pl-table tbody tr:hover {
+    background: #F8FBFF;
+}
+
+.pl-primary-cell {
+    color: var(--pl-navy) !important;
+    font-weight: 800;
+}
+
+.pl-code {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #F0F4FA;
+    color: #536780;
+    font-size: 10px;
+    font-weight: 800;
+    font-family: monospace;
+}
+
+.pl-price {
+    color: #15945D !important;
+    font-weight: 800;
+}
+
+.pl-duration {
+    color: #52647B !important;
+    font-weight: 600;
+}
+
+/* Yes / No badges */
+
+.pl-yes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #E8F8F0;
+    color: #138653;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.pl-yes::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.pl-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #FFF2E4;
+    color: #C86A00;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.pl-no::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* Edit link */
+
+.pl-edit-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    border: 1px solid #D7E8FA;
+    background: #F1F7FF;
+    color: #1768C2 !important;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: .2s ease;
+}
+
+.pl-edit-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+.pl-edit-link:hover {
+    background: #1768C2;
+    color: #fff !important;
+    border-color: #1768C2;
+}
+
+/* Empty state */
+
+.pl-empty {
+    text-align: center !important;
+    padding: 32px 15px !important;
+    color: #94A0B1 !important;
+    font-size: 12px !important;
+}
+
+.pl-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.pl-empty-content svg {
+    width: 27px;
+    height: 27px;
+    color: #B5C1D1;
+}
+
+/* Info note */
+
+.pl-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 11px;
+    border: 1px solid #DCEAF9;
+    background: #F1F7FF;
+    color: #55718F;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pl-info-note svg {
+    color: var(--pl-blue);
+    margin-top: 1px;
+}
+
+.pl-info-note strong {
+    color: var(--pl-navy);
+}
+
+/* Responsive */
+
+@media(max-width: 700px) {
+    .pl-category-buttons {
+        gap: 9px;
+    }
+
+    .pl-category-btn {
+        font-size: 11px;
+        padding: 12px 9px;
+    }
+}
+
+@media(max-width: 600px) {
+    .plan-management {
+        padding: 15px 12px 25px;
+    }
+
+    .pl-header {
+        padding: 19px;
+        margin-bottom: 17px;
+    }
+
+    .pl-header-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .pl-header-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .pl-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .pl-overview-card {
+        padding: 15px;
+    }
+
+    .pl-category-buttons {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .pl-category-btn {
+        justify-content: flex-start;
+        min-height: 49px;
+        padding: 12px 14px;
+        font-size: 12px;
+    }
+
+    .pl-panel {
+        margin-bottom: 15px;
+    }
+
+    .pl-panel-header {
+        flex-wrap: wrap;
+        padding: 13px;
+    }
+
+    .pl-panel-header h2 {
+        font-size: 12px;
+    }
+
+    .pl-add-btn {
+        width: 100%;
+    }
+
+    .pl-table th,
+    .pl-table td {
+        padding: 12px;
+    }
+}
+
+@media(max-width: 380px) {
+    .pl-header {
+        padding: 15px;
+    }
+
+    .pl-header h1 {
+        font-size: 21px;
+    }
+
+    .pl-header-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .pl-panel-tag {
+        display: none;
+    }
+}
+</style>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+    <symbol id="pl-wallet" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="15" rx="2"
+              fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3 9h18M16 14h2M6 5V3h12v2"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pl-briefcase" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="14" rx="2"
+              fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pl-crown" viewBox="0 0 24 24">
+        <path d="m3 7 5 4 4-7 4 7 5-4-2 12H5L3 7Z"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linejoin="round"/>
+        <path d="M5 16h14M7 21h10"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pl-edit" viewBox="0 0 24 24">
+        <path d="M12 20h9" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"
+              fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="pl-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pl-empty" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2"
+              fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 9h10M7 13h6"
+              fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pl-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"
+                fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 11v5m0-8h.01"
+              fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round"/>
+    </symbol>
+
+</svg>
+
+<div class="plan-management">
+
+    <!-- HEADER -->
+    <header class="pl-header">
+        <div class="pl-header-content">
+            <div class="pl-eyebrow">
+                <svg viewBox="0 0 24 24"><use href="#pl-wallet"/></svg>
+                PLATFORM CONFIGURATION
+            </div>
+
+            <h1>Plan Management</h1>
+
+            <p>
+                Configure and manage subscription plans offered by RBiteZone.
+            </p>
+        </div>
+
+        <div class="pl-header-icon">
+            <svg viewBox="0 0 24 24"><use href="#pl-wallet"/></svg>
+        </div>
+    </header>
+
+    <!-- OVERVIEW CARDS -->
+    <div class="pl-overview-grid">
+
+        <div class="pl-overview-card">
+            <div class="pl-overview-top">
+                <span class="pl-overview-label">Recruiter Job Plans</span>
+                <div class="pl-overview-icon pl-icon-blue">
+                    <svg viewBox="0 0 24 24"><use href="#pl-briefcase"/></svg>
+                </div>
+            </div>
+
+            <strong>Job Posting Plans</strong>
+            <span class="pl-overview-caption">
+                Manage recruiter pricing, duration and active job slots
+            </span>
+        </div>
+
+        <div class="pl-overview-card">
+            <div class="pl-overview-top">
+                <span class="pl-overview-label">Professional Premium Plans</span>
+                <div class="pl-overview-icon pl-icon-orange">
+                    <svg viewBox="0 0 24 24"><use href="#pl-crown"/></svg>
+                </div>
+            </div>
+
+            <strong>Premium Memberships</strong>
+            <span class="pl-overview-caption">
+                Manage professional premium pricing and validity
+            </span>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY BUTTONS -->
+    <div class="pl-category-buttons">
+
+        <button type="button"
+                class="pl-category-btn active"
+                onclick="showPlanSection('job-plans', this)">
+
+            <svg viewBox="0 0 24 24"><use href="#pl-briefcase"/></svg>
+            Recruiter Job Plans
+        </button>
+
+        <button type="button"
+                class="pl-category-btn"
+                onclick="showPlanSection('premium-plans', this)">
+
+            <svg viewBox="0 0 24 24"><use href="#pl-crown"/></svg>
+            Professional Premium Plans
+        </button>
+
+    </div>
+
+    <!-- ======================================
+         RECRUITER JOB PLANS
+    ======================================= -->
+
+    <div id="job-plans" class="pl-plan-section">
+
+        <section class="pl-panel">
+
+            <div class="pl-panel-header">
+
+                <div class="pl-panel-heading">
+
+                    <div class="pl-panel-icon">
+                        <svg viewBox="0 0 24 24">
+                            <use href="#pl-briefcase"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h2>Recruiter Job Plans</h2>
+                        <p>Manage company job posting subscriptions</p>
+                    </div>
+
+                </div>
+
+                <a class="pl-add-btn"
+                   href="{% url 'core:platform_job_plan_create' %}">
+                    <svg viewBox="0 0 24 24"><use href="#pl-plus"/></svg>
+                    Add Job Plan
+                </a>
+
+            </div>
+
+            <div class="pl-table-wrap">
+
+                <table class="pl-table">
+
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Code</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Active Slots</th>
+                            <th>Free</th>
+                            <th>Active</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for plan in job_plans %}
+
+                        <tr>
+
+                            <td class="pl-primary-cell">
+                                {{ plan.name }}
+                            </td>
+
+                            <td>
+                                <span class="pl-code">{{ plan.code }}</span>
+                            </td>
+
+                            <td class="pl-price">
+                                {{ plan.currency }} {{ plan.price }}
+                            </td>
+
+                            <td class="pl-duration">
+                                {{ plan.billing_period_days }} days
+                            </td>
+
+                            <td>
+                                {{ plan.active_job_slots }}
+                            </td>
+
+                            <td>
+                                {% if plan.is_free %}
+                                    <span class="pl-yes">Yes</span>
+                                {% else %}
+                                    <span class="pl-no">No</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if plan.is_active %}
+                                    <span class="pl-yes">Active</span>
+                                {% else %}
+                                    <span class="pl-no">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a class="pl-edit-link"
+                                   href="{% url 'core:platform_job_plan_edit' plan.pk %}">
+                                    <svg viewBox="0 0 24 24">
+                                        <use href="#pl-edit"/>
+                                    </svg>
+                                    Edit
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="pl-empty">
+                                <div class="pl-empty-content">
+                                    <svg viewBox="0 0 24 24">
+                                        <use href="#pl-empty"/>
+                                    </svg>
+                                    No recruiter plans configured.
+                                </div>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ======================================
+         PROFESSIONAL PREMIUM PLANS
+    ======================================= -->
+
+    <div id="premium-plans"
+         class="pl-plan-section"
+         style="display:none;">
+
+        <section class="pl-panel">
+
+            <div class="pl-panel-header">
+
+                <div class="pl-panel-heading">
+
+                    <div class="pl-panel-icon"
+                         style="background:#FFF2E4;color:#E87500;">
+
+                        <svg viewBox="0 0 24 24">
+                            <use href="#pl-crown"/>
+                        </svg>
+
+                    </div>
+
+                    <div>
+                        <h2>Professional Premium Plans</h2>
+                        <p>Manage professional premium memberships</p>
+                    </div>
+
+                </div>
+
+                <a class="pl-add-btn"
+                   href="{% url 'core:platform_premium_plan_create' %}">
+                    <svg viewBox="0 0 24 24"><use href="#pl-plus"/></svg>
+                    Add Premium Plan
+                </a>
+
+            </div>
+
+            <div class="pl-table-wrap">
+
+                <table class="pl-table">
+
+                    <thead>
+                        <tr>
+                            <th>Plan</th>
+                            <th>Code</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Active</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for plan in premium_plans %}
+
+                        <tr>
+
+                            <td class="pl-primary-cell">
+                                {{ plan.name }}
+                            </td>
+
+                            <td>
+                                <span class="pl-code">{{ plan.code }}</span>
+                            </td>
+
+                            <td class="pl-price">
+                                {{ plan.currency }} {{ plan.price }}
+                            </td>
+
+                            <td class="pl-duration">
+                                {{ plan.duration_days }} days
+                            </td>
+
+                            <td>
+                                {% if plan.is_active %}
+                                    <span class="pl-yes">Active</span>
+                                {% else %}
+                                    <span class="pl-no">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a class="pl-edit-link"
+                                   href="{% url 'core:platform_premium_plan_edit' plan.pk %}">
+                                    <svg viewBox="0 0 24 24">
+                                        <use href="#pl-edit"/>
+                                    </svg>
+                                    Edit
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="pl-empty">
+                                <div class="pl-empty-content">
+                                    <svg viewBox="0 0 24 24">
+                                        <use href="#pl-empty"/>
+                                    </svg>
+                                    No Premium plans configured.
+                                </div>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- INFORMATION NOTE -->
+    <div class="pl-info-note">
+
+        <svg viewBox="0 0 24 24">
+            <use href="#pl-info"/>
+        </svg>
+
+        <div>
+            <strong>Plan configuration:</strong>
+            Manage recruiter job posting plans and professional premium
+            membership plans separately. Use the Edit option to update
+            an existing plan or Add Plan to create a new one.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function showPlanSection(sectionId, button) {
+
+    // Hide all plan sections
+    document.querySelectorAll('.pl-plan-section').forEach(section => {
+        section.style.display = 'none';
+    });
+
+    // Remove active state from all buttons
+    document.querySelectorAll('.pl-category-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Display selected plan section
+    const selectedSection = document.getElementById(sectionId);
+
+    if (selectedSection) {
+        selectedSection.style.display = 'block';
+    }
+
+    // Activate selected button
+    if (button) {
+        button.classList.add('active');
+    }
+}
+</script>
+
+{% endblock %}

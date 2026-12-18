@@ -1,0 +1,21 @@
+
+{% extends "core/base.html" %}
+{% block title %}People who liked this post | RBiteZone{% endblock %}
+{% block content %}
+<div class="social-page">
+    <section class="social-card">
+        <h1>People who liked this post</h1>
+        {% for like in likes %}
+            <div class="network-person">
+                <div>
+                    <strong>{{ like.user.get_full_name|default:like.user.username }}</strong>
+                    <p class="muted">{{ like.created_at|date:"M d, Y · H:i" }}</p>
+                </div>
+                <a href="{% url 'core:public_profile' like.user.username %}">View profile</a>
+            </div>
+        {% empty %}
+            <p class="muted">Nobody has liked this post yet.</p>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,1061 @@
+
+{% extends "core/base.html" %}
+{% block title %}Payment Monitoring | RBiteZone{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   RBITEZONE - PAYMENT MONITORING
+========================================= */
+
+.payment-monitor {
+    --pm-navy: #123B78;
+    --pm-blue: #0876C9;
+    --pm-orange: #FF8500;
+    --pm-text: #25344A;
+    --pm-muted: #78869B;
+    --pm-border: #E7ECF3;
+
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 24px 20px 35px;
+    color: var(--pm-text);
+    box-sizing: border-box;
+}
+
+.payment-monitor *,
+.payment-monitor *::before,
+.payment-monitor *::after {
+    box-sizing: border-box;
+}
+
+.payment-monitor svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* Header */
+
+.pm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+    padding: 23px 25px;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #102F61, #15529A 68%, #0876C9);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.pm-header::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: -55px;
+    top: -105px;
+    border: 28px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+}
+
+.pm-header-content {
+    position: relative;
+    z-index: 1;
+}
+
+.pm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #FFD28A;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    margin-bottom: 9px;
+}
+
+.pm-header h1 {
+    color: #fff;
+    font-size: clamp(23px, 3vw, 30px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin: 0 0 7px;
+}
+
+.pm-header p {
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.pm-header-icon {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pm-header-icon svg {
+    width: 29px;
+    height: 29px;
+    color: #FFD28A;
+}
+
+/* Revenue cards */
+
+.pm-revenue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.pm-revenue-card {
+    background: #fff;
+    border: 1px solid var(--pm-border);
+    border-radius: 14px;
+    padding: 19px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(23, 52, 91, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.pm-revenue-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(23, 52, 91, .08);
+}
+
+.pm-revenue-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pm-revenue-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pm-muted);
+}
+
+.pm-revenue-icon {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.pm-revenue-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.pm-icon-blue {
+    background: #EAF3FF;
+    color: #1768C2;
+}
+
+.pm-icon-orange {
+    background: #FFF2E4;
+    color: #E87500;
+}
+
+.pm-icon-green {
+    background: #E8F8F0;
+    color: #15945D;
+}
+
+.pm-revenue-card strong {
+    display: block;
+    font-size: clamp(19px, 2.2vw, 25px);
+    line-height: 1.3;
+    font-weight: 800;
+    color: var(--pm-navy);
+    overflow-wrap: anywhere;
+}
+
+.pm-revenue-caption {
+    display: block;
+    color: #9AA5B5;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* Filter */
+
+.pm-filter-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--pm-border);
+    padding: 15px 17px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.pm-filter-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--pm-navy);
+}
+
+.pm-filter-title svg {
+    color: var(--pm-blue);
+}
+
+.pm-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.pm-filter-form select {
+    min-width: 190px;
+    max-width: 100%;
+    height: 39px;
+    padding: 0 35px 0 12px;
+    border: 1px solid var(--pm-border);
+    border-radius: 8px;
+    background: #FAFBFD;
+    color: var(--pm-text);
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.pm-filter-form select:focus {
+    border-color: var(--pm-blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.1);
+}
+
+.pm-filter-btn {
+    height: 39px;
+    padding: 0 19px;
+    border: none;
+    border-radius: 8px;
+    background: var(--pm-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pm-filter-btn:hover {
+    background: #E87500;
+}
+
+/* Three category buttons */
+
+.pm-category-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pm-category-btn {
+    min-width: 0;
+    min-height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border: 1px solid var(--pm-border);
+    border-radius: 11px;
+    background: #fff;
+    color: #52647B;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.pm-category-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.pm-category-btn:hover {
+    border-color: var(--pm-blue);
+    color: var(--pm-blue);
+    background: #F4F9FF;
+}
+
+.pm-category-btn.active {
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    border-color: #0876C9;
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(8,118,201,.18);
+}
+
+/* Payment sections */
+
+.pm-payment-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.pm-section {
+    background: #fff;
+    border: 1px solid var(--pm-border);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23, 52, 91, .035);
+}
+
+.pm-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 19px;
+    border-bottom: 1px solid var(--pm-border);
+    background: linear-gradient(90deg, #FAFCFF, #FFFFFF);
+}
+
+.pm-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.pm-section-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #EAF3FF;
+    color: var(--pm-blue);
+}
+
+.pm-section-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pm-section-header h2 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--pm-navy);
+    margin: 0;
+}
+
+.pm-section-header p {
+    margin: 3px 0 0;
+    font-size: 11px;
+    color: var(--pm-muted);
+}
+
+.pm-section-tag {
+    flex-shrink: 0;
+    background: #FFF2E4;
+    color: #C86A00;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* Tables */
+
+.pm-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.pm-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.pm-table th {
+    background: #F7F9FC;
+    color: #78869B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 13px 16px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--pm-border);
+}
+
+.pm-table td {
+    padding: 14px 16px;
+    font-size: 12px;
+    color: #46566D;
+    border-bottom: 1px solid #F0F2F6;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.pm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pm-table tbody tr:hover {
+    background: #F8FBFF;
+}
+
+.pm-primary-cell {
+    color: var(--pm-navy) !important;
+    font-weight: 800;
+}
+
+.pm-secondary-cell {
+    color: var(--pm-muted) !important;
+    font-size: 11px !important;
+}
+
+.pm-amount {
+    color: #15945D !important;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.pm-payment-id {
+    color: #61728A !important;
+    font-size: 11px !important;
+    font-family: monospace;
+}
+
+/* Status */
+
+.pm-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    padding: 5px 9px;
+    font-size: 10px;
+    line-height: 1.3;
+    font-weight: 800;
+    white-space: nowrap;
+    background: #EDF2F8;
+    color: #52647B;
+}
+
+.pm-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.pm-status-paid {
+    background: #E8F8F0;
+    color: #138653;
+}
+
+.pm-status-pending {
+    background: #FFF5DF;
+    color: #B77900;
+}
+
+.pm-status-created {
+    background: #EAF3FF;
+    color: #1768C2;
+}
+
+.pm-status-failed {
+    background: #FDECEC;
+    color: #D33D3D;
+}
+
+.pm-status-refunded {
+    background: #F0EAFE;
+    color: #7651BD;
+}
+
+/* Empty state */
+
+.pm-empty {
+    text-align: center !important;
+    padding: 30px 15px !important;
+    color: #94A0B1 !important;
+    font-size: 12px !important;
+}
+
+.pm-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.pm-empty-content svg {
+    width: 25px;
+    height: 25px;
+    color: #B5C1D1;
+}
+
+/* Information note */
+
+.pm-footer-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 11px;
+    border: 1px solid #DCEAF9;
+    background: #F1F7FF;
+    color: #55718F;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.pm-footer-note svg {
+    color: var(--pm-blue);
+    margin-top: 1px;
+}
+
+.pm-footer-note strong {
+    color: var(--pm-navy);
+}
+
+/* Responsive */
+
+@media(max-width: 900px) {
+    .pm-revenue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pm-revenue-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+@media(max-width: 600px) {
+    .payment-monitor {
+        padding: 15px 12px 25px;
+    }
+
+    .pm-header {
+        padding: 19px;
+        margin-bottom: 17px;
+    }
+
+    .pm-header-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .pm-header-icon svg {
+        width: 23px;
+        height: 23px;
+    }
+
+    .pm-revenue-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .pm-revenue-card:last-child {
+        grid-column: auto;
+    }
+
+    .pm-revenue-card {
+        padding: 15px;
+    }
+
+    .pm-revenue-top {
+        margin-bottom: 11px;
+    }
+
+    .pm-filter-panel {
+        align-items: stretch;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .pm-filter-form {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .pm-filter-form select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .pm-category-buttons {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .pm-category-btn {
+        justify-content: flex-start;
+        min-height: 48px;
+    }
+
+    .pm-section {
+        margin-bottom: 15px;
+    }
+
+    .pm-section-header {
+        padding: 13px;
+    }
+
+    .pm-section-header h2 {
+        font-size: 12px;
+    }
+
+    .pm-table th,
+    .pm-table td {
+        padding: 12px;
+    }
+}
+
+@media(max-width: 380px) {
+    .pm-header {
+        padding: 15px;
+    }
+
+    .pm-header h1 {
+        font-size: 21px;
+    }
+
+    .pm-header-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .pm-section-tag {
+        display: none;
+    }
+
+    .pm-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .pm-filter-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="pm-wallet" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M3 9h18M16 14h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M6 5V3h12v2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+
+    <symbol id="pm-building" viewBox="0 0 24 24">
+        <path d="M4 21V5l8-3 8 3v16M2 21h20M8 8h2m4 0h2M8 12h2m4 0h2M10 21v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="pm-crown" viewBox="0 0 24 24">
+        <path d="m3 7 5 4 4-7 4 7 5-4-2 12H5L3 7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M5 16h14M7 21h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pm-book" viewBox="0 0 24 24">
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 6h8M8 10h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pm-filter" viewBox="0 0 24 24">
+        <path d="M4 5h16M7 12h10m-7 7h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="8" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="15" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+
+    <symbol id="pm-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 11v5m0-8h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="pm-empty-icon" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 9h10M7 13h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+</svg>
+
+<div class="payment-monitor">
+
+    <!-- HEADER -->
+    <header class="pm-header">
+        <div class="pm-header-content">
+            <div class="pm-eyebrow">
+                <svg viewBox="0 0 24 24"><use href="#pm-wallet"/></svg>
+                FINANCIAL OVERVIEW
+            </div>
+            <h1>Payment Monitoring</h1>
+            <p>Monitor transactions and revenue across all RBiteZone payment channels.</p>
+        </div>
+
+        <div class="pm-header-icon">
+            <svg viewBox="0 0 24 24"><use href="#pm-wallet"/></svg>
+        </div>
+    </header>
+
+    <!-- REVENUE SUMMARY -->
+    <div class="pm-revenue-grid">
+
+        <div class="pm-revenue-card">
+            <div class="pm-revenue-top">
+                <span class="pm-revenue-label">Recruiter Payments</span>
+                <div class="pm-revenue-icon pm-icon-blue">
+                    <svg viewBox="0 0 24 24"><use href="#pm-building"/></svg>
+                </div>
+            </div>
+            <strong>₹{{ company_revenue|floatformat:2 }}</strong>
+            <span class="pm-revenue-caption">Company subscription revenue</span>
+        </div>
+
+        <div class="pm-revenue-card">
+            <div class="pm-revenue-top">
+                <span class="pm-revenue-label">Professional Premium</span>
+                <div class="pm-revenue-icon pm-icon-orange">
+                    <svg viewBox="0 0 24 24"><use href="#pm-crown"/></svg>
+                </div>
+            </div>
+            <strong>₹{{ premium_revenue|floatformat:2 }}</strong>
+            <span class="pm-revenue-caption">Professional premium revenue</span>
+        </div>
+
+        <div class="pm-revenue-card">
+            <div class="pm-revenue-top">
+                <span class="pm-revenue-label">Course Payments</span>
+                <div class="pm-revenue-icon pm-icon-green">
+                    <svg viewBox="0 0 24 24"><use href="#pm-book"/></svg>
+                </div>
+            </div>
+            <strong>₹{{ course_revenue|floatformat:2 }}</strong>
+            <span class="pm-revenue-caption">Learning and course purchases</span>
+        </div>
+
+    </div>
+
+    <!-- FILTER -->
+    <div class="pm-filter-panel">
+        <div class="pm-filter-title">
+            <svg viewBox="0 0 24 24"><use href="#pm-filter"/></svg>
+            Filter Transactions
+        </div>
+
+        <form method="get" class="pm-filter-form">
+            <select name="status">
+                <option value="">All statuses</option>
+                <option value="CREATED" {% if selected_status == "CREATED" %}selected{% endif %}>Created</option>
+                <option value="PENDING" {% if selected_status == "PENDING" %}selected{% endif %}>Pending</option>
+                <option value="PAID" {% if selected_status == "PAID" %}selected{% endif %}>Paid</option>
+                <option value="FAILED" {% if selected_status == "FAILED" %}selected{% endif %}>Failed</option>
+                <option value="REFUNDED" {% if selected_status == "REFUNDED" %}selected{% endif %}>Refunded</option>
+            </select>
+            <button type="submit" class="pm-filter-btn">Apply Filter</button>
+        </form>
+    </div>
+
+    <!-- THREE PAYMENT CATEGORY BUTTONS -->
+    <div class="pm-category-buttons">
+
+        <button type="button"
+                class="pm-category-btn active"
+                data-section="company"
+                onclick="showPaymentSection('company', this)">
+            <svg viewBox="0 0 24 24"><use href="#pm-building"/></svg>
+            Recruiter Payments
+        </button>
+
+        <button type="button"
+                class="pm-category-btn"
+                data-section="premium"
+                onclick="showPaymentSection('premium', this)">
+            <svg viewBox="0 0 24 24"><use href="#pm-crown"/></svg>
+            Professional Premium
+        </button>
+
+        <button type="button"
+                class="pm-category-btn"
+                data-section="course"
+                onclick="showPaymentSection('course', this)">
+            <svg viewBox="0 0 24 24"><use href="#pm-book"/></svg>
+            Course Payments
+        </button>
+
+    </div>
+
+    <!-- ======================================
+         COMPANY PAYMENTS
+    ======================================= -->
+    <div id="company" class="pm-payment-section">
+
+        <section class="pm-section">
+            <div class="pm-section-header">
+                <div class="pm-section-heading">
+                    <div class="pm-section-icon">
+                        <svg viewBox="0 0 24 24"><use href="#pm-building"/></svg>
+                    </div>
+                    <div>
+                        <h2>Recruiter / Company Payments</h2>
+                        <p>Company subscription transactions</p>
+                    </div>
+                </div>
+                <span class="pm-section-tag">COMPANY REVENUE</span>
+            </div>
+
+            <div class="pm-table-wrap">
+                <table class="pm-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Plan</th>
+                            <th>Initiated By</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Refund</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for payment in company_payments %}
+                        <tr>
+                            <td class="pm-primary-cell">{{ payment.company.name }}</td>
+                            <td>{{ payment.plan.name }}</td>
+                            <td>{{ payment.initiated_by.username }}</td>
+                            <td class="pm-amount">{{ payment.currency }} {{ payment.amount }}</td>
+                            <td>
+                                <span class="pm-status
+                                    {% if payment.status == 'PAID' %}pm-status-paid
+                                    {% elif payment.status == 'PENDING' %}pm-status-pending
+                                    {% elif payment.status == 'CREATED' %}pm-status-created
+                                    {% elif payment.status == 'FAILED' %}pm-status-failed
+                                    {% elif payment.status == 'REFUNDED' %}pm-status-refunded
+                                    {% endif %}">
+                                    {{ payment.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ payment.refund_status|default:"—" }}</td>
+                            <td class="pm-secondary-cell">{{ payment.created_at|date:"d M Y H:i" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7" class="pm-empty">
+                                <div class="pm-empty-content">
+                                    <svg viewBox="0 0 24 24"><use href="#pm-empty-icon"/></svg>
+                                    No company payments found.
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ======================================
+         PROFESSIONAL PREMIUM PAYMENTS
+    ======================================= -->
+    <div id="premium" class="pm-payment-section" style="display:none;">
+
+        <section class="pm-section">
+            <div class="pm-section-header">
+                <div class="pm-section-heading">
+                    <div class="pm-section-icon" style="background:#FFF2E4;color:#E87500;">
+                        <svg viewBox="0 0 24 24"><use href="#pm-crown"/></svg>
+                    </div>
+                    <div>
+                        <h2>Professional Premium Payments</h2>
+                        <p>Premium membership transactions</p>
+                    </div>
+                </div>
+                <span class="pm-section-tag">PREMIUM REVENUE</span>
+            </div>
+
+            <div class="pm-table-wrap">
+                <table class="pm-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Plan</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Refund</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for payment in premium_payments %}
+                        <tr>
+                            <td class="pm-primary-cell">{{ payment.user.username }}</td>
+                            <td>{{ payment.plan.name }}</td>
+                            <td class="pm-amount">{{ payment.currency }} {{ payment.amount }}</td>
+                            <td>
+                                <span class="pm-status
+                                    {% if payment.status == 'PAID' %}pm-status-paid
+                                    {% elif payment.status == 'PENDING' %}pm-status-pending
+                                    {% elif payment.status == 'CREATED' %}pm-status-created
+                                    {% elif payment.status == 'FAILED' %}pm-status-failed
+                                    {% elif payment.status == 'REFUNDED' %}pm-status-refunded
+                                    {% endif %}">
+                                    {{ payment.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ payment.refund_status|default:"—" }}</td>
+                            <td class="pm-secondary-cell">{{ payment.created_at|date:"d M Y H:i" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="pm-empty">
+                                <div class="pm-empty-content">
+                                    <svg viewBox="0 0 24 24"><use href="#pm-empty-icon"/></svg>
+                                    No Premium payments found.
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ======================================
+         COURSE PAYMENTS
+    ======================================= -->
+    <div id="course" class="pm-payment-section" style="display:none;">
+
+        <section class="pm-section">
+            <div class="pm-section-header">
+                <div class="pm-section-heading">
+                    <div class="pm-section-icon" style="background:#E8F8F0;color:#15945D;">
+                        <svg viewBox="0 0 24 24"><use href="#pm-book"/></svg>
+                    </div>
+                    <div>
+                        <h2>Course Payments</h2>
+                        <p>Learning platform purchase transactions</p>
+                    </div>
+                </div>
+                <span class="pm-section-tag">COURSE REVENUE</span>
+            </div>
+
+            <div class="pm-table-wrap">
+                <table class="pm-table">
+                    <thead>
+                        <tr>
+                            <th>Learner</th>
+                            <th>Course</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment ID</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for payment in course_payments %}
+                        <tr>
+                            <td class="pm-primary-cell">{{ payment.learner.username }}</td>
+                            <td>{{ payment.course.title }}</td>
+                            <td class="pm-amount">{{ payment.currency }} {{ payment.amount }}</td>
+                            <td>
+                                <span class="pm-status
+                                    {% if payment.status == 'PAID' %}pm-status-paid
+                                    {% elif payment.status == 'PENDING' %}pm-status-pending
+                                    {% elif payment.status == 'CREATED' %}pm-status-created
+                                    {% elif payment.status == 'FAILED' %}pm-status-failed
+                                    {% elif payment.status == 'REFUNDED' %}pm-status-refunded
+                                    {% endif %}">
+                                    {{ payment.get_status_display }}
+                                </span>
+                            </td>
+                            <td class="pm-payment-id">{{ payment.provider_payment_id|default:"—" }}</td>
+                            <td class="pm-secondary-cell">{{ payment.created_at|date:"d M Y H:i" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="pm-empty">
+                                <div class="pm-empty-content">
+                                    <svg viewBox="0 0 24 24"><use href="#pm-empty-icon"/></svg>
+                                    No course payments found.
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- INFORMATION NOTE -->
+    <div class="pm-footer-note">
+        <svg viewBox="0 0 24 24"><use href="#pm-info"/></svg>
+        <div>
+            <strong>Payment information:</strong>
+            This dashboard displays payment records across recruiter subscriptions,
+            professional premium memberships, and course purchases. Use the status
+            filter to narrow down the transactions displayed.
+        </div>
+    </div>
+
+</div>
+
+<script>
+function showPaymentSection(sectionId, button) {
+
+    // Hide all payment sections
+    document.querySelectorAll('.pm-payment-section').forEach(section => {
+        section.style.display = 'none';
+    });
+
+    // Remove active class from all buttons
+    document.querySelectorAll('.pm-category-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Show selected payment section
+    const selectedSection = document.getElementById(sectionId);
+
+    if (selectedSection) {
+        selectedSection.style.display = 'block';
+    }
+
+    // Activate selected button
+    if (button) {
+        button.classList.add('active');
+    }
+}
+</script>
+
+{% endblock %}

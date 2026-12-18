@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@page {
+    size: A4;
+    margin: 16mm 17mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #273047;
+    font-size: 10pt;
+    line-height: 1.5;
+}
+
+header {
+    border-bottom: 2px solid {{ resume.accent_color }};
+    padding-bottom: 13px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 25pt;
+    color: #20283c;
+}
+
+h2 {
+    margin: 5px 0;
+    font-size: 12pt;
+    color: {{ resume.accent_color }};
+}
+
+.contact {
+    margin-top: 8px;
+    color: #657087;
+    font-size: 8.5pt;
+}
+
+.contact span {
+    margin-right: 10px;
+}
+
+section {
+    margin-top: 17px;
+    page-break-inside: auto;
+}
+
+section h3 {
+    margin: 0 0 9px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #dfe3eb;
+    color: {{ resume.accent_color }};
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.item {
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+}
+
+.item strong {
+    color: #273047;
+}
+
+.muted {
+    color: #778197;
+    font-size: 9pt;
+}
+
+.skills span {
+    display: inline-block;
+    margin: 2px 4px 3px 0;
+    padding: 4px 7px;
+    border: 1px solid #dce1eb;
+    border-radius: 3px;
+    font-size: 8.5pt;
+}
+
+p {
+    margin: 4px 0;
+    overflow-wrap: break-word;
+}
+
+ul {
+    padding-left: 18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>{{ resume.full_name|default:resume.user.username }}</h1>
+
+    {% if resume.headline %}
+        <h2>{{ resume.headline }}</h2>
+    {% endif %}
+
+    <div class="contact">
+        {% if resume.email %}<span>{{ resume.email }}</span>{% endif %}
+        {% if resume.phone %}<span>{{ resume.phone }}</span>{% endif %}
+        {% if resume.location %}<span>{{ resume.location }}</span>{% endif %}
+        {% if resume.linkedin_url %}<span>{{ resume.linkedin_url }}</span>{% endif %}
+        {% if resume.github_url %}<span>{{ resume.github_url }}</span>{% endif %}
+        {% if resume.portfolio_url %}<span>{{ resume.portfolio_url }}</span>{% endif %}
+        {% if resume.website %}<span>{{ resume.website }}</span>{% endif %}
+    </div>
+</header>
+
+{% if resume.professional_summary %}
+<section>
+    <h3>Professional Summary</h3>
+    <p>{{ resume.professional_summary|linebreaksbr }}</p>
+</section>
+{% endif %}
+
+{% if resume.content.skills %}
+<section>
+    <h3>Skills</h3>
+    <div class="skills">
+        {% for skill in resume.content.skills %}
+            <span>{% if skill.name %}{{ skill.name }}{% else %}{{ skill }}{% endif %}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+{% if resume.content.experience %}
+<section>
+    <h3>Work Experience</h3>
+    {% for item in resume.content.experience %}
+        <div class="item">
+            <strong>{{ item.title }}</strong>
+            <span class="muted">
+                | {{ item.company }}
+                | {{ item.start_date }} – {% if item.is_current %}Present{% else %}{{ item.end_date }}{% endif %}
+            </span>
+            <p>{{ item.description|linebreaksbr }}</p>
+        </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% if resume.content.education %}
+<section>
+    <h3>Education</h3>
+    {% for item in resume.content.education %}
+        <div class="item">
+            <strong>{{ item.qualification }}</strong>
+            <p>{{ item.institution }} — {{ item.field_of_study }}</p>
+            <p class="muted">{{ item.start_date }} – {{ item.end_date }} | {{ item.grade }}</p>
+        </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% if resume.content.projects %}
+<section>
+    <h3>Projects</h3>
+    {% for item in resume.content.projects %}
+        <div class="item">
+            <strong>{{ item.name }}</strong>
+            <p class="muted">{{ item.technologies }}</p>
+            <p>{{ item.description|linebreaksbr }}</p>
+            {% if item.url %}<p>{{ item.url }}</p>{% endif %}
+        </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% if resume.content.certifications %}
+<section>
+    <h3>Certifications</h3>
+    {% for item in resume.content.certifications %}
+        <div class="item">
+            <strong>{{ item.name }}</strong>
+            <p>{{ item.organization }} | {{ item.issue_date }}</p>
+            {% if item.credential_url %}<p>{{ item.credential_url }}</p>{% endif %}
+        </div>
+    {% endfor %}
+</section>
+{% endif %}
+
+{% if resume.content.achievements %}
+<section>
+    <h3>Achievements</h3>
+    <ul>
+        {% for item in resume.content.achievements %}
+            <li>{% if item.description %}{{ item.description }}{% else %}{{ item }}{% endif %}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if resume.content.languages %}
+<section>
+    <h3>Languages</h3>
+    {% for item in resume.content.languages %}
+        <p>{{ item.name }} — {{ item.proficiency }}</p>
+    {% endfor %}
+</section>
+{% endif %}
+
+</body>
+</html>

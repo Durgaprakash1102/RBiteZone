@@ -1,0 +1,685 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Discover Companies | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --co-navy: #123B78;
+    --co-dark: #0B2854;
+    --co-blue: #0876C9;
+    --co-orange: #FF8500;
+    --co-text: #202D40;
+    --co-muted: #77869A;
+    --co-border: #E5EAF2;
+    --co-bg: #F4F7FC;
+}
+
+.company-page,
+.company-page * { box-sizing: border-box; }
+
+.company-page {
+    min-height: 100vh;
+    padding-bottom: 45px;
+    background: var(--co-bg);
+    color: var(--co-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.company-page a { text-decoration: none; }
+
+/* HERO */
+
+.company-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 49px 20px 76px;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(255,255,255,.15), transparent 25%),
+        radial-gradient(circle at 5% 100%, rgba(255,133,0,.15), transparent 30%),
+        linear-gradient(120deg,#0B2854 0%,#123B78 52%,#0876C9 100%);
+    color: #fff;
+}
+
+.company-hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -90px;
+    bottom: -170px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.035),
+                0 0 0 70px rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.company-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.company-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,.27);
+    border-radius: 30px;
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.company-hero-label::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--co-orange);
+}
+
+.company-hero h1 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: clamp(31px,5vw,45px);
+    font-weight: 850;
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+}
+
+.company-hero h1 span { color: #FFC16B; }
+
+.company-hero p {
+    max-width: 620px;
+    margin: 0 auto 25px;
+    color: rgba(255,255,255,.84);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* SEARCH */
+
+.company-search {
+    max-width: 710px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    margin: auto;
+    border: 1px solid rgba(255,255,255,.55);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 14px 35px rgba(0,0,0,.18);
+}
+
+.company-search-icon {
+    padding-left: 12px;
+    color: #8190A5;
+    font-size: 20px;
+}
+
+.company-search input {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--co-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.company-search input::placeholder { color: #9AA5B4; }
+
+.company-search button {
+    min-width: 125px;
+    height: 45px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--co-orange);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.company-search button:hover {
+    background: #E87500;
+    transform: translateY(-1px);
+}
+
+/* MAIN */
+
+.company-main {
+    position: relative;
+    width: min(1160px,calc(100% - 40px));
+    margin: -29px auto 0;
+}
+
+/* TOOLBAR */
+
+.company-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 21px;
+    margin-bottom: 20px;
+    border: 1px solid var(--co-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(18,59,120,.05);
+}
+
+.company-toolbar h2 {
+    margin: 0;
+    color: var(--co-navy);
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.company-toolbar p {
+    margin: 4px 0 0;
+    color: var(--co-muted);
+    font-size: 11px;
+}
+
+.company-create-btn {
+    min-height: 41px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: var(--co-navy);
+    color: #fff !important;
+    font-size: 11px;
+    font-weight: 850;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.company-create-btn:hover {
+    background: var(--co-dark);
+    transform: translateY(-2px);
+}
+
+/* COMPANY GRID */
+
+.company-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+/* COMPANY CARD */
+
+.company-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--co-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(18,59,120,.04);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.company-card:hover {
+    transform: translateY(-4px);
+    border-color: #B8D1ED;
+    box-shadow: 0 12px 30px rgba(18,59,120,.10);
+}
+
+.company-card-accent {
+    height: 4px;
+    background: linear-gradient(90deg,var(--co-navy),var(--co-blue),var(--co-orange));
+}
+
+.company-card-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 19px;
+}
+
+.company-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 15px;
+}
+
+.company-logo-wrapper {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid #E2EAF4;
+    border-radius: 12px;
+    background: #F7F9FC;
+}
+
+.company-logo {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    object-fit: contain;
+}
+
+.company-logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#EAF2FC,#DCEBFA);
+    color: var(--co-navy);
+    font-size: 24px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.company-card-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.company-name {
+    margin: 2px 0 7px;
+    color: var(--co-navy);
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.company-name a { color: inherit; }
+.company-name a:hover { color: var(--co-blue); }
+
+.company-industry {
+    display: inline-block;
+    padding: 5px 9px;
+    border: 1px solid #DCE8F5;
+    border-radius: 6px;
+    background: #EEF4FB;
+    color: var(--co-navy);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.company-tagline {
+    min-height: 55px;
+    margin: 0 0 15px;
+    color: #68778B;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.company-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 13px;
+    margin-top: auto;
+    border-top: 1px solid #EDF0F5;
+}
+
+.company-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #65748A;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.company-detail-icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: #EFF5FC;
+    color: var(--co-blue);
+    font-size: 12px;
+}
+
+.company-card-footer {
+    padding: 12px 19px;
+    border-top: 1px solid #EDF0F5;
+    background: #FAFBFD;
+}
+
+.company-view-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--co-blue);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.company-view-link span:last-child {
+    font-size: 17px;
+    transition: transform .2s ease;
+}
+
+.company-card:hover .company-view-link span:last-child {
+    transform: translateX(4px);
+}
+
+/* EMPTY STATE */
+
+.company-empty {
+    grid-column: 1 / -1;
+    padding: 55px 22px;
+    border: 1px solid var(--co-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 17px rgba(18,59,120,.04);
+    text-align: center;
+}
+
+.company-empty-icon {
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 17px;
+    border-radius: 19px;
+    background: #EAF2FC;
+    color: var(--co-navy);
+    font-size: 28px;
+}
+
+.company-empty h3 {
+    margin: 0 0 8px;
+    color: var(--co-navy);
+    font-size: 20px;
+    font-weight: 850;
+}
+
+.company-empty p {
+    max-width: 430px;
+    margin: 0 auto 18px;
+    color: var(--co-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.company-empty a {
+    color: var(--co-blue);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .company-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width: 600px) {
+    .company-hero { padding: 39px 15px 62px; }
+    .company-hero p { font-size: 12px; }
+
+    .company-search { flex-wrap: wrap; }
+    .company-search input { flex: 1; }
+    .company-search button { width: 100%; }
+
+    .company-main { width: calc(100% - 26px); }
+
+    .company-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .company-create-btn { width: 100%; }
+
+    .company-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .company-card-content { padding: 17px; }
+    .company-tagline { min-height: auto; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .company-page *,
+    .company-page *::before,
+    .company-page *::after {
+        transition: none !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="company-page">
+
+    <!-- HERO -->
+    <section class="company-hero">
+        <div class="company-hero-inner">
+
+            <span class="company-hero-label">
+                Explore the professional world
+            </span>
+
+            <h1>Discover <span>Companies.</span></h1>
+
+            <p>
+                Explore organizations, learn about their work, discover
+                their culture, and find companies where your next career
+                opportunity could begin.
+            </p>
+
+            <form method="get" action="" class="company-search" role="search">
+
+                <span class="company-search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search by company name, industry..."
+                    aria-label="Search companies"
+                >
+
+                <button type="submit">Search Companies →</button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="company-main">
+
+        <!-- TOOLBAR -->
+        <div class="company-toolbar">
+
+            <div>
+                <h2>Explore organizations</h2>
+                <p>
+                    Discover companies and learn more about their businesses.
+                </p>
+            </div>
+
+            {% if user.is_authenticated and user.role == "RECRUITER" %}
+
+                <a class="company-create-btn"
+                   href="{% url 'core:company_create' %}">
+                    <span>＋</span>
+                    Create Company Page
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- COMPANY CARDS -->
+        <section class="company-grid" aria-label="Companies">
+
+            {% for company in companies %}
+
+                <article class="company-card">
+
+                    <div class="company-card-accent"></div>
+
+                    <div class="company-card-content">
+
+                        <!-- COMPANY HEADER -->
+                        <div class="company-card-top">
+
+                            <div class="company-logo-wrapper">
+
+                                {% if company.logo %}
+
+                                    <img
+                                        class="company-logo"
+                                        src="{{ company.logo.url }}"
+                                        alt="{{ company.name }} logo"
+                                        loading="lazy"
+                                    >
+
+                                {% else %}
+
+                                    <div class="company-logo-fallback">
+                                        {{ company.name|first|upper }}
+                                    </div>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="company-card-heading">
+
+                                <h3 class="company-name">
+                                    <a href="{% url 'core:company_detail' company.slug %}">
+                                        {{ company.name }}
+                                    </a>
+                                </h3>
+
+                                {% if company.industry %}
+                                    <span class="company-industry">
+                                        {{ company.industry }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        <!-- TAGLINE -->
+                        <p class="company-tagline">
+
+                            {% if company.tagline %}
+
+                                {{ company.tagline|truncatewords:22 }}
+
+                            {% else %}
+
+                                Discover more about {{ company.name }} and
+                                explore its opportunities on RBiteZone.
+
+                            {% endif %}
+
+                        </p>
+
+                        <!-- COMPANY DETAILS -->
+                        <div class="company-details">
+
+                            {% if company.headquarters %}
+
+                                <div class="company-detail">
+                                    <span class="company-detail-icon">⌖</span>
+                                    <span>{{ company.headquarters }}</span>
+                                </div>
+
+                            {% endif %}
+
+                            <div class="company-detail">
+                                <span class="company-detail-icon">▣</span>
+                                <span>
+                                    {{ company.industry|default:"Industry not specified" }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CARD FOOTER -->
+                    <div class="company-card-footer">
+
+                        <a class="company-view-link"
+                           href="{% url 'core:company_detail' company.slug %}">
+
+                            <span>View Company Profile</span>
+                            <span>→</span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="company-empty">
+
+                    <div class="company-empty-icon">▣</div>
+
+                    <h3>No companies found</h3>
+
+                    <p>
+                        {% if query %}
+                            We couldn't find companies matching "{{ query }}".
+                            Try another company name or industry.
+                        {% else %}
+                            There are currently no companies to display.
+                            Check back later for new organizations.
+                        {% endif %}
+                    </p>
+
+                    {% if query %}
+                        <a href="{% url 'core:company_list' %}">
+                            Clear search and explore companies
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

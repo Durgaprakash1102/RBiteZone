@@ -1,0 +1,733 @@
+
+{% extends "core/base.html" %}
+{% block title %}User Management | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+/* =====================================================
+   RBITEZONE — USER MANAGEMENT
+===================================================== */
+
+.platform-admin,
+.platform-admin * {
+    box-sizing: border-box;
+}
+
+.platform-admin {
+    --navy: #123B78;
+    --blue: #0876C9;
+    --orange: #FF8500;
+    --orange-dark: #E87500;
+    --text: #25344A;
+    --muted: #78869B;
+    --border: #E7ECF3;
+    --bg: #F4F7FC;
+    --green: #119968;
+    --red: #D94B4B;
+
+    width: 100%;
+    max-width: 1350px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--text);
+    overflow: hidden;
+}
+
+.platform-admin h1,
+.platform-admin p,
+.platform-admin strong,
+.platform-admin small {
+    overflow-wrap: anywhere;
+}
+
+/* HEADER */
+
+.admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    color: white;
+    background: linear-gradient(120deg, #102F63, #15569A 65%, #0876C9);
+    box-shadow: 0 10px 25px rgba(18,59,120,.12);
+}
+
+.admin-page-header-content {
+    min-width: 0;
+}
+
+.admin-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #FFD27B;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.admin-page-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 850;
+    letter-spacing: -.6px;
+}
+
+.admin-page-header p {
+    margin: 7px 0 0;
+    color: rgba(255,255,255,.78);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.admin-header-icon {
+    display: grid;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 14px;
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    font-size: 21px;
+}
+
+/* FILTER PANEL */
+
+.admin-filter-panel {
+    padding: 19px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25,45,75,.035);
+}
+
+.admin-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.admin-filter-heading i {
+    color: var(--blue);
+    font-size: 14px;
+}
+
+.admin-filter-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.admin-filter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.admin-filter > div {
+    min-width: 0;
+}
+
+.admin-filter label {
+    display: block;
+    margin-bottom: 7px;
+    color: #65748A;
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.admin-filter input,
+.admin-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 11px;
+    border: 1px solid #DFE6EF;
+    border-radius: 8px;
+    outline: none;
+    color: var(--text);
+    background: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.admin-filter input:focus,
+.admin-filter select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+}
+
+.admin-filter button,
+.admin-filter > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.admin-filter button {
+    color: white;
+    background: var(--navy);
+}
+
+.admin-filter button:hover {
+    background: var(--blue);
+}
+
+.admin-filter > a {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: #fff;
+}
+
+.admin-filter > a:hover {
+    border-color: #C5D9ED;
+    color: var(--navy);
+    background: #F5F9FD;
+}
+
+/* TABLE PANEL */
+
+.admin-table-panel {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25,45,75,.035);
+}
+
+.admin-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.admin-table-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.admin-table-heading p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.admin-table-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: var(--blue);
+    background: #EAF4FC;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* TABLE */
+
+.admin-table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid #EDF0F5;
+    border-radius: 9px;
+    scrollbar-width: thin;
+    scrollbar-color: #C5D4E4 transparent;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table thead {
+    background: #F6F8FC;
+}
+
+.admin-table th {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    color: #7D8BA0;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #EDF1F6;
+    color: #536278;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr {
+    transition: background .15s ease;
+}
+
+.admin-table tbody tr:hover {
+    background: #F8FAFD;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table td strong {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.admin-table td small {
+    display: block;
+    margin-top: 4px;
+    color: #96A2B2;
+    font-size: 10px;
+}
+
+.admin-table td:nth-child(2) {
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+
+.admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 850;
+    white-space: nowrap;
+}
+
+.admin-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.admin-status.active {
+    color: #087A50;
+    background: #E5F7EF;
+}
+
+.admin-status.inactive {
+    color: #BD3434;
+    background: #FFF0F0;
+}
+
+.admin-boolean {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.admin-boolean.yes {
+    color: #087A50;
+    background: #E5F7EF;
+}
+
+.admin-boolean.no {
+    color: #BD3434;
+    background: #FFF0F0;
+}
+
+/* ACTIONS */
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.admin-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 29px;
+    padding: 6px 10px;
+    border: 1px solid #D5E8F8;
+    border-radius: 6px;
+    color: var(--blue);
+    background: #EDF6FD;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.admin-actions button:hover {
+    border-color: var(--blue);
+    color: #fff;
+    background: var(--blue);
+}
+
+.admin-actions button.danger {
+    border-color: #F4D6D6;
+    color: #C43D3D;
+    background: #FFF1F1;
+}
+
+.admin-actions button.danger:hover {
+    border-color: var(--red);
+    color: #fff;
+    background: var(--red);
+}
+
+.admin-protected {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 6px;
+    color: #8B6A17;
+    background: #FFF6DF;
+    font-size: 9px;
+    font-weight: 850;
+}
+
+/* EMPTY STATE */
+
+.admin-table-empty {
+    padding: 35px 15px !important;
+    color: var(--muted) !important;
+    text-align: center;
+}
+
+.admin-table-empty i {
+    display: block;
+    margin-bottom: 9px;
+    color: #A8B6C8;
+    font-size: 23px;
+}
+
+/* PAGINATION */
+
+.admin-pagination {
+    margin-top: 17px;
+}
+
+/* TABLET */
+
+@media(max-width: 900px) {
+    .platform-admin {
+        padding: 19px;
+    }
+
+    .admin-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-filter button,
+    .admin-filter > a {
+        width: 100%;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .platform-admin {
+        padding: 12px;
+    }
+
+    .admin-page-header {
+        padding: 19px;
+    }
+
+    .admin-header-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 17px;
+    }
+
+    .admin-filter {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-filter-panel,
+    .admin-table-panel {
+        padding: 14px;
+    }
+
+    .admin-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width: 360px) {
+    .platform-admin {
+        padding: 8px;
+    }
+
+    .admin-page-header {
+        padding: 15px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 22px;
+    }
+
+    .admin-filter-panel,
+    .admin-table-panel {
+        padding: 11px;
+    }
+}
+</style>
+
+<div class="platform-admin">
+
+    <!-- PAGE HEADER -->
+    <div class="admin-page-header">
+        <div class="admin-page-header-content">
+            <span class="admin-eyebrow">
+                RBITEZONE PLATFORM OPERATIONS
+            </span>
+
+            <h1>User Management</h1>
+
+            <p>
+                Search, review and manage all RBiteZone accounts
+                from one centralized workspace.
+            </p>
+        </div>
+
+        <div class="admin-header-icon">
+            <i class="fa-solid fa-users-gear"></i>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <section class="admin-filter-panel">
+
+        <div class="admin-filter-heading">
+            <i class="fa-solid fa-filter"></i>
+            <h2>Search and Filter Users</h2>
+        </div>
+
+        <form method="get" class="admin-filter">
+
+            <div>
+                {{ form.q.label_tag }}
+                {{ form.q }}
+            </div>
+
+            <div>
+                {{ form.role.label_tag }}
+                {{ form.role }}
+            </div>
+
+            <div>
+                {{ form.status.label_tag }}
+                {{ form.status }}
+            </div>
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                &nbsp; Apply Filters
+            </button>
+
+            <a href="{% url 'core:platform_users' %}">
+                <i class="fa-solid fa-rotate-left"></i>
+                &nbsp; Reset
+            </a>
+
+        </form>
+    </section>
+
+    <!-- USER DIRECTORY -->
+    <section class="admin-table-panel">
+
+        <div class="admin-table-heading">
+            <div>
+                <h2>User Directory</h2>
+                <p>Account details, verification status and administrative actions.</p>
+            </div>
+
+            <span class="admin-table-label">
+                <i class="fa-solid fa-shield-halved"></i>
+                Admin Access
+            </span>
+        </div>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Verified</th>
+                        <th>Approved</th>
+                        <th>Account</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for item in users %}
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ item.get_full_name|default:item.username }}
+                            </strong>
+                            <small>@{{ item.username }}</small>
+                        </td>
+
+                        <td>{{ item.email }}</td>
+
+                        <td>{{ item.get_role_display }}</td>
+
+                        <td>
+                            {% if item.email_verified %}
+                                <span class="admin-boolean yes">Yes</span>
+                            {% else %}
+                                <span class="admin-boolean no">No</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.is_approved %}
+                                <span class="admin-boolean yes">Yes</span>
+                            {% else %}
+                                <span class="admin-boolean no">No</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.is_active %}
+                                <span class="admin-status active">Active</span>
+                            {% else %}
+                                <span class="admin-status inactive">Suspended</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.created_at|date:"d M Y" }}</td>
+
+                        <td>
+                            {% if item.role != "SUPERUSER" and not item.is_superuser %}
+
+                                <div class="admin-actions">
+
+                                    {% if not item.is_approved %}
+                                        <form method="post"
+                                              action="{% url 'core:platform_user_action' item.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="approve">
+                                            <button type="submit">
+                                                <i class="fa-solid fa-check"></i>
+                                                Approve
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                    {% if item.is_active %}
+                                        <form method="post"
+                                              action="{% url 'core:platform_user_action' item.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="suspend">
+                                            <button type="submit"
+                                                    class="danger"
+                                                    onclick="return confirm('Suspend this account?')">
+                                                <i class="fa-solid fa-ban"></i>
+                                                Suspend
+                                            </button>
+                                        </form>
+                                    {% else %}
+                                        <form method="post"
+                                              action="{% url 'core:platform_user_action' item.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="reactivate">
+                                            <button type="submit">
+                                                <i class="fa-solid fa-rotate"></i>
+                                                Reactivate
+                                            </button>
+                                        </form>
+                                    {% endif %}
+
+                                </div>
+
+                            {% else %}
+                                <span class="admin-protected">
+                                    <i class="fa-solid fa-lock"></i>
+                                    Protected
+                                </span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="admin-table-empty">
+                            <i class="fa-solid fa-users"></i>
+                            No users found.
+                        </td>
+                    </tr>
+                {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="admin-pagination">
+            {% include "core/superuser/_pagination.html" %}
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

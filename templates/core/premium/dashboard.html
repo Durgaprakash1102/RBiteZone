@@ -1,0 +1,975 @@
+
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="analytics-page">
+
+    <!-- Page Header -->
+    <section class="analytics-hero">
+        <div class="analytics-hero-content">
+            <span class="analytics-eyebrow">CAREER INSIGHTS</span>
+            <h1>Professional Analytics</h1>
+            <p>
+                Understand who's viewing your profile and how often people
+                are exploring your professional presence.
+            </p>
+        </div>
+
+        <div class="analytics-hero-icon">
+            <span>↗</span>
+            <small>PROFILE<br>INSIGHTS</small>
+        </div>
+    </section>
+
+    <!-- Premium Status -->
+    {% if is_premium %}
+        <div class="premium-status">
+            <div class="premium-status-icon">♛</div>
+            <div>
+                <strong>Premium Membership Active</strong>
+                <p>
+                    You have access to your available profile analytics.
+                    {% if subscription.ends_at %}
+                        Valid until {{ subscription.ends_at|date:"M d, Y" }}.
+                    {% endif %}
+                </p>
+            </div>
+            <span class="premium-status-label">PREMIUM</span>
+        </div>
+    {% else %}
+        <div class="upgrade-banner">
+            <div class="upgrade-banner-icon">♛</div>
+            <div class="upgrade-banner-content">
+                <span class="upgrade-label">UNLOCK MORE INSIGHTS</span>
+                <h2>See who's interested in your profile</h2>
+                <p>
+                    Free members can preview up to three recorded viewer
+                    entries. Upgrade to see the full available history.
+                </p>
+            </div>
+            <a href="{% url 'core:premium_plans' %}" class="upgrade-btn">
+                Explore Premium <span>→</span>
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- Analytics Overview -->
+    <section class="analytics-overview">
+        <div class="section-heading">
+            <div>
+                <span class="section-kicker">YOUR PERFORMANCE</span>
+                <h2>Profile Overview</h2>
+            </div>
+            <span class="overview-caption">Lifetime recorded activity</span>
+        </div>
+
+        <div class="analytics-grid">
+
+            <article class="metric-card profile-metric">
+                <div class="metric-top">
+                    <div class="metric-icon">◉</div>
+                    <span class="metric-tag">PROFILE</span>
+                </div>
+                <div class="metric-value">{{ profile_view_count }}</div>
+                <h3>Profile Views</h3>
+                <p>Total recorded profile views.</p>
+                <div class="metric-bottom">
+                    <span>People exploring your profile</span>
+                    <span class="metric-arrow">↗</span>
+                </div>
+            </article>
+
+            <article class="metric-card contact-metric">
+                <div class="metric-top">
+                    <div class="metric-icon">⌕</div>
+                    <span class="metric-tag">CONTACT</span>
+                </div>
+                <div class="metric-value">{{ contact_view_count }}</div>
+                <h3>Contact Views</h3>
+                <p>Total recorded contact-detail views.</p>
+                <div class="metric-bottom">
+                    <span>People viewing your contact details</span>
+                    <span class="metric-arrow">↗</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Profile Viewers -->
+    <section class="viewer-section">
+        <div class="viewer-section-header">
+            <div class="viewer-heading-icon">◉</div>
+            <div>
+                <span class="section-kicker">PROFILE ACTIVITY</span>
+                <h2>People who viewed your profile</h2>
+                <p>Discover who's exploring your professional profile.</p>
+            </div>
+            <span class="viewer-total">{{ profile_view_count }} views</span>
+        </div>
+
+        <div class="viewer-list">
+            {% for item in profile_views %}
+                <article class="viewer-row">
+                    <div class="viewer-person">
+                        <div class="viewer-avatar">
+                            {% if item.viewer %}
+                                {{ item.viewer.get_full_name|default:item.viewer.username|first|upper }}
+                            {% else %}
+                                ?
+                            {% endif %}
+                        </div>
+                        <div class="viewer-person-info">
+                            {% if item.viewer %}
+                                <a href="{% url 'core:public_profile' item.viewer.pk %}">
+                                    {{ item.viewer.get_full_name|default:item.viewer.username }}
+                                </a>
+                                <span>RBiteZone member</span>
+                            {% else %}
+                                <strong>Anonymous visitor or deleted account</strong>
+                                <span>Profile visitor</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="viewer-date">
+                        <span>VIEWED ON</span>
+                        <time>{{ item.viewed_at|date:"M d, Y H:i" }}</time>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-viewers">
+                    <div class="empty-viewers-icon">◉</div>
+                    <h3>No profile views yet</h3>
+                    <p>
+                        Your profile viewer activity will appear here
+                        when someone visits your profile.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if not is_premium and profile_view_count > 3 %}
+            <div class="locked-insights">
+                <div class="locked-icon">🔒</div>
+                <div>
+                    <strong>More profile viewers are waiting</strong>
+                    <p>Some viewer entries are hidden on your current plan.</p>
+                </div>
+                <a href="{% url 'core:premium_plans' %}">
+                    Unlock all viewers →
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Contact Viewers -->
+    <section class="viewer-section">
+        <div class="viewer-section-header">
+            <div class="viewer-heading-icon contact-heading-icon">⌕</div>
+            <div>
+                <span class="section-kicker">CONTACT ACTIVITY</span>
+                <h2>People who viewed your contact details</h2>
+                <p>See who's interested in getting in touch with you.</p>
+            </div>
+            <span class="viewer-total">{{ contact_view_count }} views</span>
+        </div>
+
+        <div class="viewer-list">
+            {% for item in contact_views %}
+                <article class="viewer-row">
+                    <div class="viewer-person">
+                        <div class="viewer-avatar contact-avatar">
+                            {% if item.viewer %}
+                                {{ item.viewer.get_full_name|default:item.viewer.username|first|upper }}
+                            {% else %}
+                                ?
+                            {% endif %}
+                        </div>
+                        <div class="viewer-person-info">
+                            {% if item.viewer %}
+                                <a href="{% url 'core:public_profile' item.viewer.pk %}">
+                                    {{ item.viewer.get_full_name|default:item.viewer.username }}
+                                </a>
+                                <span>RBiteZone member</span>
+                            {% else %}
+                                <strong>Anonymous visitor or deleted account</strong>
+                                <span>Contact detail visitor</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="viewer-date">
+                        <span>VIEWED ON</span>
+                        <time>{{ item.viewed_at|date:"M d, Y H:i" }}</time>
+                    </div>
+                </article>
+            {% empty %}
+                <div class="empty-viewers">
+                    <div class="empty-viewers-icon">⌕</div>
+                    <h3>No contact views yet</h3>
+                    <p>
+                        When someone views your contact details,
+                        their activity will appear here.
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if not is_premium and contact_view_count > 3 %}
+            <div class="locked-insights">
+                <div class="locked-icon">🔒</div>
+                <div>
+                    <strong>Unlock your complete contact insights</strong>
+                    <p>Upgrade to see all available contact viewer entries.</p>
+                </div>
+                <a href="{% url 'core:premium_plans' %}">
+                    Upgrade now →
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="analytics-footer">
+        <div>
+            <span>GROW YOUR PROFESSIONAL PRESENCE</span>
+            <h2>Make every profile visit count.</h2>
+            <p>Keep your professional profile updated and discover new opportunities.</p>
+        </div>
+        <div class="footer-decoration">RB</div>
+    </section>
+
+</div>
+
+<style>
+.analytics-page {
+    --an-navy: #123B78;
+    --an-blue: #0876C9;
+    --an-orange: #FF8500;
+    --an-bg: #F4F7FC;
+    --an-text: #25344A;
+    --an-muted: #78869B;
+    --an-border: #E7ECF3;
+
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 20px 42px;
+    color: var(--an-text);
+}
+
+/* Hero */
+
+.analytics-hero {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    padding: 30px 34px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #123B78, #0876C9);
+    color: #fff;
+}
+
+.analytics-hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: 110px;
+    top: -145px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                0 0 0 58px rgba(255,255,255,.025);
+}
+
+.analytics-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.analytics-eyebrow,
+.section-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.analytics-eyebrow {
+    color: #FFD27D;
+    margin-bottom: 9px;
+}
+
+.analytics-hero h1 {
+    margin: 0 0 9px;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 850;
+    color: #fff;
+    letter-spacing: -.8px;
+}
+
+.analytics-hero p {
+    max-width: 570px;
+    margin: 0;
+    color: rgba(255,255,255,.8);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.analytics-hero-icon {
+    position: relative;
+    z-index: 1;
+    width: 105px;
+    height: 105px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+}
+
+.analytics-hero-icon span {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.analytics-hero-icon small {
+    margin-top: 7px;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* Premium */
+
+.premium-status,
+.upgrade-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 17px 20px;
+    border-radius: 13px;
+}
+
+.premium-status {
+    border: 1px solid #EBD69F;
+    background: #FFFAEC;
+}
+
+.premium-status-icon,
+.upgrade-banner-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #FFF0C5;
+    color: #B77908;
+    font-size: 23px;
+}
+
+.premium-status strong {
+    color: #77510B;
+    font-size: 14px;
+}
+
+.premium-status p {
+    margin: 4px 0 0;
+    color: #927746;
+    font-size: 12px;
+}
+
+.premium-status-label {
+    margin-left: auto;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #F5E2AC;
+    color: #805A13;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: .8px;
+}
+
+.upgrade-banner {
+    border: 1px solid #F2D9AF;
+    background: linear-gradient(110deg, #FFF9EC, #FFF3DE);
+}
+
+.upgrade-banner-icon {
+    width: 48px;
+    height: 48px;
+    background: #FFE8B9;
+    font-size: 25px;
+}
+
+.upgrade-banner-content {
+    flex: 1;
+}
+
+.upgrade-label {
+    color: #B8750B;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.upgrade-banner h2 {
+    margin: 4px 0;
+    color: #49391F;
+    font-size: 17px;
+    font-weight: 850;
+}
+
+.upgrade-banner p {
+    margin: 0;
+    color: #897858;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.upgrade-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    background: var(--an-orange);
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.upgrade-btn:hover {
+    background: #E87500;
+    transform: translateY(-2px);
+}
+
+/* Overview */
+
+.analytics-overview {
+    margin-top: 29px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.section-kicker {
+    margin-bottom: 5px;
+    color: var(--an-blue);
+    font-size: 9px;
+}
+
+.section-heading h2,
+.viewer-section-header h2 {
+    margin: 0;
+    color: var(--an-navy);
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: -.4px;
+}
+
+.overview-caption {
+    color: var(--an-muted);
+    font-size: 11px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 22px 17px;
+    border: 1px solid var(--an-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(20,54,95,.035);
+    transition: .2s;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(20,54,95,.08);
+}
+
+.metric-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.metric-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #EAF3FF;
+    color: var(--an-blue);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.contact-metric .metric-icon {
+    background: #FFF1E2;
+    color: var(--an-orange);
+}
+
+.metric-tag {
+    color: #91A0B4;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.metric-value {
+    margin-top: 17px;
+    color: var(--an-navy);
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.5px;
+}
+
+.metric-card h3 {
+    margin: 7px 0 4px;
+    color: var(--an-text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.metric-card > p {
+    margin: 0;
+    color: var(--an-muted);
+    font-size: 11px;
+}
+
+.metric-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 17px;
+    padding-top: 12px;
+    border-top: 1px solid #EDF1F6;
+    color: #8997AA;
+    font-size: 10px;
+}
+
+.metric-arrow {
+    color: var(--an-orange);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+/* Viewer Sections */
+
+.viewer-section {
+    margin-top: 23px;
+    padding: 21px;
+    border: 1px solid var(--an-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(20,54,95,.035);
+}
+
+.viewer-section-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #EDF1F6;
+}
+
+.viewer-heading-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #EAF3FF;
+    color: var(--an-blue);
+    font-size: 23px;
+}
+
+.contact-heading-icon {
+    background: #FFF1E2;
+    color: var(--an-orange);
+}
+
+.viewer-section-header > div:nth-child(2) {
+    flex: 1;
+}
+
+.viewer-section-header h2 {
+    font-size: 16px;
+}
+
+.viewer-section-header p {
+    margin: 5px 0 0;
+    color: var(--an-muted);
+    font-size: 11px;
+}
+
+.viewer-total {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #EEF4FC;
+    color: var(--an-navy);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.viewer-list {
+    padding-top: 5px;
+}
+
+.viewer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px 4px;
+    border-bottom: 1px solid #F0F2F6;
+}
+
+.viewer-row:last-child {
+    border-bottom: 0;
+}
+
+.viewer-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.viewer-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D9EAFE, #A9CEFA);
+    color: var(--an-navy);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.contact-avatar {
+    background: linear-gradient(135deg, #FFE8CE, #FFD09D);
+    color: #A95A00;
+}
+
+.viewer-person-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.viewer-person-info a,
+.viewer-person-info strong {
+    overflow-wrap: anywhere;
+    color: var(--an-navy);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.viewer-person-info a:hover {
+    color: var(--an-orange);
+}
+
+.viewer-person-info span {
+    color: var(--an-muted);
+    font-size: 10px;
+}
+
+.viewer-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.viewer-date span {
+    color: #A1ADBD;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .8px;
+}
+
+.viewer-date time {
+    color: #68788E;
+    font-size: 11px;
+}
+
+/* Empty State */
+
+.empty-viewers {
+    padding: 28px 15px;
+    text-align: center;
+}
+
+.empty-viewers-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border-radius: 15px;
+    background: #EEF4FC;
+    color: var(--an-blue);
+    font-size: 25px;
+}
+
+.empty-viewers h3 {
+    margin: 0 0 6px;
+    color: var(--an-navy);
+    font-size: 14px;
+    font-weight: 850;
+}
+
+.empty-viewers p {
+    max-width: 370px;
+    margin: 0 auto;
+    color: var(--an-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Locked Insights */
+
+.locked-insights {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 13px 15px;
+    border: 1px solid #F3DEB9;
+    border-radius: 10px;
+    background: #FFFAF0;
+}
+
+.locked-icon {
+    font-size: 19px;
+}
+
+.locked-insights > div:nth-child(2) {
+    flex: 1;
+}
+
+.locked-insights strong {
+    color: #77510B;
+    font-size: 11px;
+}
+
+.locked-insights p {
+    margin: 3px 0 0;
+    color: #9A835C;
+    font-size: 10px;
+}
+
+.locked-insights a {
+    color: #B66B00;
+    font-size: 10px;
+    font-weight: 850;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.locked-insights a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+
+.analytics-footer {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 23px;
+    padding: 23px 27px;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #123B78, #075FAD);
+    color: #fff;
+}
+
+.analytics-footer > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.analytics-footer span {
+    color: #FFD17A;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+}
+
+.analytics-footer h2 {
+    margin: 7px 0 5px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 850;
+}
+
+.analytics-footer p {
+    margin: 0;
+    color: rgba(255,255,255,.75);
+    font-size: 11px;
+}
+
+.footer-decoration {
+    color: rgba(255,255,255,.12);
+    font-size: 75px;
+    font-weight: 950;
+    line-height: 1;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .analytics-page {
+        padding: 17px 13px 30px;
+    }
+
+    .analytics-hero {
+        padding: 25px 21px;
+    }
+
+    .analytics-hero-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 15px;
+    }
+
+    .analytics-hero-icon span {
+        font-size: 28px;
+    }
+
+    .upgrade-banner {
+        flex-wrap: wrap;
+    }
+
+    .upgrade-banner-content {
+        min-width: 180px;
+    }
+
+    .upgrade-btn {
+        margin-left: 63px;
+    }
+
+    .viewer-section {
+        padding: 16px;
+    }
+
+    .viewer-section-header {
+        flex-wrap: wrap;
+    }
+
+    .viewer-total {
+        margin-left: 55px;
+    }
+
+    .locked-insights {
+        flex-wrap: wrap;
+    }
+
+    .locked-insights a {
+        margin-left: 31px;
+    }
+}
+
+@media (max-width: 520px) {
+    .analytics-hero-icon {
+        display: none;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .overview-caption {
+        font-size: 10px;
+    }
+
+    .premium-status {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .premium-status-label {
+        margin-left: 59px;
+    }
+
+    .upgrade-btn {
+        margin-left: 0;
+    }
+
+    .viewer-section-header h2 {
+        font-size: 14px;
+    }
+
+    .viewer-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .viewer-date {
+        align-items: flex-start;
+        margin-left: 54px;
+    }
+
+    .viewer-total {
+        margin-left: 55px;
+    }
+
+    .analytics-footer {
+        padding: 21px;
+    }
+
+    .analytics-footer h2 {
+        font-size: 16px;
+    }
+
+    .footer-decoration {
+        font-size: 48px;
+    }
+}
+</style>
+{% endblock %}

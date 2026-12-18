@@ -1,0 +1,1076 @@
+
+{% extends "core/base.html" %}
+{% block title %}Course Moderation | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+.course-admin,
+.course-admin * {
+    box-sizing: border-box;
+}
+
+.course-admin {
+    --navy: #102F60;
+    --navy-light: #183F79;
+    --blue: #0876C9;
+    --orange: #FF8500;
+    --text: #263750;
+    --muted: #7B899D;
+    --border: #E8EDF4;
+
+    width: 100%;
+    max-width: 1320px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 25px 22px 40px;
+    color: var(--text);
+}
+
+/* Icons */
+
+.ca-icon {
+    width: 19px;
+    height: 19px;
+    display: block;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ca-icon-sm {
+    width: 15px;
+    height: 15px;
+}
+
+.ca-icon-lg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Header */
+
+.ca-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.ca-heading {
+    min-width: 0;
+}
+
+.ca-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ca-breadcrumb span:last-child {
+    color: var(--orange);
+}
+
+.ca-heading h1 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -.8px;
+    overflow-wrap: anywhere;
+}
+
+.ca-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Intro banner */
+
+.ca-intro {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    background: linear-gradient(105deg, #EDF4FF, #F7FAFF);
+    border: 1px solid #DFEAFE;
+    border-radius: 13px;
+}
+
+.ca-intro-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(140deg, #0876C9, #1454A0);
+    border-radius: 13px;
+    box-shadow: 0 5px 12px rgba(8,118,201,.2);
+}
+
+.ca-intro strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ca-intro p {
+    margin: 0;
+    color: #697A91;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Filter panel */
+
+.ca-filter-panel {
+    padding: 19px 20px;
+    margin-bottom: 19px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(30,57,93,.035);
+}
+
+.ca-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 15px;
+}
+
+.ca-filter-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    color: var(--orange);
+    background: #FFF4E7;
+    border-radius: 10px;
+}
+
+.ca-filter-heading strong {
+    display: block;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 850;
+}
+
+.ca-filter-heading span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.ca-filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.ca-field {
+    min-width: 0;
+}
+
+.ca-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #445670;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ca-field input,
+.ca-field select {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    color: var(--text);
+    background: #FBFCFE;
+    border: 1px solid #DFE6EF;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.ca-field input:focus,
+.ca-field select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+}
+
+.ca-field input::placeholder {
+    color: #A3ADBA;
+}
+
+.ca-filter-button {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 20px;
+    color: #fff;
+    background: linear-gradient(110deg, #123B78, #0876C9);
+    border: 1px solid #123B78;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.ca-filter-button:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: translateY(-1px);
+}
+
+/* Table panel */
+
+.ca-table-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 5px 24px rgba(30,57,93,.035);
+}
+
+.ca-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 19px 21px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ca-table-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.ca-table-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: #EDF5FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+}
+
+.ca-table-title h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 850;
+}
+
+.ca-table-title p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Table */
+
+.ca-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ca-table {
+    width: 100%;
+    min-width: 1120px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ca-table th {
+    padding: 14px 15px;
+    color: #75839A;
+    background: #F8FAFD;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ca-table td {
+    padding: 15px;
+    color: var(--text);
+    border-bottom: 1px solid #EEF1F5;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.ca-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ca-table tbody tr {
+    transition: background .2s ease;
+}
+
+.ca-table tbody tr:hover {
+    background: #FAFCFF;
+}
+
+/* Course and trainer */
+
+.ca-course {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 165px;
+}
+
+.ca-course-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+    background: #EDF5FF;
+    border-radius: 10px;
+}
+
+.ca-course strong {
+    display: block;
+    max-width: 185px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ca-trainer {
+    color: #53647B;
+    font-size: 11px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.ca-category {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    color: #526781;
+    background: #F1F4F8;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Price and enrollment */
+
+.ca-price {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ca-free {
+    display: inline-flex;
+    padding: 5px 9px;
+    color: #138451;
+    background: #E8F7EF;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ca-enrollment {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 27px;
+    padding: 0 8px;
+    color: var(--blue);
+    background: #EDF5FF;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+/* Status */
+
+.ca-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.ca-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.ca-published {
+    color: #138451;
+    background: #E8F7EF;
+}
+
+.ca-unpublished {
+    color: #B87910;
+    background: #FFF5DF;
+}
+
+.ca-premium-active {
+    color: #138451;
+    background: #E8F7EF;
+}
+
+.ca-premium-suspended {
+    color: #C33D45;
+    background: #FFF0F0;
+}
+
+/* Actions */
+
+.ca-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    min-width: 205px;
+}
+
+.ca-action-form {
+    margin: 0;
+}
+
+.ca-action-button {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    color: #fff;
+    background: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.ca-action-button:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    transform: translateY(-1px);
+}
+
+.ca-action-danger {
+    color: #C33D45;
+    background: #FFF0F0;
+    border-color: #FFDCDD;
+}
+
+.ca-action-danger:hover {
+    color: #fff;
+    background: #C33D45;
+    border-color: #C33D45;
+}
+
+.ca-action-restore {
+    color: #138451;
+    background: #E8F7EF;
+    border-color: #CDEDD8;
+}
+
+.ca-action-restore:hover {
+    color: #fff;
+    background: #138451;
+    border-color: #138451;
+}
+
+/* Empty state */
+
+.ca-empty {
+    padding: 55px 20px !important;
+    text-align: center;
+}
+
+.ca-empty-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    color: var(--blue);
+    background: #EDF5FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 17px;
+}
+
+.ca-empty strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ca-empty span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Pagination */
+
+.ca-pagination {
+    padding: 14px 18px;
+    border-top: 1px solid var(--border);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .course-admin {
+        padding: 20px 16px 30px;
+    }
+
+    .ca-filter-form {
+        grid-template-columns: minmax(0, 1fr) minmax(160px, 210px);
+    }
+
+    .ca-filter-button {
+        grid-column: 1 / -1;
+        width: fit-content;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .course-admin {
+        padding: 16px 12px 26px;
+    }
+
+    .ca-header {
+        margin-bottom: 17px;
+    }
+
+    .ca-heading h1 {
+        font-size: 24px;
+    }
+
+    .ca-heading p {
+        font-size: 12px;
+    }
+
+    .ca-intro {
+        align-items: flex-start;
+        gap: 11px;
+        padding: 14px;
+        margin-bottom: 16px;
+    }
+
+    .ca-intro-icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+    }
+
+    .ca-intro p {
+        font-size: 10px;
+    }
+
+    .ca-filter-panel {
+        padding: 15px;
+    }
+
+    .ca-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+    }
+
+    .ca-filter-button {
+        width: 100%;
+        grid-column: auto;
+    }
+
+    .ca-table-header {
+        padding: 15px;
+    }
+
+    .ca-table {
+        min-width: 1120px;
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 380px) {
+    .course-admin {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    .ca-heading h1 {
+        font-size: 21px;
+    }
+
+    .ca-filter-panel {
+        padding: 13px;
+    }
+
+    .ca-table-header {
+        padding: 12px;
+    }
+}
+</style>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0" height="0"
+     style="position:absolute;overflow:hidden"
+     aria-hidden="true">
+
+    <symbol id="ca-book" viewBox="0 0 24 24">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5Z"/>
+        <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8m-8 4h7"/>
+    </symbol>
+
+    <symbol id="ca-filter" viewBox="0 0 24 24">
+        <path d="M4 7h16M7 12h10m-7 5h4"/>
+        <circle cx="8" cy="7" r="2"/>
+        <circle cx="15" cy="12" r="2"/>
+        <circle cx="12" cy="17" r="2"/>
+    </symbol>
+
+    <symbol id="ca-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="7"/>
+        <path d="m16 16 5 5"/>
+    </symbol>
+
+    <symbol id="ca-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+    </symbol>
+
+    <symbol id="ca-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </symbol>
+
+    <symbol id="ca-eye-off" viewBox="0 0 24 24">
+        <path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.1 3.9M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1"/>
+    </symbol>
+
+    <symbol id="ca-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </symbol>
+
+    <symbol id="ca-pause" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M10 9v6m4-6v6"/>
+    </symbol>
+
+    <symbol id="ca-restore" viewBox="0 0 24 24">
+        <path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"/>
+        <path d="M12 7v5l3 2"/>
+    </symbol>
+
+    <symbol id="ca-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v5m0-9h.01"/>
+    </symbol>
+
+    <symbol id="ca-folder" viewBox="0 0 24 24">
+        <path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+        <path d="M3 9h18"/>
+    </symbol>
+
+    <symbol id="ca-graduation" viewBox="0 0 24 24">
+        <path d="m2 10 10-5 10 5-10 5Z"/>
+        <path d="M6 12v5c3.5 3 8.5 3 12 0v-5m4-2v7"/>
+    </symbol>
+
+</svg>
+
+<div class="course-admin">
+
+    <!-- HEADER -->
+    <header class="ca-header">
+        <div class="ca-heading">
+
+            <div class="ca-breadcrumb">
+                <span>RBiteZone</span>
+                <span>/</span>
+                <span>Platform Management</span>
+                <span>/</span>
+                <span>Course Moderation</span>
+            </div>
+
+            <h1>Course Moderation</h1>
+
+            <p>
+                Manage trainer-created courses, publishing permissions
+                and premium access across the learning platform.
+            </p>
+
+        </div>
+    </header>
+
+    <!-- INTRO -->
+    <div class="ca-intro">
+        <div class="ca-intro-icon">
+            <svg class="ca-icon ca-icon-lg">
+                <use href="#ca-graduation"/>
+            </svg>
+        </div>
+
+        <div>
+            <strong>Learning Platform Administration</strong>
+            <p>
+                Review courses created by RBiteZone trainers.
+                Control course visibility and premium access
+                from one central moderation workspace.
+            </p>
+        </div>
+    </div>
+
+    <!-- FILTERS -->
+    <section class="ca-filter-panel">
+
+        <div class="ca-filter-heading">
+            <div class="ca-filter-icon">
+                <svg class="ca-icon"><use href="#ca-filter"/></svg>
+            </div>
+
+            <div>
+                <strong>Search &amp; Filter Courses</strong>
+                <span>Find courses by title, trainer or publishing status.</span>
+            </div>
+        </div>
+
+        <form method="get" class="ca-filter-form">
+
+            <div class="ca-field">
+                <label for="ca-search">Search Courses</label>
+
+                <input
+                    id="ca-search"
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    placeholder="Search course or trainer..."
+                >
+            </div>
+
+            <div class="ca-field">
+                <label for="ca-published">Publishing Status</label>
+
+                <select id="ca-published" name="published">
+                    <option value="">All courses</option>
+
+                    <option value="yes"
+                        {% if published == "yes" %}selected{% endif %}>
+                        Published
+                    </option>
+
+                    <option value="no"
+                        {% if published == "no" %}selected{% endif %}>
+                        Unpublished
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="ca-filter-button">
+                <svg class="ca-icon ca-icon-sm">
+                    <use href="#ca-search"/>
+                </svg>
+                Apply Filters
+            </button>
+
+        </form>
+    </section>
+
+    <!-- COURSE TABLE -->
+    <section class="ca-table-panel">
+
+        <div class="ca-table-header">
+
+            <div class="ca-table-title">
+                <div class="ca-table-icon">
+                    <svg class="ca-icon ca-icon-lg">
+                        <use href="#ca-book"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2>Registered Courses</h2>
+                    <p>Moderate course visibility and premium permissions.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ca-table-wrapper">
+            <table class="ca-table">
+
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Trainer</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Enrollments</th>
+                        <th>Published</th>
+                        <th>Premium Suspended</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for course in courses %}
+                    <tr>
+
+                        <!-- Course -->
+                        <td>
+                            <div class="ca-course">
+
+                                <div class="ca-course-icon">
+                                    <svg class="ca-icon">
+                                        <use href="#ca-book"/>
+                                    </svg>
+                                </div>
+
+                                <strong>{{ course.title }}</strong>
+
+                            </div>
+                        </td>
+
+                        <!-- Trainer -->
+                        <td>
+                            <span class="ca-trainer">
+                                {{ course.trainer.username }}
+                            </span>
+                        </td>
+
+                        <!-- Category -->
+                        <td>
+                            <span class="ca-category">
+                                {{ course.category }}
+                            </span>
+                        </td>
+
+                        <!-- Price -->
+                        <td>
+                            {% if course.is_free %}
+                                <span class="ca-free">Free</span>
+                            {% else %}
+                                <span class="ca-price">
+                                    {{ course.price }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Enrollments -->
+                        <td>
+                            <span class="ca-enrollment">
+                                {{ course.enrollment_count }}
+                            </span>
+                        </td>
+
+                        <!-- Published -->
+                        <td>
+                            {% if course.is_published %}
+                                <span class="ca-status ca-published">
+                                    Yes
+                                </span>
+                            {% else %}
+                                <span class="ca-status ca-unpublished">
+                                    No
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Premium suspension -->
+                        <td>
+                            {% if course.premium_suspended %}
+                                <span class="ca-status ca-premium-suspended">
+                                    Suspended
+                                </span>
+                            {% else %}
+                                <span class="ca-status ca-premium-active">
+                                    Active
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- Actions -->
+                        <td>
+                            <div class="ca-actions">
+
+                                {% if course.is_published %}
+                                    <form method="post"
+                                          class="ca-action-form"
+                                          action="{% url 'core:platform_course_action' course.pk %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="unpublish">
+
+                                        <button type="submit"
+                                                class="ca-action-button ca-action-danger">
+                                            <svg class="ca-icon ca-icon-sm">
+                                                <use href="#ca-eye-off"/>
+                                            </svg>
+                                            Unpublish
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post"
+                                          class="ca-action-form"
+                                          action="{% url 'core:platform_course_action' course.pk %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="publish">
+
+                                        <button type="submit"
+                                                class="ca-action-button">
+                                            <svg class="ca-icon ca-icon-sm">
+                                                <use href="#ca-eye"/>
+                                            </svg>
+                                            Publish
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                                {% if course.premium_suspended %}
+                                    <form method="post"
+                                          class="ca-action-form"
+                                          action="{% url 'core:platform_course_action' course.pk %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="restore_premium">
+
+                                        <button type="submit"
+                                                class="ca-action-button ca-action-restore">
+                                            <svg class="ca-icon ca-icon-sm">
+                                                <use href="#ca-restore"/>
+                                            </svg>
+                                            Restore Premium
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post"
+                                          class="ca-action-form"
+                                          action="{% url 'core:platform_course_action' course.pk %}">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="suspend_premium">
+
+                                        <button type="submit"
+                                                class="ca-action-button ca-action-danger">
+                                            <svg class="ca-icon ca-icon-sm">
+                                                <use href="#ca-pause"/>
+                                            </svg>
+                                            Suspend Premium
+                                        </button>
+                                    </form>
+                                {% endif %}
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="ca-empty">
+
+                            <div class="ca-empty-icon">
+                                <svg class="ca-icon ca-icon-lg">
+                                    <use href="#ca-folder"/>
+                                </svg>
+                            </div>
+
+                            <strong>No Courses Found</strong>
+
+                            <span>
+                                No courses match your current search or filter.
+                            </span>
+
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="ca-pagination">
+            {% include "core/superuser/_pagination.html" %}
+        </div>
+
+    </section>
+
+</div>
+{% endblock %}

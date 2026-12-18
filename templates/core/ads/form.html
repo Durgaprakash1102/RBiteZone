@@ -1,0 +1,241 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}{{ page_title }} | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.ad-form-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px 18px 60px;
+}
+
+.ad-form-card {
+    padding: 26px;
+    border: 1px solid #E5EAF2;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(15, 35, 65, .04);
+}
+
+.ad-form-heading h1 {
+    margin: 0;
+    color: #123B78;
+    font-size: 23px;
+}
+
+.ad-form-heading p {
+    margin: 7px 0 23px;
+    color: #718096;
+    font-size: 13px;
+}
+
+.ad-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.ad-form-field {
+    min-width: 0;
+}
+
+.ad-form-field.full {
+    grid-column: 1 / -1;
+}
+
+.ad-form-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ad-form-control {
+    width: 100%;
+    min-height: 43px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #DCE3ED;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #243247;
+    font: inherit;
+    font-size: 13px;
+}
+
+textarea.ad-form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.ad-form-control:focus {
+    border-color: #0876C9;
+    box-shadow: 0 0 0 3px rgba(8,118,201,.08);
+}
+
+.ad-form-help {
+    margin-top: 6px;
+    color: #8793A4;
+    font-size: 11px;
+}
+
+.ad-form-error {
+    margin-top: 6px;
+    color: #B42318;
+    font-size: 11px;
+}
+
+.ad-current-image {
+    max-width: 220px;
+    max-height: 130px;
+    display: block;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    object-fit: contain;
+    background: #F1F5F9;
+}
+
+.ad-form-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 5px;
+    color: #334155;
+    font-size: 13px;
+}
+
+.ad-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #EDF0F5;
+}
+
+.ad-form-btn {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ad-form-submit {
+    color: #fff;
+    background: #123B78;
+}
+
+.ad-form-cancel {
+    display: inline-flex;
+    align-items: center;
+    color: #475569;
+    border: 1px solid #E5EAF2;
+    background: #fff;
+}
+
+@media(max-width: 600px) {
+    .ad-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ad-form-field.full {
+        grid-column: auto;
+    }
+
+    .ad-form-card {
+        padding: 18px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+<div class="ad-form-page">
+
+    <div class="ad-form-card">
+
+        <div class="ad-form-heading">
+            <h1>{{ page_title }}</h1>
+            <p>Configure your advertisement campaign and where it appears.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="ad-form-grid">
+
+                {% for field in form %}
+
+                    <div class="ad-form-field {% if field.name == 'description' or field.name == 'image' or field.name == 'destination_url' %}full{% endif %}">
+
+                        {% if field.name == 'is_active' %}
+
+                            <label class="ad-form-checkbox">
+                                {{ field }}
+                                {{ field.label }}
+                            </label>
+
+                        {% else %}
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {% if field.name == 'image' and ad and ad.image %}
+                                <img src="{{ ad.image.url }}"
+                                     class="ad-current-image"
+                                     alt="Current advertisement image">
+                            {% endif %}
+
+                            {{ field }}
+
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <div class="ad-form-help">{{ field.help_text }}</div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="ad-form-error">{{ error }}</div>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="ad-form-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="ad-form-actions">
+
+                <a href="{% url 'core:advertisement_dashboard' %}"
+                   class="ad-form-btn ad-form-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="ad-form-btn ad-form-submit">
+                    Save advertisement
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

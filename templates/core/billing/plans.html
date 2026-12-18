@@ -1,0 +1,282 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Plans & Billing | RBiteZone{% endblock %}
+
+{% block content %}
+<style>
+.billing-page {
+    max-width: 1180px;
+    margin: auto;
+    padding: 28px 18px 50px;
+    color: #172033;
+}
+.billing-heading {
+    margin-bottom: 25px;
+}
+.billing-heading h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+.billing-muted {
+    color: #667085;
+    font-size: 14px;
+}
+.billing-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+.billing-stat {
+    padding: 20px;
+    border: 1px solid #e2e7f0;
+    border-radius: 14px;
+    background: #fff;
+}
+.billing-stat span {
+    display: block;
+    color: #667085;
+    font-size: 13px;
+}
+.billing-stat strong {
+    display: block;
+    margin-top: 9px;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+.billing-progress {
+    height: 8px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e9ebf5;
+}
+.billing-progress-fill {
+    height: 100%;
+    background: #5656ca;
+    border-radius: 20px;
+}
+.billing-section-title {
+    margin: 30px 0 15px;
+    font-size: 22px;
+}
+.billing-plans {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+.billing-plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 23px;
+    border: 1px solid #e1e6ef;
+    border-radius: 16px;
+    background: #fff;
+}
+.billing-plan.current {
+    border: 2px solid #5656ca;
+    box-shadow: 0 7px 24px rgba(86, 86, 202, .10);
+}
+.billing-plan h3 {
+    margin: 10px 0;
+    font-size: 21px;
+}
+.billing-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 30px;
+    background: #efefff;
+    color: #4545b5;
+    font-size: 11px;
+    font-weight: 800;
+}
+.billing-price {
+    margin-top: 18px;
+    font-size: 29px;
+    font-weight: 800;
+}
+.billing-price small {
+    color: #667085;
+    font-size: 12px;
+    font-weight: 400;
+}
+.billing-features {
+    flex: 1;
+    padding-left: 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 2;
+}
+.billing-button {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #5656ca;
+    color: #fff;
+    font-weight: 750;
+    cursor: pointer;
+}
+.billing-button:hover {
+    background: #4545b5;
+}
+.billing-button:disabled {
+    background: #e8eaf1;
+    color: #667085;
+    cursor: not-allowed;
+}
+.billing-notice {
+    margin: 18px 0;
+    padding: 14px;
+    border: 1px solid #e2e7f0;
+    border-radius: 10px;
+    background: #f8faff;
+    font-size: 13px;
+}
+@media(max-width:700px) {
+    .billing-summary {
+        grid-template-columns: 1fr;
+    }
+    .billing-heading h1 {
+        font-size: 25px;
+    }
+}
+</style>
+
+<div class="billing-page">
+    <header class="billing-heading">
+        <h1>Plans & Billing</h1>
+        <p class="billing-muted">
+            Manage job posting capacity for {{ company.name }}.
+        </p>
+    </header>
+
+    <section class="billing-summary">
+        <div class="billing-stat">
+            <span>Current plan</span>
+            <strong>
+                {% if subscription %}
+                    {{ subscription.plan.name }}
+                {% elif latest_subscription %}
+                    {{ latest_subscription.plan.name }}
+                    <small class="billing-muted"> ({{ latest_subscription.get_status_display }})</small>
+                {% else %}
+                    No subscription
+                {% endif %}
+            </strong>
+            {% if subscription %}
+                <span class="billing-muted">Active subscription</span>
+            {% elif latest_subscription %}
+                <span class="billing-muted">Not currently active</span>
+            {% endif %}
+        </div>
+
+        <div class="billing-stat">
+            <span>Published jobs</span>
+            <strong>{{ active_jobs }} / {{ allowance }}</strong>
+            <div class="billing-progress">
+                <div class="billing-progress-fill"
+                     style="width:{% if allowance %}{% widthratio active_jobs allowance 100 %}{% else %}0{% endif %}%;"></div>
+            </div>
+        </div>
+
+        <div class="billing-stat">
+            <span>Available slots</span>
+            <strong>{{ available_slots }}</strong>
+            {% if subscription and subscription.ends_at %}
+                <span class="billing-muted">
+                    Expires {{ subscription.ends_at|date:"d M Y" }}
+                </span>
+            {% endif %}
+        </div>
+    </section>
+
+    {% if subscription %}
+        <div class="billing-notice">
+            Your current plan is <strong>{{ subscription.plan.name }}</strong>.
+            {% if subscription.ends_at %}
+                It is valid until
+                <strong>{{ subscription.ends_at|date:"d M Y, g:i A" }}</strong>.
+            {% endif %}
+            Your job-posting entitlement is active until this date. After expiry, existing jobs and applications are retained, but expired-plan jobs should no longer be publicly visible or accept new applications. You can select another plan below.
+        </div>
+    {% elif latest_subscription %}
+        <div class="billing-notice">
+            Your latest subscription was
+            <strong>{{ latest_subscription.plan.name }}</strong>
+            ({{ latest_subscription.get_status_display }}).
+            Select an available plan below to activate a new subscription.
+        </div>
+    {% else %}
+        <div class="billing-notice">
+            Your company has no subscription record yet. Select the Free plan
+            or a paid plan below to get started.
+        </div>
+    {% endif %}
+
+    <h2 class="billing-section-title">Available plans</h2>
+
+    <section class="billing-plans">
+        {% for plan in plans %}
+            <article class="billing-plan
+                {% if subscription and subscription.plan_id == plan.id %}current{% endif %}">
+
+                {% if subscription and subscription.plan_id == plan.id %}
+                    <span class="billing-tag">CURRENT PLAN</span>
+                {% elif plan.is_free %}
+                    <span class="billing-tag">FREE PLAN</span>
+                {% endif %}
+
+                <h3>{{ plan.name }}</h3>
+
+                <p class="billing-muted">
+                    {{ plan.description|default:"Job posting plan for your company." }}
+                </p>
+
+                <div class="billing-price">
+                    {{ plan.currency }} {{ plan.price|floatformat:2 }}
+                    <small>/ {{ plan.billing_period_days }} days</small>
+                </div>
+
+                <ul class="billing-features">
+                    <li>{{ plan.active_job_slots }} active job slots</li>
+                    <li>Create and manage job listings</li>
+                    <li>Review applications</li>
+                    <li>Company hiring dashboard</li>
+                </ul>
+
+                <form method="post"
+                      action="{% url 'core:subscription_checkout' company.slug plan.id %}">
+                    {% csrf_token %}
+
+                    {% if subscription and subscription.plan_id == plan.id %}
+                        <button class="billing-button" type="button" disabled>
+                            Current plan
+                        </button>
+                    {% elif plan.active_job_slots < active_jobs %}
+                        <button class="billing-button" type="submit" disabled>
+                            Close jobs before switching
+                        </button>
+                    {% else %}
+                        <button class="billing-button" type="submit">
+                            {% if plan.is_free %}
+                                Switch to Free
+                            {% elif subscription %}
+                                Upgrade / Change plan
+                            {% else %}
+                                Choose {{ plan.name }}
+                            {% endif %}
+                        </button>
+                    {% endif %}
+                </form>
+            </article>
+        {% empty %}
+            <p>No active plans are available. Contact the platform administrator.</p>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}

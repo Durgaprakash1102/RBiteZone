@@ -1,0 +1,772 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Verify Email | RBiteZone{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* =========================================
+   RBITEZONE OTP VERIFICATION
+========================================= */
+
+.auth-page {
+    background: #F4F7FC;
+}
+
+.auth-page .content-wrapper {
+    padding: 0 !important;
+    min-height: 0;
+}
+
+.otp-container {
+    min-height: calc(100vh - 130px);
+    width: 100%;
+    padding: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.otp-layout {
+    width: 100%;
+    max-width: 950px;
+    min-height: 510px;
+
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+
+    background: #FFFFFF;
+    border: 1px solid #E7ECF4;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 15px 50px rgba(18,59,120,.09);
+}
+
+/* =========================================
+   LEFT BRAND PANEL
+========================================= */
+
+.otp-brand {
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    color: #FFFFFF;
+
+    background: linear-gradient(
+        145deg,
+        #092B55,
+        #123F78 60%,
+        #0876C9
+    );
+}
+
+.otp-brand::before,
+.otp-brand::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.otp-brand::before {
+    width: 330px;
+    height: 330px;
+    top: -130px;
+    right: -140px;
+}
+
+.otp-brand::after {
+    width: 250px;
+    height: 250px;
+    bottom: -110px;
+    left: -100px;
+}
+
+.otp-brand-content,
+.otp-brand-footer,
+.otp-logo {
+    position: relative;
+    z-index: 2;
+}
+
+.otp-logo {
+    width: fit-content;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    border-radius: 8px;
+}
+
+.otp-logo img {
+    display: block;
+    width: 180px;
+    max-height: 60px;
+    object-fit: contain;
+}
+
+.otp-brand-content {
+    margin: 35px 0;
+}
+
+.otp-label {
+    display: inline-block;
+    padding: 7px 12px;
+    margin-bottom: 18px;
+
+    color: #FFC16F;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.otp-brand-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(29px, 3vw, 39px);
+    font-weight: 850;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.otp-brand-content h1 span {
+    color: #FF9B25;
+}
+
+.otp-brand-content p {
+    color: #D9E8F9;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 350px;
+}
+
+.otp-security-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.otp-security-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #E2EDFA;
+    font-size: 11px;
+}
+
+.otp-security-item span {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    color: #FFB34D;
+    background: rgba(255,255,255,.12);
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.otp-brand-footer {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    color: #D3E1F0;
+    font-size: 10px;
+}
+
+.otp-brand-footer strong {
+    color: #FF9B25;
+}
+
+/* =========================================
+   RIGHT VERIFICATION PANEL
+========================================= */
+
+.otp-form-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 45px;
+    text-align: center;
+}
+
+.otp-mobile-logo {
+    display: none;
+}
+
+.otp-icon {
+    width: 75px;
+    height: 75px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 22px;
+
+    background: #FFF1DF;
+    border: 1px solid #FFE2BD;
+    border-radius: 50%;
+
+    color: #F5820B;
+    font-size: 32px;
+}
+
+.otp-form-heading {
+    margin-bottom: 23px;
+}
+
+.otp-form-heading small {
+    display: block;
+    color: #F5820B;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.otp-form-heading h2 {
+    color: #092B55;
+    font-size: 27px;
+    font-weight: 850;
+    margin-bottom: 10px;
+}
+
+.otp-form-heading p {
+    max-width: 350px;
+    color: #8490A2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.otp-form {
+    width: 100%;
+    max-width: 360px;
+    text-align: left;
+}
+
+/* =========================================
+   DJANGO OTP FIELD
+========================================= */
+
+.otp-field {
+    margin-bottom: 20px;
+}
+
+.otp-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #293B54;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.otp-field input {
+    width: 100%;
+    min-height: 55px;
+
+    padding: 12px;
+
+    border: 1px solid #DCE4EF;
+    border-radius: 8px;
+
+    background: #FAFBFD;
+    color: #123B78;
+
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 800;
+
+    text-align: center;
+    letter-spacing: 9px;
+
+    outline: none;
+    transition: .25s ease;
+}
+
+.otp-field input:focus {
+    border-color: #167BC0;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(22,123,192,.10);
+}
+
+.otp-field input::placeholder {
+    color: #B5C0CE;
+    letter-spacing: 5px;
+}
+
+.otp-field input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.otp-field input[type="number"]::-webkit-inner-spin-button,
+.otp-field input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Other dynamically rendered widgets */
+
+.otp-field img {
+    max-width: 100%;
+    height: auto;
+}
+
+.otp-field .helptext {
+    display: block;
+    margin-top: 7px;
+    color: #8995A5;
+    font-size: 10px;
+}
+
+.otp-error {
+    display: block;
+    margin-top: 7px;
+    color: #DC3545;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.otp-form-error {
+    padding: 11px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    background: #FFF1F1;
+    border: 1px solid #FFD4D4;
+    color: #C62828;
+    font-size: 11px;
+    text-align: left;
+}
+
+/* =========================================
+   VERIFY BUTTON
+========================================= */
+
+.otp-verify-btn {
+    width: 100%;
+    min-height: 47px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #F5820B;
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 800;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.otp-verify-btn:hover {
+    background: #123F78;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RESEND CODE
+========================================= */
+
+.otp-resend-form {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 12px;
+}
+
+.otp-resend-btn {
+    width: 100%;
+    min-height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid #DCE4EF;
+    border-radius: 7px;
+
+    background: #FFFFFF;
+    color: #123F78;
+
+    font-size: 12px;
+    font-weight: 750;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.otp-resend-btn:hover {
+    background: #FFF2E2;
+    color: #D66C00;
+    border-color: #F5820B;
+}
+
+/* =========================================
+   SECURITY FOOTER
+========================================= */
+
+.otp-security-note {
+    max-width: 360px;
+    margin-top: 23px;
+
+    color: #8995A5;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.otp-security-note span {
+    color: #16A36A;
+    font-size: 14px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(max-width: 850px) {
+
+    .otp-container {
+        padding: 20px;
+    }
+
+    .otp-layout {
+        max-width: 720px;
+        grid-template-columns: .85fr 1.15fr;
+    }
+
+    .otp-brand {
+        padding: 25px;
+    }
+
+    .otp-logo img {
+        width: 145px;
+    }
+
+    .otp-form-panel {
+        padding: 30px 25px;
+    }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width: 650px) {
+
+    .otp-container {
+        padding: 15px;
+        min-height: auto;
+    }
+
+    .otp-layout {
+        max-width: 460px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .otp-brand {
+        display: none;
+    }
+
+    .otp-form-panel {
+        padding: 28px 22px;
+    }
+
+    .otp-mobile-logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 24px;
+    }
+
+    .otp-mobile-logo img {
+        width: 170px;
+        max-height: 60px;
+        object-fit: contain;
+    }
+
+    .otp-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+        margin-bottom: 17px;
+    }
+
+    .otp-form-heading h2 {
+        font-size: 24px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media(max-width: 360px) {
+
+    .otp-container {
+        padding: 10px;
+    }
+
+    .otp-form-panel {
+        padding: 23px 16px;
+    }
+
+    .otp-field input {
+        letter-spacing: 6px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="otp-container">
+
+    <div class="otp-layout">
+
+        <!-- =================================
+             LEFT BRAND PANEL
+        ================================== -->
+
+        <section class="otp-brand">
+
+            <a href="/" class="otp-logo">
+
+                <img
+                    src="{% static 'core/images/rbitezone-logo.png' %}"
+                    alt="RBiteZone"
+                >
+
+            </a>
+
+
+            <div class="otp-brand-content">
+
+                <span class="otp-label">
+                    SECURE VERIFICATION
+                </span>
+
+
+                <h1>
+                    One step closer to
+                    <span>your next opportunity.</span>
+                </h1>
+
+
+                <p>
+                    We use email verification to help protect your
+                    account and keep your professional journey secure.
+                </p>
+
+
+                <div class="otp-security-list">
+
+                    <div class="otp-security-item">
+                        <span>✓</span>
+                        Secure account verification
+                    </div>
+
+                    <div class="otp-security-item">
+                        <span>✉</span>
+                        Email-based one-time password
+                    </div>
+
+                    <div class="otp-security-item">
+                        <span>♙</span>
+                        Protected professional identity
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="otp-brand-footer">
+                Your Career. Your Network.
+                <strong>Your Next Opportunity.</strong>
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             RIGHT OTP PANEL
+        ================================== -->
+
+        <section class="otp-form-panel">
+
+
+            <!-- Mobile Logo -->
+
+            <a href="/" class="otp-mobile-logo">
+
+                <img
+                    src="{% static 'core/images/logo.png' %}"
+                    alt="RBiteZone"
+                >
+
+            </a>
+
+
+            <!-- Verification Icon -->
+
+            <div class="otp-icon">
+                ✉
+            </div>
+
+
+            <!-- Dynamic Heading -->
+
+            <div class="otp-form-heading">
+
+                <small>ACCOUNT SECURITY</small>
+
+                <h2>
+
+                    {% if purpose == "login" %}
+                        Verify Your Login
+                    {% else %}
+                        Verify Your Email
+                    {% endif %}
+
+                </h2>
+
+                <p>
+                    Enter the six-digit verification code
+                    sent to your registered email address.
+                </p>
+
+            </div>
+
+
+            <!-- OTP Verification Form -->
+
+            <form method="post"
+                  class="otp-form">
+
+                {% csrf_token %}
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="otp-form-error">
+
+                        {% for error in form.non_field_errors %}
+                            {{ error }}<br>
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+
+                {% for field in form %}
+
+                    <div class="otp-field">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+
+                        {% if field.help_text %}
+
+                            <small class="helptext">
+                                {{ field.help_text|safe }}
+                            </small>
+
+                        {% endif %}
+
+
+                        {% for error in field.errors %}
+
+                            <small class="otp-error">
+                                {{ error }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <button type="submit"
+                        class="otp-verify-btn">
+
+                    Verify Code
+
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- Resend OTP Form -->
+
+            <form method="post"
+                  class="otp-resend-form"
+                  action="{% if purpose == 'login' %}{% url 'core:resend_login_otp' %}{% else %}{% url 'core:resend_registration_otp' %}{% endif %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="otp-resend-btn">
+
+                    ↻ Resend Verification Code
+
+                </button>
+
+            </form>
+
+
+            <!-- Security Information -->
+
+            <div class="otp-security-note">
+
+                <span>✓</span>
+
+                Your verification code is confidential.
+                Never share it with anyone.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,162 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Privacy Policy | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+.rb-legal{--navy:#123B78;--dark:#092B55;--orange:#FF8500;--muted:#778399;--border:#E8EDF4;--light:#F5F8FC;font-family:"Segoe UI",Arial,sans-serif;color:#25344A;padding:35px 0;background:#fff}
+.rb-legal *{box-sizing:border-box}
+.rb-legal .container{width:min(1050px,calc(100% - 40px));margin:auto}
+.rb-legal .hero{padding:28px;border-radius:13px;background:linear-gradient(110deg,#092B55,#15538D);color:#fff;margin-bottom:22px}
+.rb-legal .eyebrow{color:#FFB65F;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.rb-legal h1{font-size:clamp(28px,4vw,39px);line-height:1.2;margin:10px 0}
+.rb-legal .hero p{color:#D8E7F7;font-size:13px;line-height:1.8;max-width:750px;margin:0}
+.rb-legal .layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.rb-legal .toc,.rb-legal .content-card{border:1px solid var(--border);border-radius:11px;background:#fff;padding:20px}
+.rb-legal .toc{position:sticky;top:20px}
+.rb-legal h2{font-size:16px;color:var(--navy);margin:0 0 12px}
+.rb-legal .toc a{display:block;padding:8px 0;color:var(--muted);font-size:12px;border-bottom:1px solid var(--border)}
+.rb-legal .toc a:hover{color:var(--orange)}
+.rb-legal .content-card{margin-bottom:14px;scroll-margin-top:20px}
+.rb-legal .content-card h2{font-size:17px}
+.rb-legal p,.rb-legal li{font-size:12px;line-height:1.85;color:var(--muted)}
+.rb-legal p{margin:0 0 10px}
+.rb-legal ul{padding-left:20px;margin:8px 0}
+.rb-legal li{margin-bottom:5px}
+.rb-legal .notice{padding:14px;border-radius:8px;background:#FFF4E7;border-left:3px solid var(--orange);margin-top:12px}
+@media(max-width:700px){.rb-legal .layout{grid-template-columns:1fr}.rb-legal .toc{position:static}.rb-legal .container{width:calc(100% - 28px)}.rb-legal{padding:25px 0}.rb-legal .hero,.rb-legal .toc,.rb-legal .content-card{padding:17px}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="rb-legal">
+<div class="container">
+    <header class="hero">
+        <span class="eyebrow">YOUR PRIVACY MATTERS</span>
+        <h1>Privacy Policy</h1>
+        <p>
+            This policy explains how information may be collected, used,
+            and shared when you use RBiteZone and its professional
+            networking, recruitment, and learning features.
+        </p>
+    </header>
+
+    <div class="layout">
+        <nav class="toc">
+            <h2>On this page</h2>
+            <a href="#information">Information We Collect</a>
+            <a href="#use">How Information Is Used</a>
+            <a href="#profiles">Profiles and Visibility</a>
+            <a href="#sharing">Information Sharing</a>
+            <a href="#payments">Payments</a>
+            <a href="#security">Data Security</a>
+            <a href="#choices">Your Choices</a>
+        </nav>
+
+        <main>
+            <section class="content-card" id="information">
+                <h2>1. Information We Collect</h2>
+                <p>Depending on how you use RBiteZone, information you provide may include:</p>
+                <ul>
+                    <li>Account details such as your name, username, email address, and phone number.</li>
+                    <li>Professional information such as your skills, experience, education, certifications, and projects.</li>
+                    <li>Recruiter and company information submitted when creating company profiles or job postings.</li>
+                    <li>Trainer information and course content submitted through learning features.</li>
+                    <li>Information you provide through applications, messages, posts, and other platform interactions.</li>
+                    <li>Subscription and transaction-related information associated with paid services.</li>
+                </ul>
+            </section>
+
+            <section class="content-card" id="use">
+                <h2>2. How We Use Information</h2>
+                <p>Information may be used to operate and improve RBiteZone, including to:</p>
+                <ul>
+                    <li>Create and maintain user accounts.</li>
+                    <li>Display professional profiles and support job applications.</li>
+                    <li>Enable recruiters to manage job postings and review applications.</li>
+                    <li>Support networking, connections, posts, and communication features.</li>
+                    <li>Provide access to courses and learning activities.</li>
+                    <li>Manage subscriptions, payments, and related account services.</li>
+                    <li>Maintain platform security and respond to support requests.</li>
+                </ul>
+            </section>
+
+            <section class="content-card" id="profiles">
+                <h2>3. Profiles and Visibility</h2>
+                <p>
+                    Information displayed on a professional or company profile
+                    may be visible to other platform users according to the
+                    profile visibility settings and features available on RBiteZone.
+                </p>
+                <p>
+                    Before publishing information, review the details you add
+                    to your profile, posts, portfolio, and other public-facing
+                    areas of the platform.
+                </p>
+            </section>
+
+            <section class="content-card" id="sharing">
+                <h2>4. Information Sharing</h2>
+                <p>
+                    Information may be made available to other users when
+                    necessary for platform features. For example, recruiters
+                    may access professional information relevant to recruitment
+                    activities, and learners may interact with trainers through
+                    learning features.
+                </p>
+                <p>
+                    Information may also be processed by service providers
+                    involved in operating platform services. The specific
+                    providers and arrangements should be identified in the
+                    platform's applicable privacy disclosures.
+                </p>
+            </section>
+
+            <section class="content-card" id="payments">
+                <h2>5. Payments and Subscriptions</h2>
+                <p>
+                    RBiteZone may provide paid subscriptions, courses, or
+                    other paid features. Payment transactions may be handled
+                    through Razorpay or another payment provider made available
+                    during checkout.
+                </p>
+                <p>
+                    Payment processing is subject to the payment provider's
+                    terms and privacy policy. Do not share payment credentials
+                    or sensitive financial information in public profile areas,
+                    posts, or messages.
+                </p>
+            </section>
+
+            <section class="content-card" id="security">
+                <h2>6. Data Security and Retention</h2>
+                <p>
+                    Appropriate security measures should be maintained to
+                    protect account and platform information. No online
+                    service can guarantee absolute security.
+                </p>
+                <p>
+                    Information should be retained only for the periods
+                    required for legitimate platform, operational, and
+                    applicable legal purposes. RBiteZone's actual retention
+                    practices should be confirmed before publication of this policy.
+                </p>
+            </section>
+
+            <section class="content-card" id="choices">
+                <h2>7. Your Choices and Responsibilities</h2>
+                <ul>
+                    <li>Keep your account information accurate and up to date.</li>
+                    <li>Review profile visibility before publishing personal or professional details.</li>
+                    <li>Use available account settings to manage information where supported.</li>
+                    <li>Contact the platform through its available support channel for privacy-related requests.</li>
+                </ul>
+                
+            </section>
+        </main>
+    </div>
+</div>
+</div>
+{% endblock %}

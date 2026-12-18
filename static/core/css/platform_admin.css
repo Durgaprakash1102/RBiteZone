@@ -1,0 +1,251 @@
+
+/* RBiteZone Platform Administration */
+
+.platform-admin {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 20px 60px;
+    color: #263047;
+}
+
+.platform-admin > h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.platform-admin > p {
+    color: #858da2;
+    font-size: 13px;
+}
+
+.admin-panel {
+    margin: 20px 0;
+    padding: 22px;
+    border: 1px solid #e9ebf2;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.admin-panel h2 {
+    margin: 0 0 17px;
+    font-size: 16px;
+}
+
+.admin-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #e9ebf2;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.admin-filter input,
+.admin-filter select,
+.admin-form-field input,
+.admin-form-field select,
+.admin-form-field textarea {
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #dfe3ed;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #263047;
+    font: inherit;
+    font-size: 12px;
+}
+
+.admin-filter input:focus,
+.admin-filter select:focus,
+.admin-form-field input:focus,
+.admin-form-field select:focus,
+.admin-form-field textarea:focus {
+    border-color: #7770df;
+}
+
+.admin-filter button,
+.admin-actions button,
+.admin-primary {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: #5146c8;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.admin-filter a,
+.admin-cancel {
+    color: #5146c8;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e9ebf2;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-table th {
+    padding: 13px 14px;
+    background: #f7f8fc;
+    color: #737e95;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 13px 14px;
+    border-top: 1px solid #edf0f5;
+    color: #4e5870;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.admin-table td strong,
+.admin-table td small {
+    display: block;
+}
+
+.admin-table td small {
+    margin-top: 4px;
+    color: #929bad;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.admin-actions button {
+    padding: 7px 9px;
+    white-space: nowrap;
+}
+
+.admin-actions button.danger {
+    background: #fff0f0;
+    color: #c43f3f;
+}
+
+.admin-status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.admin-status.active {
+    background: #e4f7ed;
+    color: #087a50;
+}
+
+.admin-status.inactive {
+    background: #fff0f0;
+    color: #c43f3f;
+}
+
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 20px;
+    color: #737e95;
+    font-size: 12px;
+}
+
+.admin-pagination a {
+    padding: 8px 12px;
+    border: 1px solid #e3e6ef;
+    border-radius: 7px;
+    color: #5146c8;
+    text-decoration: none;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.admin-form-panel {
+    max-width: 650px;
+}
+
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.admin-form-field label {
+    color: #59647b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-form-field textarea {
+    min-height: 100px;
+}
+
+.admin-form-field small {
+    color: #858da2;
+    font-size: 10px;
+}
+
+.admin-form-error {
+    color: #dc4444;
+    font-size: 11px;
+}
+
+@media(max-width: 600px) {
+    .platform-admin {
+        padding: 20px 12px 40px;
+    }
+
+    .admin-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-filter input,
+    .admin-filter select,
+    .admin-filter button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .admin-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

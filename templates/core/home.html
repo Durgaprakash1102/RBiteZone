@@ -1,0 +1,1807 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}RBiteZone | Your Career, Your Network, Your Next Opportunity{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+/* =========================================
+   RBITEZONE HOMEPAGE
+========================================= */
+
+.rb-home {
+    width: 100%;
+    overflow: hidden;
+    background: #FFFFFF;
+    color: #25344A;
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    --rb-navy: #123B78;
+    --rb-dark: #092B55;
+    --rb-blue: #0876C9;
+    --rb-orange: #FF8500;
+    --rb-light: #F5F8FC;
+    --rb-muted: #778399;
+    --rb-border: #E8EDF4;
+}
+
+.rb-home * {
+    box-sizing: border-box;
+}
+
+.rb-container {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.rb-section {
+    padding: 30px 0;
+}
+
+.rb-heading {
+    max-width: 780px;
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+.rb-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--rb-orange);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rb-heading h2,
+.rb-content h2 {
+    color: var(--rb-dark);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.rb-heading h2 span,
+.rb-content h2 span {
+    color: var(--rb-orange);
+}
+
+.rb-heading p,
+.rb-content p {
+    color: var(--rb-muted);
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+}
+
+.rb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none !important;
+    transition: .25s ease;
+}
+
+.rb-btn:hover {
+    transform: translateY(-3px);
+}
+
+.rb-btn-primary {
+    background: var(--rb-orange);
+    color: #FFFFFF !important;
+    border: 1px solid var(--rb-orange);
+}
+
+.rb-btn-primary:hover {
+    background: var(--rb-dark);
+    border-color: var(--rb-dark);
+}
+
+.rb-btn-outline {
+    background: #FFFFFF;
+    color: var(--rb-navy) !important;
+    border: 1px solid var(--rb-navy);
+}
+
+.rb-btn-outline:hover {
+    background: var(--rb-navy);
+    color: #FFFFFF !important;
+}
+
+/* =========================================
+   1. FULL WIDTH HERO BANNER
+========================================= */
+
+.rb-hero-banner {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--rb-dark);
+    line-height: 0;
+}
+
+.rb-hero-banner-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    object-position: center;
+}
+
+.rb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to top,
+        rgba(5, 28, 57, .78) 0%,
+        rgba(5, 28, 57, .18) 24%,
+        transparent 55%
+    );
+}
+
+.rb-hero-cta {
+    position: absolute;
+    z-index: 2;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rb-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: .25s ease;
+}
+
+.rb-hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+.rb-hero-btn-primary {
+    background: var(--rb-orange);
+    color: #FFFFFF !important;
+    border: 1px solid var(--rb-orange);
+}
+
+.rb-hero-btn-primary:hover {
+    background: #FFFFFF;
+    color: var(--rb-navy) !important;
+}
+
+.rb-hero-btn-secondary {
+    background: var(--rb-navy);
+    color: #FFFFFF !important;
+    border: 1px solid #FFFFFF;
+}
+
+.rb-hero-btn-secondary:hover {
+    background: #FFFFFF;
+    color: var(--rb-navy) !important;
+}
+
+.rb-hero-btn-light {
+    background: #FFFFFF;
+    color: var(--rb-navy) !important;
+    border: 1px solid #FFFFFF;
+}
+
+.rb-hero-btn-light:hover {
+    background: var(--rb-orange);
+    color: #FFFFFF !important;
+    border-color: var(--rb-orange);
+}
+
+/* =========================================
+   2. PLATFORM INTRODUCTION
+========================================= */
+
+.rb-intro {
+    background: #FFFFFF;
+}
+
+.rb-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.rb-feature-card {
+    padding: 18px;
+    border: 1px solid var(--rb-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: .25s ease;
+}
+
+.rb-feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18,59,120,.09);
+}
+
+.rb-feature-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    margin-bottom: 13px;
+    font-size: 22px;
+}
+
+.rb-icon-orange {
+    background: #FFF2E2;
+    color: #F5820B;
+}
+
+.rb-icon-blue {
+    background: #E6F2FF;
+    color: #0876C9;
+}
+
+.rb-icon-purple {
+    background: #F0EAFF;
+    color: #7955CF;
+}
+
+.rb-icon-green {
+    background: #E5F7EE;
+    color: #16A36A;
+}
+
+.rb-feature-card h3 {
+    color: var(--rb-navy);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.rb-feature-card p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.rb-text-link {
+    color: var(--rb-orange) !important;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+
+/* =========================================
+   3. JOB OPPORTUNITIES
+========================================= */
+
+.rb-jobs {
+    background: #F0F7FF;
+}
+
+.rb-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.rb-content {
+    min-width: 0;
+}
+
+.rb-visual {
+    min-height: 270px;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rb-visual-blue {
+    background: linear-gradient(135deg, #DDEEFF, #EAF5FF);
+}
+
+.rb-visual-orange {
+    background: linear-gradient(135deg, #FFF0DC, #E8F2FF);
+}
+
+.rb-visual-purple {
+    background: linear-gradient(135deg, #F0EAFF, #EAF5FF);
+}
+
+.rb-preview-card {
+    width: min(100%, 350px);
+    padding: 19px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 25px rgba(18,59,120,.10);
+}
+
+.rb-preview-card h3 {
+    margin: 12px 0 6px;
+    color: var(--rb-navy);
+    font-size: 19px;
+}
+
+.rb-preview-card > p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.rb-preview-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-top: 1px solid var(--rb-border);
+    color: var(--rb-muted);
+    font-size: 11px;
+}
+
+.rb-preview-row strong {
+    color: var(--rb-orange);
+}
+
+.rb-check-list {
+    padding: 0;
+    margin: 15px 0 20px;
+    list-style: none;
+}
+
+.rb-check-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    color: var(--rb-text, #25344A);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.rb-check-list li::before {
+    content: "✓";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #E5F7EE;
+    color: #16A36A;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+/* =========================================
+   4. PROFESSIONAL PROFILE
+========================================= */
+
+.rb-profile {
+    background: #FFFFFF;
+}
+
+.rb-profile-cover {
+    height: 55px;
+    background: linear-gradient(
+        90deg,
+        var(--rb-navy),
+        var(--rb-blue)
+    );
+    border-radius: 8px 8px 0 0;
+}
+
+.rb-profile-info {
+    padding: 0 15px 16px;
+}
+
+.rb-profile-avatar {
+    width: 50px;
+    height: 50px;
+    margin-top: -25px;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    background: var(--rb-orange);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.rb-profile-info h3 {
+    color: var(--rb-navy);
+    font-size: 15px;
+    margin: 9px 0 4px;
+}
+
+.rb-profile-info p {
+    color: var(--rb-muted);
+    font-size: 10px;
+}
+
+.rb-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.rb-skill-tags span {
+    padding: 6px 9px;
+    border-radius: 5px;
+    background: #EAF3FC;
+    color: var(--rb-navy);
+    font-size: 9px;
+}
+
+/* =========================================
+   5. NETWORKING
+========================================= */
+
+.rb-network {
+    background: #F5F8FC;
+}
+
+.rb-network-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.rb-info-card {
+    padding: 19px;
+    border: 1px solid var(--rb-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: .25s ease;
+}
+
+.rb-info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18,59,120,.08);
+}
+
+.rb-info-icon {
+    margin-bottom: 12px;
+    color: var(--rb-orange);
+    font-size: 25px;
+}
+
+.rb-info-card h3 {
+    color: var(--rb-navy);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.rb-info-card p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   6. RECRUITER SECTION
+========================================= */
+
+.rb-recruiter {
+    background: #FFFFFF;
+}
+
+.rb-recruiter-panel {
+    width: min(100%, 350px);
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 11px;
+    box-shadow: 0 10px 25px rgba(18,59,120,.10);
+}
+
+.rb-recruiter-panel h3 {
+    color: var(--rb-navy);
+    font-size: 19px;
+    margin: 13px 0;
+}
+
+.rb-recruiter-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-top: 1px solid var(--rb-border);
+    color: var(--rb-muted);
+    font-size: 11px;
+}
+
+.rb-recruiter-row strong {
+    color: #16A36A;
+}
+
+/* =========================================
+   7. LEARNING SECTION
+========================================= */
+
+.rb-learning {
+    background: #F0F7FF;
+}
+
+.rb-learning-panel {
+    width: min(100%, 350px);
+    padding: 20px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    box-shadow: 0 10px 25px rgba(18,59,120,.10);
+}
+
+.rb-learning-panel h3 {
+    color: var(--rb-navy);
+    font-size: 19px;
+    margin: 10px 0 15px;
+}
+
+.rb-learning-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid var(--rb-border);
+}
+
+.rb-learning-row span {
+    color: var(--rb-orange);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.rb-learning-row strong {
+    color: #25344A;
+    font-size: 11px;
+}
+
+.rb-learning-row b {
+    margin-left: auto;
+    color: var(--rb-navy);
+}
+
+/* =========================================
+   8. HOW IT WORKS
+========================================= */
+
+.rb-how {
+    background: #FFFFFF;
+}
+
+.rb-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.rb-step {
+    padding: 18px;
+    border: 1px solid var(--rb-border);
+    border-radius: 10px;
+    background: #F8FAFD;
+    transition: .25s ease;
+}
+
+.rb-step:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18,59,120,.07);
+}
+
+.rb-step-number {
+    color: var(--rb-orange);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.rb-step-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin: 10px 0;
+    border-radius: 9px;
+    background: #E6F2FF;
+    color: var(--rb-navy);
+    font-size: 20px;
+}
+
+.rb-step h3 {
+    color: var(--rb-navy);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.rb-step p {
+    color: var(--rb-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   9. AUDIENCE
+========================================= */
+
+.rb-audience {
+    background: #F5F8FC;
+}
+
+.rb-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.rb-audience-card {
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--rb-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    transition: .25s ease;
+}
+
+.rb-audience-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(18,59,120,.08);
+}
+
+.rb-audience-icon {
+    width: 65px;
+    height: 75px;
+    min-width: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #E6F2FF;
+    color: var(--rb-navy);
+    font-size: 27px;
+}
+
+.rb-audience-card:nth-child(2) .rb-audience-icon {
+    background: #FFF1DF;
+    color: var(--rb-orange);
+}
+
+.rb-audience-card:nth-child(3) .rb-audience-icon {
+    background: #F0EAFF;
+    color: #7955CF;
+}
+
+.rb-audience-card:nth-child(4) .rb-audience-icon {
+    background: #E5F7EE;
+    color: #16A36A;
+}
+
+.rb-audience-body {
+    min-width: 0;
+}
+
+.rb-audience-body h3 {
+    color: var(--rb-navy);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.rb-audience-body p {
+    color: var(--rb-muted);
+    font-size: 10px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+}
+
+/* =========================================
+   10. FINAL CTA
+========================================= */
+
+.rb-final-cta {
+    padding: 30px 0;
+    background: linear-gradient(
+        110deg,
+        #092B55,
+        #15538D
+    );
+}
+
+.rb-final-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.rb-final-content {
+    max-width: 730px;
+}
+
+.rb-final-content small {
+    color: #FFB65F;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.rb-final-content h2 {
+    color: #FFFFFF;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.25;
+    margin: 10px 0;
+}
+
+.rb-final-content h2 span {
+    color: #FF9D25;
+}
+
+.rb-final-content p {
+    color: #D8E7F7;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.rb-final-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.rb-final-secondary {
+    color: #FFFFFF !important;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rb-final-secondary:hover {
+    color: #FFB65F !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .rb-feature-grid,
+    .rb-audience-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .rb-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .rb-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .rb-content {
+        order: 1;
+    }
+
+    .rb-visual {
+        order: 2;
+        min-height: 240px;
+    }
+
+    .rb-heading h2,
+    .rb-content h2 {
+        font-size: 28px;
+    }
+
+    .rb-final-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rb-final-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .rb-container {
+        width: calc(100% - 28px);
+    }
+
+    .rb-section {
+        padding: 30px 0;
+    }
+
+    .rb-heading {
+        margin-bottom: 20px;
+    }
+
+    .rb-heading h2,
+    .rb-content h2 {
+        font-size: 25px;
+    }
+
+    .rb-heading p,
+    .rb-content p {
+        font-size: 12px;
+    }
+
+    /* Mobile banner:
+       Keep complete image visible.
+       Move buttons below it. */
+
+    .rb-hero-overlay {
+        display: none;
+    }
+
+    .rb-hero-cta {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: 100%;
+        padding: 12px 14px;
+        background: var(--rb-dark);
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .rb-hero-btn {
+        width: 100%;
+        min-height: 43px;
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    .rb-feature-grid,
+    .rb-network-grid,
+    .rb-audience-grid,
+    .rb-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .rb-feature-card {
+        padding: 16px;
+    }
+
+    .rb-visual {
+        min-height: 220px;
+        padding: 14px;
+    }
+
+    .rb-audience-card {
+        align-items: center;
+    }
+
+    .rb-final-inner {
+        gap: 18px;
+    }
+
+    .rb-final-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .rb-final-actions .rb-btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .rb-container {
+        width: calc(100% - 22px);
+    }
+
+    .rb-heading h2,
+    .rb-content h2 {
+        font-size: 23px;
+    }
+
+    .rb-hero-btn {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="rb-home">
+
+    <!-- =====================================
+         1. HERO BANNER
+    ====================================== -->
+
+    <section class="rb-hero-banner">
+
+        <img
+            src="{% static 'core/images/rbitezone-hero.png' %}"
+            alt="RBiteZone - Your Career, Your Network, Your Next Opportunity"
+            class="rb-hero-banner-image"
+        >
+
+        <div class="rb-hero-overlay"></div>
+
+        <div class="rb-hero-cta">
+
+            <a href="{% url 'core:job_list' %}"
+               class="rb-hero-btn rb-hero-btn-primary">
+                Explore Jobs <span>→</span>
+            </a>
+
+            <a href="{% url 'core:register_professional' %}"
+               class="rb-hero-btn rb-hero-btn-secondary">
+                Create Your Profile <span>↗</span>
+            </a>
+
+            <a href="{% url 'core:register_recruiter' %}"
+               class="rb-hero-btn rb-hero-btn-light">
+                Start Hiring <span>→</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         2. PLATFORM INTRODUCTION
+    ====================================== -->
+
+    <section class="rb-section rb-intro">
+
+        <div class="rb-container">
+
+            <div class="rb-heading">
+
+                <span class="rb-label">
+                    ONE PLATFORM. MORE POSSIBILITIES.
+                </span>
+
+                <h2>
+                    Everything You Need to
+                    <span>Move Your Career Forward</span>
+                </h2>
+
+                <p>
+                    Your career journey deserves more than a job search.
+                    RBiteZone brings together everything you need to
+                    discover, connect, learn, and grow professionally.
+                </p>
+
+            </div>
+
+            <div class="rb-feature-grid">
+
+                <div class="rb-feature-card">
+
+                    <div class="rb-feature-icon rb-icon-orange">
+                        ⌕
+                    </div>
+
+                    <h3>Find Your Next Opportunity</h3>
+
+                    <p>
+                        Explore relevant job openings, discover companies,
+                        and apply for opportunities that match your skills
+                        and career goals.
+                    </p>
+
+                    <a href="{% url 'core:job_list' %}"
+                       class="rb-text-link">
+                        Explore Jobs →
+                    </a>
+
+                </div>
+
+
+                <div class="rb-feature-card">
+
+                    <div class="rb-feature-icon rb-icon-blue">
+                        ◎
+                    </div>
+
+                    <h3>Build Your Professional Network</h3>
+
+                    <p>
+                        Connect with professionals, follow industry experts,
+                        share updates, and build relationships that create
+                        opportunities.
+                    </p>
+
+                    <a href="#network"
+                       class="rb-text-link">
+                        Explore Networking →
+                    </a>
+
+                </div>
+
+
+                <div class="rb-feature-card">
+
+                    <div class="rb-feature-icon rb-icon-purple">
+                        ✦
+                    </div>
+
+                    <h3>Learn and Upgrade Your Skills</h3>
+
+                    <p>
+                        Access professional learning resources and courses
+                        to strengthen your knowledge and stay competitive.
+                    </p>
+
+                    <a href="#learning"
+                       class="rb-text-link">
+                        Explore Learning →
+                    </a>
+
+                </div>
+
+
+                <div class="rb-feature-card">
+
+                    <div class="rb-feature-icon rb-icon-green">
+                        ↗
+                    </div>
+
+                    <h3>Grow Your Career</h3>
+
+                    <p>
+                        Build your professional identity, showcase
+                        achievements, and discover opportunities aligned
+                        with your ambitions.
+                    </p>
+
+                    <a href="{% url 'core:register_professional' %}"
+                       class="rb-text-link">
+                        Get Started →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         3. EXPLORE OPPORTUNITIES
+    ====================================== -->
+
+    <section class="rb-section rb-jobs">
+
+        <div class="rb-container rb-split">
+
+            <div class="rb-visual rb-visual-blue">
+
+                <div class="rb-preview-card">
+
+                    <span class="rb-label">
+                        CAREER OPPORTUNITIES
+                    </span>
+
+                    <h3>Make Your Next Move</h3>
+
+                    <p>
+                        Discover opportunities that match your experience
+                        and professional ambitions.
+                    </p>
+
+                    <div class="rb-preview-row">
+                        <span>Explore industries</span>
+                        <strong>→</strong>
+                    </div>
+
+                    <div class="rb-preview-row">
+                        <span>Discover new roles</span>
+                        <strong>→</strong>
+                    </div>
+
+                    <div class="rb-preview-row">
+                        <span>Build your career</span>
+                        <strong>→</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="rb-content">
+
+                <span class="rb-label">
+                    CAREER OPPORTUNITIES
+                </span>
+
+                <h2>
+                    Find Opportunities That
+                    <span>Match Your Ambition</span>
+                </h2>
+
+                <p>
+                    Your next career move starts with the right opportunity.
+                    Explore job openings across industries, discover roles
+                    that match your experience, and take the next step
+                    toward your professional goals.
+                </p>
+
+                <ul class="rb-check-list">
+                    <li>Discover opportunities across different industries.</li>
+                    <li>Find jobs based on skills, experience, and location.</li>
+                    <li>Save interesting jobs for later.</li>
+                    <li>Apply for opportunities that match your profile.</li>
+                    <li>Create personalized job alerts.</li>
+                </ul>
+
+                <a href="{% url 'core:job_list' %}"
+                   class="rb-btn rb-btn-primary">
+                    Explore Latest Jobs →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         4. PROFESSIONAL IDENTITY
+    ====================================== -->
+
+    <section class="rb-section rb-profile">
+
+        <div class="rb-container rb-split">
+
+            <div class="rb-content">
+
+                <span class="rb-label">
+                    YOUR PROFESSIONAL IDENTITY
+                </span>
+
+                <h2>
+                    More Than a Resume.
+                    <span>Build Your Professional Identity.</span>
+                </h2>
+
+                <p>
+                    Create a professional profile that tells your story.
+                    Highlight your experience, technical skills, education,
+                    certifications, projects, and achievements in one place.
+                </p>
+
+                <p>
+                    Make it easier for recruiters and industry professionals
+                    to discover your capabilities and understand what
+                    you bring to the table.
+                </p>
+
+                <ul class="rb-check-list">
+                    <li>Professional profile and personalized tagline.</li>
+                    <li>Skills and experience showcase.</li>
+                    <li>Education and certification details.</li>
+                    <li>Projects and portfolio presentation.</li>
+                    <li>Resume creation and PDF downloads.</li>
+                    <li>Profile visibility and professional analytics.</li>
+                </ul>
+
+                <a href="{% url 'core:register_professional' %}"
+                   class="rb-btn rb-btn-primary">
+                    Build Your Profile →
+                </a>
+
+            </div>
+
+
+            <div class="rb-visual rb-visual-orange">
+
+                <div class="rb-preview-card">
+
+                    <div class="rb-profile-cover"></div>
+
+                    <div class="rb-profile-info">
+
+                        <div class="rb-profile-avatar">P</div>
+
+                        <h3>Your Professional Profile</h3>
+
+                        <p>
+                            Showcase your experience and expertise.
+                        </p>
+
+                        <strong style="font-size:11px;color:#123B78">
+                            Skills & Expertise
+                        </strong>
+
+                        <div class="rb-skill-tags">
+                            <span>Technical Skills</span>
+                            <span>Experience</span>
+                            <span>Projects</span>
+                            <span>Certifications</span>
+                            <span>Education</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         5. PROFESSIONAL NETWORKING
+    ====================================== -->
+
+    <section class="rb-section rb-network" id="network">
+
+        <div class="rb-container">
+
+            <div class="rb-heading">
+
+                <span class="rb-label">
+                    PROFESSIONAL CONNECTIONS
+                </span>
+
+                <h2>
+                    Connect. Collaborate.
+                    <span>Grow Together.</span>
+                </h2>
+
+                <p>
+                    Great opportunities often begin with meaningful
+                    connections. Build your professional network,
+                    exchange ideas, and stay connected with the
+                    professional community.
+                </p>
+
+            </div>
+
+
+            <div class="rb-network-grid">
+
+                <div class="rb-info-card">
+
+                    <div class="rb-info-icon">◎</div>
+
+                    <h3>Build Connections</h3>
+
+                    <p>
+                        Send and manage connection requests with
+                        professionals in your industry.
+                    </p>
+
+                </div>
+
+
+                <div class="rb-info-card">
+
+                    <div class="rb-info-icon">↗</div>
+
+                    <h3>Follow Industry Experts</h3>
+
+                    <p>
+                        Stay connected with industry experts and
+                        professionals you admire.
+                    </p>
+
+                </div>
+
+
+                <div class="rb-info-card">
+
+                    <div class="rb-info-icon">✎</div>
+
+                    <h3>Share Professional Updates</h3>
+
+                    <p>
+                        Share posts, professional experiences,
+                        knowledge, and insights with your community.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         6. RECRUITER SECTION
+    ====================================== -->
+
+    <section class="rb-section rb-recruiter" id="recruiters">
+
+        <div class="rb-container rb-split">
+
+            <div class="rb-visual rb-visual-orange">
+
+                <div class="rb-recruiter-panel">
+
+                    <span class="rb-label">
+                        RECRUITER WORKSPACE
+                    </span>
+
+                    <h3>Build Your Next Great Team</h3>
+
+                    <div class="rb-recruiter-row">
+                        <span>Company Profile</span>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div class="rb-recruiter-row">
+                        <span>Job Management</span>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div class="rb-recruiter-row">
+                        <span>Candidate Discovery</span>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div class="rb-recruiter-row">
+                        <span>Application Management</span>
+                        <strong>✓</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="rb-content">
+
+                <span class="rb-label">
+                    FOR RECRUITERS & EMPLOYERS
+                </span>
+
+                <h2>
+                    Find the Right Talent.
+                    <span>Build Stronger Teams.</span>
+                </h2>
+
+                <p>
+                    Finding the right candidate should be simple and
+                    effective. RBiteZone helps recruiters connect with
+                    skilled professionals, publish job openings,
+                    manage applications, and discover talent that
+                    aligns with their hiring requirements.
+                </p>
+
+                <ul class="rb-check-list">
+                    <li>Create and manage company profiles.</li>
+                    <li>Publish and manage job openings.</li>
+                    <li>Discover relevant professional profiles.</li>
+                    <li>Review and manage job applications.</li>
+                    <li>Access candidate matching insights.</li>
+                    <li>Manage hiring activities from one dashboard.</li>
+                </ul>
+
+                <a href="{% url 'core:register_recruiter' %}"
+                   class="rb-btn rb-btn-primary">
+                    Start Hiring →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         7. LEARNING AND TRAINING
+    ====================================== -->
+
+    <section class="rb-section rb-learning" id="learning">
+
+        <div class="rb-container rb-split">
+
+            <div class="rb-content">
+
+                <span class="rb-label">
+                    LEARNING & DEVELOPMENT
+                </span>
+
+                <h2>
+                    Keep Learning.
+                    <span>Keep Growing.</span>
+                </h2>
+
+                <p>
+                    The professional world keeps evolving, and your
+                    skills should evolve with it. Discover learning
+                    opportunities, explore professional courses,
+                    and learn from trainers who help you develop
+                    practical knowledge.
+                </p>
+
+                <ul class="rb-check-list">
+                    <li>Explore professional courses.</li>
+                    <li>Discover trainers and their expertise.</li>
+                    <li>Learn industry-relevant skills.</li>
+                    <li>Strengthen your professional capabilities.</li>
+                    <li>Support continuous career development.</li>
+                </ul>
+
+                <a href="{% url 'core:register_professional' %}"
+                   class="rb-btn rb-btn-primary">
+                    Join and Start Learning →
+                </a>
+
+            </div>
+
+
+            <div class="rb-visual rb-visual-purple">
+
+                <div class="rb-learning-panel">
+
+                    <span class="rb-label">
+                        YOUR LEARNING JOURNEY
+                    </span>
+
+                    <h3>
+                        Invest in Your Skills.
+                        Shape Your Future.
+                    </h3>
+
+                    <div class="rb-learning-row">
+                        <span>01</span>
+                        <strong>Discover Courses</strong>
+                        <b>→</b>
+                    </div>
+
+                    <div class="rb-learning-row">
+                        <span>02</span>
+                        <strong>Learn from Trainers</strong>
+                        <b>→</b>
+                    </div>
+
+                    <div class="rb-learning-row">
+                        <span>03</span>
+                        <strong>Build Your Expertise</strong>
+                        <b>→</b>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         8. HOW RBITEZONE WORKS
+    ====================================== -->
+
+    <section class="rb-section rb-how">
+
+        <div class="rb-container">
+
+            <div class="rb-heading">
+
+                <span class="rb-label">
+                    GETTING STARTED
+                </span>
+
+                <h2>
+                    Your Career Journey
+                    <span>Starts Here</span>
+                </h2>
+
+                <p>
+                    Four simple steps to discover possibilities
+                    and move closer to your professional ambitions.
+                </p>
+
+            </div>
+
+
+            <div class="rb-steps">
+
+                <div class="rb-step">
+
+                    <div class="rb-step-number">01</div>
+
+                    <div class="rb-step-icon">♙</div>
+
+                    <h3>Create Your Account</h3>
+
+                    <p>
+                        Sign up and build your professional identity
+                        with your skills, experience, and career interests.
+                    </p>
+
+                </div>
+
+
+                <div class="rb-step">
+
+                    <div class="rb-step-number">02</div>
+
+                    <div class="rb-step-icon">⌕</div>
+
+                    <h3>Discover Opportunities</h3>
+
+                    <p>
+                        Explore jobs, connect with professionals,
+                        and find learning opportunities that match
+                        your goals.
+                    </p>
+
+                </div>
+
+
+                <div class="rb-step">
+
+                    <div class="rb-step-number">03</div>
+
+                    <div class="rb-step-icon">◎</div>
+
+                    <h3>Build Connections and Skills</h3>
+
+                    <p>
+                        Grow your network, engage with the community,
+                        and continue developing your capabilities.
+                    </p>
+
+                </div>
+
+
+                <div class="rb-step">
+
+                    <div class="rb-step-number">04</div>
+
+                    <div class="rb-step-icon">↗</div>
+
+                    <h3>Take the Next Career Step</h3>
+
+                    <p>
+                        Apply for opportunities, showcase your expertise,
+                        and move closer to your professional ambitions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         9. WHO CAN BENEFIT
+    ====================================== -->
+
+    <section class="rb-section rb-audience">
+
+        <div class="rb-container">
+
+            <div class="rb-heading">
+
+                <span class="rb-label">
+                    BUILT FOR EVERY CAREER JOURNEY
+                </span>
+
+                <h2>
+                    One Platform.
+                    <span>Multiple Career Possibilities.</span>
+                </h2>
+
+                <p>
+                    Whether you're building a career, hiring talent,
+                    sharing knowledge, or growing an organization,
+                    there's a place for you at RBiteZone.
+                </p>
+
+            </div>
+
+
+            <div class="rb-audience-grid">
+
+                <div class="rb-audience-card">
+
+                    <div class="rb-audience-icon">♙</div>
+
+                    <div class="rb-audience-body">
+
+                        <h3>For Professionals</h3>
+
+                        <p>
+                            Discover jobs, build connections,
+                            showcase skills, and grow your career.
+                        </p>
+
+                        <a href="{% url 'core:register_professional' %}"
+                           class="rb-text-link">
+                            Join as Professional →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rb-audience-card">
+
+                    <div class="rb-audience-icon">⌕</div>
+
+                    <div class="rb-audience-body">
+
+                        <h3>For Recruiters</h3>
+
+                        <p>
+                            Find talented candidates, manage job
+                            postings, and simplify recruitment.
+                        </p>
+
+                        <a href="{% url 'core:register_recruiter' %}"
+                           class="rb-text-link">
+                            Join as Recruiter →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rb-audience-card">
+
+                    <div class="rb-audience-icon">✦</div>
+
+                    <div class="rb-audience-body">
+
+                        <h3>For Trainers</h3>
+
+                        <p>
+                            Share your expertise, offer courses,
+                            and help professionals develop skills.
+                        </p>
+
+                        <a href="#learning"
+                           class="rb-text-link">
+                            Explore Learning →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rb-audience-card">
+
+                    <div class="rb-audience-icon">▦</div>
+
+                    <div class="rb-audience-body">
+
+                        <h3>For Organizations</h3>
+
+                        <p>
+                            Connect with talent and build stronger
+                            professional relationships.
+                        </p>
+
+                        <a href="#recruiters"
+                           class="rb-text-link">
+                            Explore Hiring →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         10. FINAL CALL TO ACTION
+    ====================================== -->
+
+    <section class="rb-final-cta">
+
+        <div class="rb-container rb-final-inner">
+
+            <div class="rb-final-content">
+
+                <small>
+                    YOUR FUTURE STARTS NOW
+                </small>
+
+                <h2>
+                    Your Next Chapter Starts with
+                    <span>One Connection.</span>
+                </h2>
+
+                <p>
+                    Whether you're looking for a new opportunity,
+                    building your network, hiring talent, or learning
+                    something new, RBiteZone is ready to help you
+                    take the next step.
+                </p>
+
+            </div>
+
+
+            <div class="rb-final-actions">
+
+                <a href="{% url 'core:register_professional' %}"
+                   class="rb-btn rb-btn-primary">
+                    Join RBiteZone Today →
+                </a>
+
+                <a href="{% url 'core:job_list' %}"
+                   class="rb-final-secondary">
+                    Explore Opportunities
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

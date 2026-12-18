@@ -1,0 +1,685 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Apply for {{ job.title }} | RBiteZone{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --apply-primary: #123B78;
+        --apply-dark: #0B2C5B;
+        --apply-blue: #0876C9;
+        --apply-orange: #FF8500;
+        --apply-light: #EAF2FC;
+        --apply-bg: #F5F7FB;
+        --apply-text: #26364A;
+        --apply-muted: #718096;
+        --apply-border: #E2E9F1;
+    }
+
+    .job-apply-page,
+    .job-apply-page * {
+        box-sizing: border-box;
+    }
+
+    .job-apply-page {
+        min-height: 100vh;
+        padding: 35px 0 65px;
+        background: var(--apply-bg);
+        color: var(--apply-text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", Arial, sans-serif;
+    }
+
+    .apply-container {
+        width: min(1050px, calc(100% - 36px));
+        margin: auto;
+    }
+
+    /* BREADCRUMB */
+
+    .apply-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 22px;
+        color: var(--apply-muted);
+        font-size: 12px;
+    }
+
+    .apply-breadcrumb a {
+        color: var(--apply-blue);
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .apply-breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    /* HEADER */
+
+    .apply-header {
+        position: relative;
+        overflow: hidden;
+        padding: 28px;
+        margin-bottom: 23px;
+        border: 1px solid var(--apply-border);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 5px 20px rgba(18,59,120,.05);
+    }
+
+    .apply-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+            90deg,
+            var(--apply-primary),
+            var(--apply-blue),
+            var(--apply-orange)
+        );
+    }
+
+    .apply-header-content {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+    }
+
+    .apply-company-avatar {
+        width: 62px;
+        height: 62px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border: 1px solid #D9E7F7;
+        border-radius: 15px;
+        background: var(--apply-light);
+        color: var(--apply-primary);
+        font-size: 25px;
+        font-weight: 850;
+    }
+
+    .apply-header-label {
+        margin: 0 0 5px;
+        color: var(--apply-blue);
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+    }
+
+    .apply-header h1 {
+        margin: 0 0 5px;
+        color: var(--apply-dark);
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 850;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .apply-company-name {
+        color: var(--apply-muted);
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    /* MAIN LAYOUT */
+
+    .apply-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 290px;
+        align-items: start;
+        gap: 23px;
+    }
+
+    /* FORM CARD */
+
+    .apply-form-card {
+        padding: 30px;
+        border: 1px solid var(--apply-border);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 5px 22px rgba(18,59,120,.045);
+    }
+
+    .apply-form-heading {
+        padding-bottom: 21px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #EDF0F5;
+    }
+
+    .apply-form-heading h2 {
+        margin: 0 0 7px;
+        color: var(--apply-primary);
+        font-size: 20px;
+        font-weight: 850;
+    }
+
+    .apply-form-heading p {
+        margin: 0;
+        color: var(--apply-muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    /* DJANGO FORM */
+
+    .apply-django-form p {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0 0 21px;
+    }
+
+    .apply-django-form label {
+        color: #36465C;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .apply-django-form input:not([type="checkbox"]):not([type="radio"]),
+    .apply-django-form select,
+    .apply-django-form textarea {
+        width: 100%;
+        min-height: 45px;
+        padding: 11px 13px;
+        border: 1px solid #DCE4EF;
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: var(--apply-text);
+        font-family: inherit;
+        font-size: 13px;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+    .apply-django-form textarea {
+        min-height: 125px;
+        resize: vertical;
+    }
+
+    .apply-django-form input:focus,
+    .apply-django-form select:focus,
+    .apply-django-form textarea:focus {
+        border-color: var(--apply-blue);
+        box-shadow: 0 0 0 3px rgba(8,118,201,.09);
+    }
+
+    .apply-django-form input[type="file"] {
+        padding: 10px;
+        background: #F8FAFD;
+    }
+
+    .apply-django-form input[type="checkbox"],
+    .apply-django-form input[type="radio"] {
+        accent-color: var(--apply-primary);
+    }
+
+    .apply-django-form .helptext {
+        color: var(--apply-muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .apply-django-form ul.errorlist {
+        padding: 10px 13px;
+        margin: 0;
+        list-style: none;
+        border: 1px solid #F4CACA;
+        border-radius: 8px;
+        background: #FFF1F1;
+        color: #B42318;
+        font-size: 12px;
+    }
+
+    .apply-django-form .errorlist li {
+        margin: 2px 0;
+    }
+
+    .apply-django-form .errorlist + input,
+    .apply-django-form .errorlist + select,
+    .apply-django-form .errorlist + textarea {
+        border-color: #D92D20;
+    }
+
+    /* SUBMIT */
+
+    .apply-submit-area {
+        padding-top: 20px;
+        margin-top: 12px;
+        border-top: 1px solid #EDF0F5;
+    }
+
+    .apply-submit-button {
+        width: 100%;
+        min-height: 49px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--apply-primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .apply-submit-button:hover {
+        background: var(--apply-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 15px rgba(18,59,120,.15);
+    }
+
+    .apply-submit-note {
+        margin: 12px 0 0;
+        color: var(--apply-muted);
+        font-size: 11px;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    /* SIDEBAR */
+
+    .apply-sidebar {
+        position: sticky;
+        top: 95px;
+        display: grid;
+        gap: 16px;
+    }
+
+    .apply-sidebar-card {
+        padding: 21px;
+        border: 1px solid var(--apply-border);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 4px 17px rgba(18,59,120,.04);
+    }
+
+    .apply-sidebar-card h3 {
+        margin: 0 0 15px;
+        color: var(--apply-primary);
+        font-size: 14px;
+        font-weight: 850;
+    }
+
+    .apply-job-info {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .apply-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+    }
+
+    .apply-info-icon {
+        width: 33px;
+        height: 33px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: var(--apply-light);
+        color: var(--apply-primary);
+        font-size: 14px;
+    }
+
+    .apply-info-label {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--apply-muted);
+        font-size: 10px;
+        font-weight: 650;
+    }
+
+    .apply-info-value {
+        color: var(--apply-primary);
+        font-size: 12px;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .apply-tips {
+        padding-left: 18px;
+        margin: 0;
+        color: #64748B;
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .apply-tips li {
+        padding-left: 3px;
+        margin-bottom: 5px;
+    }
+
+    .apply-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--apply-blue);
+        font-size: 12px;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .apply-back-link:hover {
+        text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+        .apply-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .apply-sidebar {
+            position: static;
+            grid-row: 1;
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .job-apply-page {
+            padding-top: 20px;
+        }
+
+        .apply-container {
+            width: calc(100% - 26px);
+        }
+
+        .apply-header {
+            padding: 22px 17px;
+        }
+
+        .apply-company-avatar {
+            width: 49px;
+            height: 49px;
+            font-size: 20px;
+        }
+
+        .apply-form-card {
+            padding: 20px 17px;
+        }
+
+        .apply-sidebar {
+            grid-template-columns: 1fr;
+        }
+
+        .apply-form-heading h2 {
+            font-size: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="job-apply-page">
+
+    <div class="apply-container">
+
+        <!-- BREADCRUMB -->
+
+        <nav class="apply-breadcrumb" aria-label="Breadcrumb">
+
+            <a href="{% url 'core:job_list' %}">
+                Find Jobs
+            </a>
+
+            <span>›</span>
+
+            <span>{{ job.title }}</span>
+
+            <span>›</span>
+
+            <span>Apply</span>
+
+        </nav>
+
+
+        <!-- JOB HEADER -->
+
+        <section class="apply-header">
+
+            <div class="apply-header-content">
+
+                <div class="apply-company-avatar">
+                    {{ job.company.name|first|upper }}
+                </div>
+
+                <div>
+
+                    <p class="apply-header-label">
+                        You're applying for
+                    </p>
+
+                    <h1>{{ job.title }}</h1>
+
+                    <div class="apply-company-name">
+                        {{ job.company.name }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN LAYOUT -->
+
+        <div class="apply-layout">
+
+
+            <!-- APPLICATION FORM -->
+
+            <section class="apply-form-card">
+
+                <div class="apply-form-heading">
+
+                    <h2>Submit your application</h2>
+
+                    <p>
+                        Complete the information below to apply for this
+                        opportunity. Make sure your details are accurate
+                        before submitting.
+                    </p>
+
+                </div>
+
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      class="apply-django-form">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="apply-submit-area">
+
+                        <button type="submit"
+                                class="apply-submit-button">
+
+                            Submit Application
+
+                            <span aria-hidden="true">→</span>
+
+                        </button>
+
+                        <p class="apply-submit-note">
+                            Please review your application before submitting.
+                            Make sure any uploaded documents are correct.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="apply-sidebar">
+
+
+                <!-- JOB INFORMATION -->
+
+                <section class="apply-sidebar-card">
+
+                    <h3>Job Information</h3>
+
+                    <div class="apply-job-info">
+
+                        <div class="apply-info-item">
+
+                            <div class="apply-info-icon">🏢</div>
+
+                            <div>
+                                <span class="apply-info-label">
+                                    Company
+                                </span>
+
+                                <span class="apply-info-value">
+                                    {{ job.company.name }}
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="apply-info-item">
+
+                            <div class="apply-info-icon">📍</div>
+
+                            <div>
+                                <span class="apply-info-label">
+                                    Location
+                                </span>
+
+                                <span class="apply-info-value">
+                                    {{ job.location }}
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="apply-info-item">
+
+                            <div class="apply-info-icon">💼</div>
+
+                            <div>
+                                <span class="apply-info-label">
+                                    Employment Type
+                                </span>
+
+                                <span class="apply-info-value">
+                                    {{ job.get_employment_type_display }}
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="apply-info-item">
+
+                            <div class="apply-info-icon">🏠</div>
+
+                            <div>
+                                <span class="apply-info-label">
+                                    Work Mode
+                                </span>
+
+                                <span class="apply-info-value">
+                                    {{ job.get_work_mode_display }}
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        {% if job.application_deadline %}
+
+                            <div class="apply-info-item">
+
+                                <div class="apply-info-icon">📅</div>
+
+                                <div>
+                                    <span class="apply-info-label">
+                                        Application Deadline
+                                    </span>
+
+                                    <span class="apply-info-value">
+                                        {{ job.application_deadline|date:"M d, Y" }}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </section>
+
+
+                <!-- APPLICATION TIPS -->
+
+                <section class="apply-sidebar-card">
+
+                    <h3>Before you submit</h3>
+
+                    <ul class="apply-tips">
+
+                        <li>Check your personal information.</li>
+
+                        <li>Upload your latest resume if requested.</li>
+
+                        <li>Review your answers carefully.</li>
+
+                        <li>Make sure your contact details are correct.</li>
+
+                    </ul>
+
+                </section>
+
+
+                <!-- BACK TO JOB -->
+
+                <section class="apply-sidebar-card">
+
+                    <a href="{% url 'core:job_detail' job.slug %}"
+                       class="apply-back-link">
+                        ← Back to job details
+                    </a>
+
+                </section>
+
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
